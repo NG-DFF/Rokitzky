@@ -334,9 +334,9 @@
 
   const personCard = ([n, r, slug], big = false) => `<figure class="person${big ? ' person--big' : ''}"${big ? ' data-reveal' : ''}><div class="person__img"><img src="${BASE}img/team/${slug}${big ? '-xl' : ''}.webp" alt="${n}, ${r}" loading="lazy" decoding="async" width="${big ? 450 : 300}" height="${big ? 600 : 400}"></div><figcaption><b>${n}</b><span>${r}</span></figcaption></figure>`;
 
-  /* TODO K02 (B05): Entscheid offen. Variante A: Inhaber und Geschäftsleitung mit Namen, Teams als Gruppenbilder ohne Namen,
-     Kennzahlen, Filter und Personenraster entfallen. Variante B: Verzeichnis bleibt, mit schriftlichen Einwilligungen und
-     einem Ablauf für Ein- und Austritte. Bis zum Entscheid mit Michele bleibt die Seite unverändert. */
+  /* K02 (B05) entschieden am 14.12.2026: Die Seite bleibt wie sie ist, alle Mitarbeitenden mit Name, Foto und Funktion.
+     TODO K02: Rokitzky bestätigt die schriftlichen Einwilligungen aller abgebildeten Personen (bei Lernenden unter 18 auch
+     der Eltern) und wer Eintritte und Austritte meldet. Wer keine Einwilligung gibt, wird aus team in js/content.js entfernt. */
   function pageTeam() {
     const T = S.team;
     return `
