@@ -53,7 +53,7 @@ Sichtbare Texte ohne Bindestriche und Gedankenstriche (Ausnahme UID und MWST), S
 
 | Marke | Datei | Inhalt |
 | --- | --- | --- |
-| `TODO K03` | `js/content.js` | Offene Stellen und «Was wir bieten» (liefert Michele Fiorito), Ansprechperson Bewerbungen, Recruitingvideo |
+| `TODO K03` | `js/content.js` | Offene Stellen mit Titel, Pensum, Ort, Aufgaben und Profil; Leistungen zu Ferien, Vorsorge, Spesen und Mobilität; Recruitingvideo |
 | `K07` | `js/content.js` | Neue Texte und Slogans vom 15.12.2026: Freigabe durch die W. Rokitzky AG |
 | `K12` | `js/app.js` | Fotos (Neroli): Geschäftsleitung, Gruppenbild, Büros, Service beim Kunden, Holzschnitzelanlage oder Fernwärme |
 | `K13` | `js/app.js` | Link zum virtuellen Rundgang in Google Maps |
