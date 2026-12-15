@@ -379,8 +379,28 @@ window.SITE = {
        lead: 'Ein Satz zur Stelle.', desc: 'Beschreibung für Google, 120 bis 155 Zeichen.', aufgaben: ['…'], profil: ['…'], angebot: ['…'] } */
   jobs: [],
 
-  /* TODO K03: Ansprechperson für Bewerbungen (Name oder Funktion). Bis dahin gelten Hauptnummer und info@rokitzky.ch. */
-  careerContact: null,
+  /* Ansprechperson für Bewerbungen laut Stellenbeschrieb der W. Rokitzky AG (15.12.2026) */
+  careerContact: { title: 'Michele Fiorito, CEO', phone: '044 312 34 41', phoneHref: '+41443123441', mail: 'info@rokitzky.ch' },
+
+  /* Aus dem Stellenbeschrieb der W. Rokitzky AG (15.12.2026), sprachlich angepasst. Der Platzhalter «Weitere verbindlich
+     zugesicherte Benefits ergänzen, z. B. Ferien, Vorsorge, Spesen, Mobilität» ist nicht übernommen.
+     TODO K03: konkrete Leistungen zu Ferien, Vorsorge, Spesen und Mobilität in benefits ergänzen, sobald sie feststehen. */
+  career: {
+    benefits: [
+      ['Vertrauen und Verantwortung', 'Kurze Entscheidungswege, direkter Austausch und Freiraum, um Ihren Bereich wirksam mitzugestalten. Eigenverantwortung und Vertrauen statt unnötiger Bürokratie.'],
+      ['Entwicklung und Perspektive', 'Gezielte fachliche Weiterbildung, individuelle Förderung und Entwicklungsmöglichkeiten innerhalb des Unternehmens und der Gruppe.'],
+      ['Starkes Team', 'Kollegiale Zusammenarbeit, offene Kommunikation und ein Umfeld, in dem Wissen geteilt und Leistung anerkannt wird.'],
+      ['Moderne Arbeitswelt', 'Zeitgemässe Infrastruktur und praxisgerechte Arbeitsmittel. Je nach Funktion flexible Arbeitszeiten, ein Firmenfahrzeug und weitere Leistungen.'],
+      ['Attraktive Zusatzleistungen', 'Exklusive Rabatte und attraktive Angebote namhafter Marken über die Plattform «Brands for Employees», in den Bereichen Mode, Sport, Freizeit, Reisen und Elektronik.']
+    ],
+    extras: ['Regional stark verankert, mit Erfahrung seit 1970', 'Bewusstsein für Qualität, Sicherheit und Umwelt als gelebter Anspruch', 'Ausbildung und Förderung des Berufsnachwuchses, zertifiziert als Toplehrbetrieb', 'Vielseitige Projekte: Neubauten und Umbauten, Industriebauten, Wohnbauten und Spezialbauten'],
+    together: {
+      title: 'Gute Leistungen entstehen dort, wo Menschen gerne arbeiten.',
+      text: ['Deshalb investieren wir nicht nur in Technik und Prozesse, sondern vor allem in unsere Mitarbeitenden. Viele unserer Fachkräfte haben ihre Ausbildung bei uns absolviert und begleiten uns seit vielen Jahren. Darauf sind wir stolz.', 'Als zertifizierter Toplehrbetrieb fördern wir gezielt den Nachwuchs und schaffen Perspektiven für die nächste Generation von Fachleuten der Gebäudetechnik.']
+    },
+    values: [['persönlich', 'Wir hören zu, sind erreichbar und behandeln Menschen mit Respekt.'], ['verbindlich', 'Wir halten Zusagen ein, sprechen Themen offen an und übernehmen Verantwortung für Qualität, Termine und Ergebnisse.']],
+    cta: ['Interessiert?', 'Sind Ihnen offene Kommunikation, viel Eigenverantwortung und individuelle Entwicklungsmöglichkeiten wichtig? Dann sind Sie bei uns genau richtig. Lernen wir uns persönlich kennen: Michele Fiorito, CEO, 044 312 34 41.']
+  },
 
   /* TODO K03/K09: Recruitingvideos für die Karriereseite, z. B. { src: '/media/recruiting.mp4', poster: '/img/….webp', title: '…' } */
   recruitingVideo: null,

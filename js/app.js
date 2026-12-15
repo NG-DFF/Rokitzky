@@ -361,6 +361,7 @@
         ${ruleBox('Offene Stellen und Lehre', true, true)}
         <p class="bigquote" id="jobs-t" data-reveal>Gute Fachleute sind bei uns immer gefragt.</p>
         <p data-reveal>Ob Fachkraft oder Lernende: Bewerben Sie sich mit einer Kurzbewerbung. Unterlagen können Sie später nachreichen.</p>
+        <ul class="checks" data-reveal>${S.career.benefits.map(([t]) => `<li>${svg.mark()}${t}</li>`).join('')}</ul>
         <div class="btns" data-reveal>${btn(u('karriere') + (HASH ? '' : '#kurzbewerbung'), 'Kurzbewerbung', 'btn--white')}${btn(u('karriere'), 'Offene Stellen und Lehre', 'btn--ghost')}</div>
       </div>
     </div></section>
@@ -394,16 +395,28 @@
   }
 
   function pageCareer() {
-    const jobs = S.jobs || [], v = S.recruitingVideo;
+    const jobs = S.jobs || [], v = S.recruitingVideo, C = S.career;
     return `
     ${hero({ img: 'lernende', m: 'lernende-t', pos: '50% 45%', mpos: '50% 50%', alt: 'Lernende der W. Rokitzky AG', crumb: [['Home', u()], ['Mitarbeitende', u('mitarbeitende')], ['Karriere']], kicker: 'Karriere und Lehre', title: ['Arbeiten und lernen', 'bei der W. Rokitzky AG.'], sub: 'Bewerben Sie sich mit einer Kurzbewerbung, Unterlagen können Sie später nachreichen. Lehrstellen und Schnuppertage bieten wir in sieben Berufen an.', btns: btn('#kurzbewerbung', 'Kurzbewerbung', 'btn--white') + btn('#lehre', 'Lehre und Schnuppertag', 'btn--ghost') })}
     <section class="sec" aria-labelledby="os-t" id="stellen"><div class="wrap">
       <div class="sec__head"><div>${ruleBox('Offene Stellen', true)}<h2 class="h2" id="os-t">Gute Fachleute sind bei uns immer gefragt.</h2></div><p class="lead" data-reveal>${jobs.length ? 'Unsere ausgeschriebenen Stellen. Nichts Passendes dabei? Schauen Sie einfach einmal vorbei: Eine Bewerbung muss nicht schriftlich sein, ein persönliches Gespräch ist auch möglich.' : `Sie haben Erfahrung in Heizung, Lüftung, Klima, Kälte oder Sanitär und möchten bei uns mitarbeiten? Schauen Sie einfach einmal vorbei: Eine Bewerbung muss nicht schriftlich sein, ein persönliches Gespräch ist auch möglich. Melden Sie sich unter <a class="link" href="mailto:${S.company.mail}">${S.company.mail}</a> oder mit einer Kurzbewerbung.`}</p></div>
       ${jobs.length ? `<div class="cards cards--jobs">${jobs.map(j => `<a class="card" href="${u('stelle-' + j.slug)}" data-reveal><span class="lbl">${j.pensum}, ${j.ort}</span><div><h3>${j.title}</h3></div><span class="card__go">Zur Stelle ${svg.arrow()}</span></a>`).join('')}</div>` : ''}
       ${v ? `<video class="rvideo" controls preload="none" playsinline poster="${v.poster || ''}" src="${v.src}" title="${v.title || ''}"></video>` : ''}
+      <div class="offer" id="angebot">
+        ${ruleBox('Das bieten wir Ihnen', true)}
+        <div class="offer__rows">${C.benefits.map(([t, d]) => `<div class="offer__row" data-reveal><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+      </div>
       ${applyGrid()}
     </div></section>
-    <section class="sec sec--paper" aria-labelledby="le-t" id="lehre"><div class="wrap">
+    <section class="sec sec--paper" aria-labelledby="zs-t"><div class="wrap intro">
+      <div>${ruleBox('So arbeiten wir zusammen', true)}<h2 class="h2" id="zs-t">${C.together.title}</h2>${C.together.text.map(t => `<p class="lead zs__p" data-reveal>${t}</p>`).join('')}</div>
+      <div>
+        ${C.values.map(([k, t]) => `<div class="value" data-reveal><b class="value__k">${k}</b><p>${t}</p></div>`).join('')}
+        <h3 class="value__h">Was uns zusätzlich auszeichnet</h3>
+        <ul class="checks" data-reveal>${C.extras.map(i => `<li>${svg.mark()}${i}</li>`).join('')}</ul>
+      </div>
+    </div></section>
+    <section class="sec" aria-labelledby="le-t" id="lehre"><div class="wrap">
       <div class="sec__head"><div>${ruleBox('Lehre bei der W. Rokitzky AG', true)}<h2 class="h2" id="le-t">${S.company.lernende.titel}</h2></div><div data-reveal><p class="lead">Als Toplehrbetrieb bilden wir in sieben Berufen aus. Ob Schnuppertag, Praktikum oder Berufslehre: Bei uns hast du viele Möglichkeiten, ins Berufsleben einzusteigen.</p>${marks(true)}</div></div>
       <div class="cards cards--jobs">${S.apprenticeships.map(b => `<div class="card card--lehre" data-reveal><span class="lbl">Lehrberuf</span><div><h3>${b}</h3></div><div class="card__acts"><button type="button" class="btn btn--solid" data-lehre="${b}" data-anliegen="Schnuppertag">Schnuppertag anfragen ${svg.arrow()}</button><button type="button" class="link" data-lehre="${b}" data-anliegen="Lehrstelle">Lehrstelle anfragen</button></div></div>`).join('')}</div>
       <div class="intro" style="margin-top:clamp(3rem,6vw,5rem)" id="lehre-anfrage">
@@ -420,7 +433,7 @@
         </form>
       </div>
     </div></section>
-    ${ctaBlock(S.company.claim, `Fragen zur Lehre oder zu offenen Stellen? Rufen Sie uns an: ${S.company.phone}.`, ['team-lachend-t', '27% 50%', 'team-lachend', '50% 50%'])}`;
+    ${ctaBlock(C.cta[0], C.cta[1], ['team-lachend-t', '27% 50%', 'team-lachend', '50% 50%'])}`;
   }
 
   function pageJob(j) {
@@ -432,7 +445,7 @@
       <p class="muted" data-reveal style="margin-top:2rem">Pensum ${j.pensum}. Arbeitsort ${j.ort}. Start ${j.start}.</p>
     </section>
     <section class="sec sec--paper" aria-labelledby="kb-t"><div class="wrap">${applyGrid(j.title)}</div></section>
-    ${ctaBlock(S.company.claim, `Fragen zur Stelle? Rufen Sie uns an: ${S.company.phone}.`, ['team-lachend-t', '27% 50%', 'team-lachend', '50% 50%'])}`;
+    ${ctaBlock(S.career.cta[0], S.career.cta[1], ['team-lachend-t', '27% 50%', 'team-lachend', '50% 50%'])}`;
   }
 
   /* B13: Referenzliste von referenz-verwaltung.ch (LOSYS) als Einbettung, erst nach Klick geladen (Datenschutz).
