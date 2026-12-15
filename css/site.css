@@ -748,3 +748,53 @@ button.link:hover{border-bottom-color:currentColor}
 
 /* B24: ohne Script und bei reduzierter Bewegung ist nur das erste Standbild sichtbar */
 .hero__media .hero__still ~ .hero__still{opacity:0}
+
+/* ---------- Besprechung 14.12.2026 (Protokollnotiz vom 7.12.2026) ---------- */
+/* 11: Sechskant grösser und markanter */
+.hd__hex{width:40px;height:35px}
+.hero__kicker .hexmini{width:34px;height:30px}
+.rulebox--hex .hexmini{width:40px;height:35px}
+/* 5: Sechskant mit R in Aufzählungen */
+.checks .hexmini{width:26px;height:23px;flex:0 0 auto}
+/* 13: ISO Zeichen unten rechts im Titelbild der Startseite */
+.hero__iso{display:inline-flex;align-items:center;gap:.7rem}
+.hero__iso img{height:58px;width:auto;display:block}
+@media (max-width:820px){.hero__iso{display:none}}
+/* 19: Menü Leistungen in Blau */
+.mega__in>a b{color:var(--brand)}
+/* 4, 67: Social Media immer sichtbar */
+.hd__social{display:flex;align-items:center;gap:.15rem}
+.hd__social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;transition:background .25s}
+.hd__social a:hover{background:rgba(255,255,255,.14)}
+.hd.is-solid .hd__social a:hover{background:var(--brand-100)}
+.hd__social svg{width:21px;height:21px;display:block}
+.menu__social{display:flex;gap:.6rem;margin-top:1.6rem}
+.menu__social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:50%}
+.menu__social svg{width:22px;height:22px}
+@media (max-width:560px){.hd__social{display:none}}
+/* 2: Telefonnummern in den Standortkarten auf gleicher Höhe */
+.loc p a{display:inline-block}
+.loc__map{font-size:.9rem;color:var(--brand-300);margin-top:.15rem}
+.cgrid .ccard{grid-template-rows:auto auto 1fr auto auto}
+.ccard .maplink{font-size:.92rem;font-weight:500 !important}
+/* 46: ISO Zeichen grösser auf Unternehmen */
+.marks--big .mark--seal{height:clamp(96px,9vw,132px)}
+/* 53: Geschäftsleitung mit vier Personen und Mailadresse */
+.owners{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.owners{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.owners{grid-template-columns:1fr}}
+.person__mail{display:block;margin-top:.25rem;font-size:.92rem;color:var(--brand);overflow-wrap:anywhere}
+.person__mail:hover{text-decoration:underline}
+/* 55: Porträt in Farbe beim Überfahren */
+.person__img img{transition:transform .9s var(--ease),filter .6s var(--ease)}
+.person:hover .person__img img{filter:grayscale(0)}
+/* 25: eigene Inhalte der Schwerpunktseiten */
+.fbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,4vw,4rem)}
+.fbody__item .lead{margin-top:1.2rem}
+@media (max-width:820px){.fbody{grid-template-columns:1fr}}
+.hero__iso img{filter:brightness(0) invert(1);opacity:.92}
+.cgrid .ccard--mail{grid-template-rows:none}
+.ccard--mail p a{font-weight:600;color:var(--brand)}
+.marks--big{margin-bottom:clamp(2rem,4vw,3rem)}
+.marks--big + .ccard + .chips{margin-top:1.4rem !important}
+.hero__iso img{height:68px;opacity:1}

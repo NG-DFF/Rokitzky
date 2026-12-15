@@ -9,221 +9,342 @@ window.SITE = {
     phone: '044 312 34 41', phoneHref: '+41443123441',
     pikett: '076 434 17 17', pikettHref: '+41764341717',
     mail: 'info@rokitzky.ch', serviceMail: 'service@rokitzky.ch',
-    /* TODO K04 (B17): Zahl der Lernenden von Rokitzky bestätigen (neu pro Jahr oder gesamt) und hier einheitlich formulieren,
-       z. B. satz: 'Aktuell bilden wir 26 Lernende in fünf Berufen aus.', titel: '26 Lernende in fünf Berufen'.
-       Verwendet auf Startseite und Mitarbeitende (Teamblock), Mitarbeitende (Band) und Karriere (Lehre). */
-    lernende: { satz: 'Jedes Jahr bilden wir 15 bis 20 Lernende aus.', titel: '15 bis 20 Lernende pro Jahr' }
+    claim: 'persönlich / verbindlich',
+    /* Zahlen aus der Besprechung vom 14.12.2026: über 100 Mitarbeitende, über 20 Lernende in sieben Berufen.
+       Verwendet auf Startseite, Unternehmen, Mitarbeitende und Karriere. */
+    staff: 'über 100',
+    lernende: { satz: 'Aktuell bilden wir über 20 Lernende in sieben Berufen aus.', titel: 'Über 20 Lernende in sieben Berufen' }
   },
 
+  /* Adressen Hinwil und Zürich bestätigt in der Besprechung vom 14.12.2026, Telefon über den Hauptsitz. */
   locations: [
     { id: 'wallisellen', name: 'Wallisellen', role: 'Hauptsitz', street: 'Kriesbachstrasse 3b', city: '8304 Wallisellen', phone: '044 312 34 41', href: '+41443123441' },
     { id: 'winterthur', name: 'Winterthur', role: 'Standort', street: 'Riedhofstrasse 67', city: '8408 Winterthur', phone: '052 551 88 99', href: '+41525518899' },
-    /* TODO K01 (B12): Adressen und Telefonnummern für Hinwil und Zürich von Rokitzky bestätigen lassen. Laut Handelsregister
-       besteht eine Zweigniederlassung an der Winterthurerstrasse 284, 8057 Zürich. Danach nur hier street, city, phone und href
-       ergänzen: Kontakt, Karte, Footer und JSON-LD übernehmen die Angaben. Danach prerender neu ausführen und die
-       Kontaktseite ansehen (dann sieben Karten im Raster). */
-    { id: 'hinwil', name: 'Hinwil', role: 'Standort' },
-    { id: 'zuerich', name: 'Zürich', role: 'Standort' }
+    { id: 'hinwil', name: 'Hinwil', role: 'Standort', street: 'Wässeristrasse 25', city: '8340 Hinwil', phone: '044 312 34 41', href: '+41443123441' },
+    { id: 'zuerich', name: 'Zürich', role: 'Standort', street: 'Winterthurerstrasse 284', city: '8057 Zürich', phone: '044 312 34 41', href: '+41443123441' }
   ],
 
-  /* Die fünf Bereiche der bisherigen Website */
+  /* Die fünf Bereiche. Aufbau je Seite: Slogan (band), Intro (lead), Schwerpunkte mit dem eigenen Gewerk zuerst und
+     Service und Wartung zuletzt (related), passendes Bild, Kontakt. */
   // Felder je Bereich und Schwerpunkt: lead = Einleitung auf der Seite; desc = Beschreibung für Google und Vorschauen
   // (120 bis 155 Zeichen); seo = Thema im Seitentitel, falls es vom Titel abweicht (Titel höchstens 60 Zeichen).
   areas: [
     {
-      slug: 'heizung-kaelte', zu: 'zu Heizung und Kälte', no: '01', band: 'Wir reparieren auch Anlagen, die nicht von uns sind.', title: 'Heizung und Kälte', img: 'heizung-schweissen', pos: '62% 72%', bandImg: 'heli-dach', bandMpos: '76% 50%', cta: ['weste-anschlagen-t', '50% 76%', 'weste-anschlagen', '50% 50%'],
+      slug: 'heizung-kaelte', zu: 'zu Heizung und Kälte', no: '01', band: 'Warm im Winter, kühl im Sommer.', title: 'Heizung und Kälte', img: 'heizung-schweissen', pos: '62% 72%', bandImg: 'heli-dach', bandMpos: '76% 50%', cta: ['weste-anschlagen-t', '50% 76%', 'weste-anschlagen', '50% 50%'],
       short: 'Wir planen, bauen, warten und sanieren Heizungsanlagen und Kälteanlagen.',
-      lead: 'Ob Neubau oder Sanierung: Wir planen und bauen Heizungsanlagen und Kälteanlagen, halten sie instand und ersetzen bestehende Anlagen. Planern stehen wir als Experten und Berater zur Seite.',
-      desc: 'Ob Neubau oder Sanierung: Wir planen und bauen Heizungsanlagen und Kälteanlagen, halten sie instand und ersetzen bestehende Anlagen.',
-      items: ['Wir planen und bauen neue Heizungsanlagen und Kälteanlagen', 'Wir halten Heizungsanlagen und Kälteanlagen instand', 'Wir sanieren und ersetzen bestehende Anlagen', 'Wir konzipieren Heizsysteme und stehen Planern als Experten und Berater zur Seite', 'Wir reparieren alle Anlagen für Heizung, Lüftung und Klima, auch die, die nicht von uns installiert wurden'],
-      related: ['kaelteanlagen', 'sanierungen', 'retrofit', 'waermepumpen-service']
+      lead: 'Ob Neubau oder Sanierung: Wir planen und bauen Heizungsanlagen und Kälteanlagen, halten sie instand und ersetzen bestehende Anlagen. Wir konzipieren Heizsysteme und stehen Kunden und Projektpartnern als Experten und Berater zur Seite.',
+      desc: 'Heizung und Kälte im Kanton Zürich: Wir planen, bauen, warten und sanieren Heizungsanlagen und Kälteanlagen und beraten Kunden und Projektpartner.',
+      items: ['Wir planen und bauen neue Heizungsanlagen und Kälteanlagen', 'Wir halten Heizungsanlagen und Kälteanlagen instand', 'Wir sanieren und ersetzen bestehende Anlagen', 'Wir konzipieren Heizsysteme und stehen Kunden und Projektpartnern als Experten und Berater zur Seite', 'Wir reparieren Anlagen für Heizung und Kälte, auch die, die nicht von uns installiert wurden'],
+      related: ['heizungsanlagen', 'kaelteanlagen', 'sanierungen', 'retrofit', 'waermepumpen-service', 'service-wartung']
     },
     {
-      slug: 'lueftung-klima', zu: 'zu Lüftung und Klima', no: '02', band: 'Seit über 50 Jahren für ein gutes Gebäudeklima.', title: 'Lüftung und Klima', img: 'lueftung-montage', pos: '50% 40%', bandImg: 'holzdecke', bandMpos: '100% 50%', cta: ['lueftung-service-t', '50% 37%', 'lueftung-service', '50% 50%'],
+      slug: 'lueftung-klima', zu: 'zu Lüftung und Klima', no: '02', band: 'Seit 1970 für ein gutes Gebäudeklima.', title: 'Lüftung und Klima', img: 'lueftung-montage', pos: '50% 40%', bandImg: 'lueftung-halle', bandMpos: '50% 50%', cta: ['lueftung-service-t', '50% 37%', 'lueftung-service', '50% 50%'],
       short: 'Lüftungsanlagen und Klimaanlagen für ein gutes Raumklima.',
       lead: 'Wir konzipieren und bauen Lüftungsanlagen und Klimaanlagen, sanieren und warten sie und verbessern das Raumklima in bestehenden Gebäuden. Zudem beraten wir und erstellen Expertisen.',
-      desc: 'Wir konzipieren und bauen Lüftungsanlagen und Klimaanlagen, sanieren und warten sie und verbessern das Raumklima in bestehenden Gebäuden.',
-      items: ['Wir konzipieren und bauen Lüftungsanlagen und Klimaanlagen', 'Wir sanieren und warten Lüftungsanlagen', 'Wir überprüfen und verbessern das Raumklima', 'Wir beraten und erstellen Expertisen'],
-      related: ['lueftungsanlagen', 'klimaanlagen', 'lueftungsreinigung', 'brandschutzklappen', 'retrofit']
+      desc: 'Lüftung und Klima im Kanton Zürich: Lüftungsanlagen mit Wärmerückgewinnung, Klimaanlagen und Splitanlagen. Planung, Bau, Sanierung und Wartung.',
+      items: ['Wir konzipieren und bauen Lüftungsanlagen und Klimaanlagen', 'Wir planen Wärmerückgewinnung, Befeuchtung und Entfeuchtung', 'Wir sanieren und warten Lüftungsanlagen und Klimaanlagen', 'Wir überprüfen und verbessern das Raumklima', 'Wir beraten und erstellen Expertisen'],
+      related: ['lueftungsanlagen', 'klimaanlagen', 'lueftungsreinigung', 'brandschutzklappen', 'retrofit', 'service-wartung']
     },
     {
-      slug: 'sanitaer', zu: 'zu Sanitär', no: '03', band: 'Wir planen, installieren und unterhalten Sanitäranlagen.', title: 'Sanitär', img: 'sanitaer-flex', pos: '50% 40%', bandImg: 'pressfittings', bandMpos: '51% 50%', cta: ['rohrgang-team-t', '50% 55%', 'rohrgang-team', '50% 50%'],
+      slug: 'sanitaer', zu: 'zu Sanitär', no: '03', band: 'Sauberes Trinkwasser, vom Keller bis unters Dach.', title: 'Sanitär', img: 'sanitaer-flex', pos: '50% 40%', bandImg: 'pressfittings', bandMpos: '51% 50%', cta: ['installationen-schacht-t', '50% 76%', 'installationen-schacht', '50% 50%'],
       short: 'Vom Einfamilienhaus bis zum ganzen Quartier.',
-      lead: 'Wir planen Sanitäranlagen für ein Einfamilienhaus oder ein ganzes Quartier und installieren sie in einer einzelnen Nasszelle oder in einer ganzen Überbauung. Danach unterhalten wir die Systeme.',
-      desc: 'Wir planen und installieren Sanitäranlagen, von der einzelnen Nasszelle bis zur ganzen Überbauung, und unterhalten die Systeme danach.',
-      items: ['Wir planen und konzipieren Sanitäranlagen für ein Einfamilienhaus oder ein ganzes Quartier', 'Wir installieren Sanitäranlagen in einer einzigen Nasszelle oder in einer ganzen Überbauung', 'Wir sorgen für Warmwasser, Kaltwasser und Abwasser', 'Wir unterhalten die Systeme', 'Wir erstellen Gutachten und überprüfen Konzepte'],
-      related: ['sanierungen', 'umbauten', 'service-wartung']
+      lead: 'Wir planen Sanitäranlagen für ein Einfamilienhaus oder ein ganzes Quartier und installieren sie in einer einzelnen Nasszelle oder in einer ganzen Überbauung. Danach unterhalten wir die Systeme und sorgen für hygienisches Trinkwasser.',
+      desc: 'Sanitär im Kanton Zürich: Wir planen und installieren Sanitäranlagen, sorgen für Trinkwasserhygiene, entkalken Boiler und unterhalten die Systeme.',
+      items: ['Wir planen und konzipieren Sanitäranlagen für ein Einfamilienhaus oder ein ganzes Quartier', 'Wir installieren Sanitäranlagen in einer einzigen Nasszelle oder in einer ganzen Überbauung', 'Wir sorgen für Warmwasser, Kaltwasser und Abwasser', 'Wir sorgen für hygienisches Trinkwasser und entkalken Boiler', 'Wir unterhalten die Systeme', 'Wir erstellen Gutachten und überprüfen Konzepte'],
+      related: ['trinkwasserhygiene', 'boilerentkalkung', 'sanierungen', 'umbauten', 'service-wartung']
     },
     {
-      slug: 'erneuerbare-energien', zu: 'zu erneuerbaren Energien', no: '04', band: 'Erneuerbare Energien für neue und bestehende Anlagen.', title: 'Erneuerbare Energien', img: 'speicher', pos: '50% 50%', bandImg: 'photovoltaik', bandMpos: '28% 50%', cta: ['weste-dach-t', '50% 58%', 'weste-dach', '50% 50%'],
+      slug: 'erneuerbare-energien', zu: 'zu erneuerbaren Energien', no: '04', band: 'Die Energiewende beginnt im Heizungskeller.', title: 'Erneuerbare Energien', img: 'photovoltaik', pos: '50% 60%', bandImg: 'waermepumpe-service', bandMpos: '30% 50%', cta: ['weste-dach-t', '50% 58%', 'weste-dach', '50% 50%'],
       short: 'Wärmepumpen, Speicher und thermische Solaranlagen in der Haustechnik.',
-      lead: 'Wir binden Wärmepumpen, Speicher und thermische Solaranlagen in die Haustechnik ein und ergänzen bestehende Systeme. Wir kennen uns mit Nahwärmeverbünden und Spezialanlagen aus, bauen Anlagen zur Energierückgewinnung und erstellen Energiesimulationen und Gebäudesimulationen.',
-      desc: 'Wir binden Wärmepumpen, Speicher und thermische Solaranlagen in die Haustechnik ein und bauen Anlagen zur Energierückgewinnung.',
+      lead: 'Wie die energetische Zukunft genau aussieht, weiss heute niemand. Wir wissen, was wir können: Wir binden Wärmepumpen, Speicher und thermische Solaranlagen in die Haustechnik ein, ergänzen bestehende Systeme und bauen Anlagen zur Energierückgewinnung. Wir kennen uns mit Nahwärmeverbünden und Spezialanlagen aus und erstellen Energiesimulationen und Gebäudesimulationen.',
+      desc: 'Erneuerbare Energien im Kanton Zürich: Wärmepumpen, Speicher, thermische Solaranlagen, Wärmeverbünde und Energierückgewinnung für neue und bestehende Gebäude.',
       items: ['Wir binden Wärmepumpen, Speicher und thermische Solaranlagen in die Haustechnik ein', 'Wir ergänzen bestehende Systeme für Heizung, Lüftung und Klima', 'Wir kennen uns mit Nahwärmeverbünden und Spezialanlagen aus', 'Wir bauen Anlagen zur Energierückgewinnung', 'Wir konzipieren und stehen beratend zur Seite', 'Wir erstellen Energiesimulationen und Gebäudesimulationen'],
-      related: ['energetische-modernisierung', 'waermepumpen-service', 'retrofit']
+      related: ['energetische-modernisierung', 'waermepumpen-service', 'retrofit', 'service-wartung']
     },
     {
-      slug: 'service-unterhalt', zu: 'zu Service und Unterhalt', no: '05', band: 'Pikettdienst rund um die Uhr: 076 434 17 17.', title: 'Service und Unterhalt', img: 'service-check', pos: '62% 45%', bandImg: 'service-tablet', bandMpos: '30% 50%', cta: ['abstimmung-t', '50% 71%', 'abstimmung', '50% 50%'],
+      slug: 'service-unterhalt', zu: 'zu Service und Unterhalt', no: '05', band: 'Wir reparieren auch Anlagen, die nicht von uns sind.', title: 'Service und Unterhalt', img: 'service-check', pos: '62% 45%', bandImg: 'service-kleber', bandMpos: '20% 50%', cta: ['steuerung-service-t', '50% 37%', 'steuerung-service', '50% 50%'], service: true,
       short: 'Wartung, Service und Pikettdienst rund um die Uhr.',
-      lead: 'Wir kümmern uns nach der Inbetriebnahme um Service und Unterhalt Ihrer Anlagen für Heizung, Lüftung, Klima und Sanitär, kennen die Servicezyklen und planen die regelmässigen Wartungen über die gesamte Lebensdauer, auch bei Anlagen, die wir nicht installiert haben.',
-      desc: 'Service und Unterhalt für Heizung, Lüftung, Klima und Sanitär, auch bei Anlagen, die wir nicht installiert haben. Pikettdienst rund um die Uhr.',
-      items: ['Wir kümmern uns nach der Inbetriebnahme um Service und Unterhalt', 'Wir kennen die Servicezyklen und planen die regelmässigen Wartungen', 'Wir betreuen auch Anlagen, die wir nicht installiert haben', 'Unser Pikettdienst ist 24/7 erreichbar: 076 434 17 17'],
-      related: ['service-wartung', 'wartungsvertraege', 'stoerungsdienst-pikett', 'waermepumpen-service']
+      lead: 'Nach der Inbetriebnahme kümmern wir uns um Service und Unterhalt Ihrer Anlagen für Heizung, Lüftung, Klima, Kälte und Sanitär. Wir planen die Wartungen über die ganze Lebensdauer, wechseln Filter, reinigen Lüftungsanlagen und Leitungen, messen die Hygiene im Trinkwasser, führen Inspektionen durch und beheben Störungen, auch bei Anlagen, die wir nicht installiert haben.',
+      desc: 'Service und Unterhalt für Heizung, Lüftung, Klima, Kälte und Sanitär im Kanton Zürich, auch für Fremdanlagen. Pikettdienst rund um die Uhr.',
+      items: ['Wartung nach Plan für Heizung, Lüftung, Klima, Kälte und Sanitär', 'Lüftung: Filterwechsel, Reinigungen und Störungsbehebung', 'Leitungsreinigungen und Hygienemessungen im Trinkwasser', 'Inspektionen und Kontrollen', 'Service auch für Anlagen, die wir nicht installiert haben', 'Pikettdienst rund um die Uhr: 076 434 17 17'],
+      related: ['service-wartung', 'wartungsvertraege', 'lueftungsreinigung', 'trinkwasserhygiene', 'boilerentkalkung', 'waermepumpen-service', 'stoerungsdienst-pikett']
     }
   ],
 
   /* Schwerpunkte für Google und KI Suche */
   groups: [
-    { id: 'klima', title: 'Klima und Kälte', items: ['klimaanlagen', 'kaelteanlagen', 'retrofit'] },
+    { id: 'heizung', title: 'Heizung und Kälte', items: ['heizungsanlagen', 'kaelteanlagen', 'retrofit'] },
+    { id: 'klima', title: 'Klima', items: ['klimaanlagen'] },
     { id: 'lueftung', title: 'Lüftung', items: ['lueftungsanlagen', 'lueftungsreinigung', 'brandschutzklappen'] },
+    { id: 'sanitaer', title: 'Sanitär', items: ['trinkwasserhygiene', 'boilerentkalkung'] },
     { id: 'service', title: 'Service', items: ['service-wartung', 'wartungsvertraege', 'stoerungsdienst-pikett', 'waermepumpen-service'] },
     { id: 'sanierung', title: 'Sanierung', items: ['sanierungen', 'umbauten', 'energetische-modernisierung'] }
   ],
 
+  /* Schwerpunktseiten. area = Bereich, unter dem die Seite steht (Brotkrumen und Kicker). teaser = Kurztext auf der
+     Seite des Bereichs; lead, items und body stehen nur auf der Schwerpunktseite, damit sich nichts wiederholt.
+     Neue Texte vom 15.12.2026, Freigabe durch die W. Rokitzky AG ausstehend. */
   focus: {
-    'klimaanlagen': {
-      title: 'Klimaanlagen', zu: 'zu Klimaanlagen', group: 'klima', img: 'klima-kleber', m: 'klima-kleber-t', pos: '50% 50%', mpos: '20% 50%', cta: ['klima-kran-t', '50% 71%', 'klima-kran', '50% 50%'],
-      h1: 'Klimaanlagen', sub: 'Planung, Einbau und Service',
-      lead: 'Wir konzipieren und bauen Klimaanlagen, warten sie und verbessern das Raumklima in bestehenden Gebäuden.',
-      desc: 'Wir planen und bauen Klimaanlagen, warten sie und ersetzen bestehende Anlagen. Störungen beheben wir über unseren Pikettdienst rund um die Uhr.',
-      items: ['Beratung und Planung', 'Einbau und Inbetriebnahme', 'Wartung und Service', 'Ersatz und Modernisierung bestehender Anlagen', 'Störungsbehebung über den Pikettdienst'],
+    'heizungsanlagen': {
+      title: 'Heizungsanlagen', zu: 'zu Heizungsanlagen', group: 'heizung', area: 'heizung-kaelte', img: 'heizung-rohre', m: 'heizung-rohre-t', pos: '50% 50%', mpos: '27% 50%', cta: ['weste-anschlagen-t', '50% 76%', 'weste-anschlagen', '50% 50%'],
+      h1: 'Heizungsanlagen', sub: 'Planung, Bau, Ersatz und Service',
+      teaser: 'Neue Heizungen planen und bauen, bestehende ersetzen und warten, vom Einfamilienhaus bis zur Überbauung.',
+      lead: 'Wir planen und bauen Heizungsanlagen für Neubauten und bestehende Gebäude, ersetzen alte Anlagen und halten sie danach instand. Kunden und Projektpartnern stehen wir als Experten und Berater zur Seite.',
+      seo: 'Heizungsanlagen und Heizungsersatz',
+      desc: 'Heizungsanlagen im Kanton Zürich: Wir planen, bauen, ersetzen und warten Heizungen, mit Wärmepumpe oder Anschluss an einen Wärmeverbund.',
+      items: ['Planung und Bau neuer Heizungsanlagen', 'Heizungsersatz in bestehenden Gebäuden', 'Wärmepumpen, Speicher und Anschluss an Wärmeverbünde', 'Instandhaltung und Reparaturen', 'Beratung für Kunden und Projektpartner'],
+      body: [
+        ['Heizungsersatz im Kanton Zürich', 'Seit dem 1. September 2022 gilt im Kanton Zürich das revidierte Energiegesetz: Ölheizungen und Gasheizungen in bestehenden Gebäuden werden am Ende ihrer Lebensdauer durch klimafreundliche Heizungen ersetzt, wenn das technisch möglich und finanziell tragbar ist. Wir zeigen Ihnen, welche Lösung zu Ihrem Gebäude passt, zum Beispiel eine Wärmepumpe oder der Anschluss an einen Wärmeverbund, und setzen sie um.'],
+        ['Von der Planung bis zum Service', 'Wir prüfen den Bestand vor Ort, planen die neue Anlage und bauen sie ein. Nach der Inbetriebnahme kümmern wir uns um Wartung und Service. Bei einer Störung erreichen Sie unseren Pikettdienst rund um die Uhr.']
+      ],
       faq: [
-        ['Übernehmen Sie Planung, Einbau und Service?', 'Ja. Wir konzipieren, bauen und warten Klimaanlagen und begleiten die Anlage über die ganze Lebensdauer.'],
-        ['Warten Sie auch Klimaanlagen, die Sie nicht selbst eingebaut haben?', 'Ja. Wir planen die Servicezyklen auch für Anlagen, die nicht von uns gebaut wurden.']
+        ['Muss ich meine Ölheizung oder Gasheizung ersetzen?', 'Im Kanton Zürich gilt seit dem 1. September 2022: Wird eine Ölheizung oder Gasheizung in einem bestehenden Gebäude ersetzt, kommt in der Regel eine klimafreundliche Heizung zum Einsatz, sofern das technisch möglich und finanziell tragbar ist. Wir beraten Sie zu den Möglichkeiten.'],
+        ['Planen Sie die neue Heizung auch?', 'Ja. Wir planen und bauen Heizungsanlagen und stehen Kunden und Projektpartnern als Experten und Berater zur Seite.'],
+        ['Reparieren Sie auch Heizungen anderer Installateure?', 'Ja. Wir reparieren und warten auch Anlagen, die nicht von uns gebaut wurden.']
       ]
     },
     'kaelteanlagen': {
-      title: 'Kälteanlagen', zu: 'zu Kälteanlagen', group: 'klima', img: 'kaelte-kran', m: 'kaelte-kran-t', pos: '50% 50%', mpos: '34% 50%', cta: ['kran-fuehren-t', '50% 65%', 'kran-fuehren', '50% 50%'],
+      title: 'Kälteanlagen', zu: 'zu Kälteanlagen', group: 'heizung', area: 'heizung-kaelte', img: 'kaelte-kran', m: 'kaelte-kran-t', pos: '50% 50%', mpos: '34% 50%', cta: ['kran-fuehren-t', '50% 65%', 'kran-fuehren', '50% 50%'],
       h1: 'Kälteanlagen', sub: 'Planung, Bau, Wartung und Sanierung',
+      teaser: 'Kälteanlagen planen, bauen, warten und sanieren, auch Anlagen anderer Installateure.',
       lead: 'Wir planen, bauen, warten und sanieren Kälteanlagen und reparieren auch Anlagen, die nicht von uns stammen.',
       desc: 'Wir planen, bauen, warten und sanieren Kälteanlagen und reparieren auch Anlagen anderer Installateure. Pikettdienst rund um die Uhr.',
       items: ['Planung und Bau', 'Wartung und Service', 'Sanierung bestehender Kälteanlagen', 'Reparaturen an Fremdanlagen', 'Pikettdienst rund um die Uhr'],
+      body: [
+        ['Kälte, die zuverlässig läuft', 'Kälteanlagen kühlen Räume, Lager und technische Anlagen. Damit sie zuverlässig und effizient laufen, planen wir sie passend zum Gebäude, bauen sie ein und warten sie regelmässig. Bestehende Anlagen prüfen wir und zeigen, ob sich eine Sanierung oder ein Retrofit lohnt.'],
+        ['Wartung und Störungen', 'Regelmässige Wartung hält Kälteanlagen effizient und verlängert ihre Lebensdauer. Fällt eine Anlage aus, ist unser Pikettdienst rund um die Uhr erreichbar: 076 434 17 17.']
+      ],
       faq: [
         ['Reparieren Sie auch Kälteanlagen anderer Installateure?', 'Ja. Wir reparieren und warten auch Anlagen, die nicht von uns gebaut wurden.'],
-        ['Was tun bei einer Störung ausserhalb der Bürozeiten?', 'Unser Pikettdienst ist 24/7 unter 076 434 17 17 erreichbar.']
+        ['Lohnt sich die Sanierung einer bestehenden Kälteanlage?', 'Das hängt vom Zustand der Anlage ab. Wir prüfen den Bestand vor Ort und zeigen Ihnen, ob eine Sanierung, ein Retrofit oder ein Ersatz sinnvoll ist.'],
+        ['Was tun bei einer Störung ausserhalb der Bürozeiten?', 'Unser Pikettdienst ist rund um die Uhr unter 076 434 17 17 erreichbar.']
       ]
     },
-    /* TODO K07 (B14): Retrofit und die übrigen Schwerpunkte auf 300 bis 600 Wörter ausbauen, Inhalte im Gespräch mit einer Fachperson
-       von Rokitzky erheben (wann es sich lohnt, typische Anlagen, Ablauf, Region, Beispielprojekt, 5 bis 8 echte Kundenfragen). */
     'retrofit': {
-      title: 'Retrofit', zu: 'zu Retrofit', group: 'klima', img: 'monteur-himmel', m: 'monteur-himmel-t', pos: '50% 50%', mpos: '100% 50%', cta: ['weste-kranlast-t', '50% 76%', 'weste-kranlast', '50% 50%'],
+      title: 'Retrofit', zu: 'zu Retrofit', group: 'heizung', area: 'heizung-kaelte', img: 'monteur-himmel', m: 'monteur-himmel-t', pos: '50% 50%', mpos: '100% 50%', cta: ['weste-kranlast-t', '50% 76%', 'weste-kranlast', '50% 50%'],
       h1: 'Retrofit', sub: 'Bestehende Anlagen modernisieren',
+      teaser: 'Bestehende Anlagen gezielt modernisieren, statt sie ganz zu ersetzen.',
       lead: 'Nicht jede Anlage muss ersetzt werden. Wir prüfen den Bestand, erweitern bestehende Haustechnik gezielt und binden neue Komponenten und erneuerbare Energien sauber ein.',
       seo: 'Retrofit bestehender Anlagen',
       desc: 'Nicht jede Anlage muss ersetzt werden. Wir prüfen den Bestand, erweitern bestehende Haustechnik gezielt und binden erneuerbare Energien ein.',
       items: ['Analyse der bestehenden Anlage', 'Gezielte Erweiterung bestehender Haustechnik', 'Einbindung erneuerbarer Energien', 'Service nach dem Umbau'],
+      body: [
+        ['Wann sich ein Retrofit lohnt', 'Ein Retrofit lohnt sich, wenn wichtige Teile einer Anlage noch gut sind, einzelne Komponenten aber veraltet, ineffizient oder schwer zu ersetzen sind. Wir prüfen den Bestand, zeigen die Möglichkeiten und erneuern gezielt, was nötig ist.'],
+        ['Ablauf', 'Zuerst analysieren wir die bestehende Anlage vor Ort. Danach besprechen wir mit Ihnen, was erneuert wird, planen den Umbau und führen ihn aus. Nach dem Umbau übernehmen wir den Service.']
+      ],
       faq: [
         ['Lohnt sich ein Retrofit statt einer neuen Anlage?', 'Das hängt vom Zustand der Anlage ab. Wir prüfen den Bestand vor Ort und besprechen mit Ihnen, was sinnvoll ist.'],
+        ['Binden Sie bei einem Retrofit erneuerbare Energien ein?', 'Ja. Wir binden neue Komponenten und erneuerbare Energien in bestehende Haustechnik ein.'],
         ['Arbeiten Sie auch an Anlagen anderer Hersteller?', 'Ja. Wir arbeiten auch an Anlagen, die nicht von uns gebaut wurden.']
       ]
     },
     'lueftungsanlagen': {
-      title: 'Lüftungsanlagen', zu: 'zu Lüftungsanlagen', group: 'lueftung', img: 'halle-geraete', m: 'halle-geraete-t', pos: '50% 50%', mpos: '28% 50%', cta: ['halle-team-t', '50% 76%', 'halle-team', '50% 50%'],
+      title: 'Lüftungsanlagen', zu: 'zu Lüftungsanlagen', group: 'lueftung', area: 'lueftung-klima', img: 'halle-geraete', m: 'halle-geraete-t', pos: '50% 50%', mpos: '28% 50%', cta: ['halle-team-t', '50% 76%', 'halle-team', '50% 50%'],
       h1: 'Lüftungsanlagen', sub: 'Planung, Bau und Service',
+      teaser: 'Lüftungsanlagen mit Wärmerückgewinnung, Befeuchtung und Entfeuchtung planen, bauen und warten.',
       lead: 'Wir planen und bauen Lüftungsanlagen, betreuen sie im Service und verbessern das Raumklima in bestehenden Gebäuden. Dazu beraten wir und erstellen Gutachten.',
-      desc: 'Wir planen und bauen Lüftungsanlagen, betreuen sie im Service und verbessern das Raumklima in bestehenden Gebäuden. Dazu erstellen wir Gutachten.',
-      items: ['Planung und Bau', 'Service und Wartung', 'Verbesserung des Raumklimas', 'Beratung und Gutachten', 'Wärmerückgewinnung'],
+      desc: 'Lüftungsanlagen im Kanton Zürich: Planung, Bau und Service, mit Wärmerückgewinnung, Befeuchtung und Entfeuchtung. Auch für bestehende Gebäude.',
+      items: ['Planung und Bau', 'Wärmerückgewinnung', 'Befeuchtung und Entfeuchtung', 'Service und Wartung', 'Verbesserung des Raumklimas', 'Beratung und Gutachten'],
+      body: [
+        ['Frische Luft mit wenig Energie', 'Eine Lüftungsanlage ersetzt verbrauchte Raumluft durch frische Aussenluft. Mit Wärmerückgewinnung nutzt sie die Wärme der Abluft, um die frische Luft vorzuwärmen. Wo es nötig ist, befeuchten oder entfeuchten wir die Luft, damit das Raumklima stimmt.'],
+        ['Für Neubau und Bestand', 'Wir planen Lüftungsanlagen für Neubauten und verbessern das Raumklima in bestehenden Gebäuden. Nach der Inbetriebnahme warten wir die Anlage, wechseln Filter und reinigen sie bei Bedarf.']
+      ],
       faq: [
         ['Können Sie das Raumklima in einem bestehenden Gebäude verbessern?', 'Ja. Die Verbesserung des Raumklimas in bestehenden Gebäuden gehört zu unseren Aufgaben, inklusive Beratung und Gutachten.'],
-        ['Bauen Sie auch Lüftungsanlagen mit Wärmerückgewinnung?', 'Ja. Wärmerückgewinnung ist Teil unserer Leistungen.']
+        ['Bauen Sie auch Lüftungsanlagen mit Wärmerückgewinnung?', 'Ja. Wärmerückgewinnung ist Teil unserer Leistungen.'],
+        ['Können Sie die Luft auch befeuchten oder entfeuchten?', 'Ja. Wo es nötig ist, planen wir Befeuchtung und Entfeuchtung mit ein.']
+      ]
+    },
+    'klimaanlagen': {
+      title: 'Klimaanlagen', zu: 'zu Klimaanlagen', group: 'klima', area: 'lueftung-klima', img: 'klima-kleber', m: 'klima-kleber-t', pos: '50% 50%', mpos: '20% 50%', cta: ['klima-kran-t', '50% 71%', 'klima-kran', '50% 50%'],
+      h1: 'Klimaanlagen', sub: 'Planung, Einbau und Service',
+      teaser: 'Klimaanlagen und Splitanlagen planen, einbauen und warten.',
+      lead: 'Wir konzipieren und bauen Klimaanlagen und Splitanlagen, warten sie und verbessern das Raumklima in bestehenden Gebäuden.',
+      desc: 'Klimaanlagen und Splitanlagen im Kanton Zürich: Beratung, Planung, Einbau und Wartung. Störungen beheben wir über den Pikettdienst rund um die Uhr.',
+      items: ['Beratung und Planung', 'Klimaanlagen und Splitanlagen', 'Einbau und Inbetriebnahme', 'Wartung und Service', 'Ersatz und Modernisierung bestehender Anlagen', 'Störungsbehebung über den Pikettdienst'],
+      body: [
+        ['Klimaanlage oder Splitanlage', 'Eine Splitanlage kühlt einzelne Räume: Das Innengerät im Raum ist mit einem Aussengerät verbunden. Für ganze Gebäude oder grössere Flächen planen wir zentrale Klimaanlagen, oft zusammen mit der Lüftung. Welche Lösung passt, hängt vom Gebäude und von der Nutzung ab.'],
+        ['Wartung', 'Regelmässige Wartung sorgt dafür, dass Klimaanlagen zuverlässig und sparsam laufen. Wir planen die Servicezyklen, auch für Anlagen, die nicht von uns gebaut wurden.']
+      ],
+      faq: [
+        ['Übernehmen Sie Planung, Einbau und Service?', 'Ja. Wir konzipieren, bauen und warten Klimaanlagen und begleiten die Anlage über die ganze Lebensdauer.'],
+        ['Bauen Sie auch Splitanlagen für einzelne Räume ein?', 'Ja. Wir planen und bauen Splitanlagen für einzelne Räume und Klimaanlagen für ganze Gebäude.'],
+        ['Warten Sie auch Klimaanlagen, die Sie nicht selbst eingebaut haben?', 'Ja. Wir planen die Servicezyklen auch für Anlagen, die nicht von uns gebaut wurden.']
       ]
     },
     'lueftungsreinigung': {
-      title: 'Lüftungsreinigung', zu: 'zur Lüftungsreinigung', group: 'lueftung', img: 'rohre-detail', m: 'rohre-detail-t', pos: '50% 50%', mpos: '88% 50%', cta: ['geraet-oeffnen-team-t', '50% 71%', 'geraet-oeffnen-team', '50% 50%'],
+      title: 'Lüftungsreinigung', zu: 'zur Lüftungsreinigung', group: 'lueftung', area: 'lueftung-klima', img: 'rohre-detail', m: 'rohre-detail-t', pos: '50% 50%', mpos: '88% 50%', cta: ['geraet-oeffnen-team-t', '50% 71%', 'geraet-oeffnen-team', '50% 50%'],
       h1: 'Lüftungsreinigung', sub: 'Reinigung, Filterwechsel und Dokumentation',
+      teaser: 'Lüftungsanlagen reinigen, Filter wechseln und den Zustand dokumentieren.',
       lead: 'Wir reinigen Lüftungsanlagen, wechseln Filter und dokumentieren den Zustand Ihrer Anlage.',
       desc: 'Wir reinigen Lüftungsanlagen, wechseln Filter und dokumentieren den Zustand Ihrer Anlage. Reinigung und Wartung stimmen wir aufeinander ab.',
       items: ['Reinigung von Lüftungsanlagen', 'Filterwechsel', 'Kontrolle und Dokumentation', 'Empfehlungen für die nächsten Servicezyklen'],
+      body: [
+        ['Warum reinigen?', 'Mit der Zeit lagern sich in Lüftungsanlagen Staub und Schmutz ab. Das belastet die Luft und kostet Energie. Regelmässige Reinigungen und Filterwechsel halten die Anlage hygienisch und effizient.'],
+        ['So gehen wir vor', 'Wir kontrollieren die Anlage, reinigen Geräte und Leitungen, wechseln die Filter und dokumentieren den Zustand. Reinigung und Wartung stimmen wir aufeinander ab und empfehlen die nächsten Servicezyklen.']
+      ],
       faq: [
+        ['Wie oft muss eine Lüftungsanlage gereinigt werden?', 'Das hängt von der Anlage und ihrer Nutzung ab. Wir kontrollieren den Zustand und empfehlen Ihnen die passenden Servicezyklen.'],
         ['Kann die Reinigung mit der Wartung kombiniert werden?', 'Ja. Wir stimmen Reinigung und Wartung aufeinander ab.'],
         ['Reinigen Sie auch Anlagen, die Sie nicht gebaut haben?', 'Ja. Wir betreuen auch Anlagen anderer Installateure.']
       ]
     },
     'brandschutzklappen': {
-      title: 'Brandschutzklappen', zu: 'zu Brandschutzklappen', group: 'lueftung', img: 'decke-installationen', m: 'decke-installationen-t', pos: '50% 50%', mpos: '42% 50%', cta: ['begehung-decke-t', '50% 65%', 'begehung-decke', '50% 50%'],
+      title: 'Brandschutzklappen', zu: 'zu Brandschutzklappen', group: 'lueftung', area: 'lueftung-klima', img: 'decke-installationen', m: 'decke-installationen-t', pos: '50% 50%', mpos: '42% 50%', cta: ['begehung-decke-t', '50% 65%', 'begehung-decke', '50% 50%'],
       h1: 'Brandschutzklappen', sub: 'Kontrolle und Instandhaltung',
+      teaser: 'Brandschutzklappen in Lüftungsanlagen kontrollieren, dokumentieren und instand setzen.',
       lead: 'Brandschutzklappen müssen im Ernstfall funktionieren. Wir kontrollieren Brandschutzklappen in Lüftungsanlagen, dokumentieren den Zustand und beheben Mängel.',
       desc: 'Brandschutzklappen müssen im Ernstfall funktionieren. Wir kontrollieren sie in Lüftungsanlagen, dokumentieren den Zustand und beheben Mängel.',
       items: ['Funktionskontrolle', 'Dokumentation', 'Instandsetzung bei Mängeln', 'Abstimmung mit Service und Lüftungsreinigung'],
+      body: [
+        ['Vorgeschrieben und wichtig', 'Brandschutzklappen verhindern im Brandfall, dass sich Feuer und Rauch über die Lüftung in andere Brandabschnitte ausbreiten. Die Brandschutzvorschriften der VKF verlangen, dass sie regelmässig kontrolliert und gewartet werden.'],
+        ['Kontrolle mit dem Lüftungsservice', 'Wir prüfen die Funktion der Klappen, dokumentieren den Zustand und beheben Mängel. Die Kontrolle stimmen wir mit Service und Lüftungsreinigung ab.']
+      ],
       faq: [
         ['Kann die Kontrolle mit dem Lüftungsservice kombiniert werden?', 'Ja. Wir stimmen die Kontrolle der Brandschutzklappen mit Service und Reinigung ab.'],
         ['Erhalte ich eine Dokumentation?', 'Ja. Wir dokumentieren den Zustand der kontrollierten Brandschutzklappen.']
       ]
     },
-    'service-wartung': {
-      title: 'Service und Wartung', zu: 'zu Service und Wartung', group: 'service', img: 'steuerung-service', m: 'steuerung-service-t', pos: '50% 50%', mpos: '82% 50%', cta: ['monteur-kniend-t', '50% 37%', 'monteur-kniend', '50% 50%'],
-      h1: 'Service und Wartung', sub: 'Für Heizung, Lüftung, Klima, Kälte und Sanitär',
-      lead: 'Nach der Inbetriebnahme kümmern wir uns um Service und Unterhalt. Wir warten Ihre Anlagen regelmässig, planen die Servicezyklen über die ganze Lebensdauer und sind bei Störungen rund um die Uhr erreichbar.',
-      desc: 'Wir warten Anlagen für Heizung, Lüftung, Klima, Kälte und Sanitär regelmässig, auch Anlagen anderer Installateure. Pikettdienst 24/7.',
-      items: ['Regelmässige Wartung', 'Servicezyklen über die ganze Lebensdauer', 'Service auch für Fremdanlagen', 'Pikettdienst 24/7'],
+    'trinkwasserhygiene': {
+      title: 'Trinkwasserhygiene', zu: 'zur Trinkwasserhygiene', group: 'sanitaer', area: 'sanitaer', img: 'pressfittings', m: 'pressfittings-t', pos: '50% 50%', mpos: '50% 50%', cta: ['rohre-detail-t', '50% 50%', 'rohre-detail', '50% 50%'], service: true,
+      h1: 'Trinkwasserhygiene', sub: 'Kontrolle, Hygienemessung und Leitungsreinigung',
+      teaser: 'Hygienisches Trinkwasser: Kontrollen, Hygienemessungen und Leitungsreinigungen.',
+      lead: 'Sauberes Trinkwasser ist das Wichtigste an einer Sanitäranlage. Wir kontrollieren Trinkwasserinstallationen, messen die Hygiene, reinigen Leitungen und beheben Schwachstellen.',
+      seo: 'Trinkwasserhygiene und Legionellen',
+      desc: 'Trinkwasserhygiene im Kanton Zürich: Wir kontrollieren Trinkwasserinstallationen, messen die Hygiene, reinigen Leitungen und entkalken Boiler.',
+      items: ['Kontrolle von Trinkwasserinstallationen', 'Hygienemessungen', 'Leitungsreinigungen', 'Beheben von Schwachstellen wie stehendem Wasser', 'Boilerentkalkung'],
+      body: [
+        ['Warum Hygiene wichtig ist', 'Legionellen und andere Keime vermehren sich vor allem in stehendem, lauwarmem Wasser. Kritisch sind deshalb wenig genutzte Leitungen, zu tiefe Temperaturen im Warmwasser und verkalkte Boiler. Eine gut geplante und gewartete Installation beugt dem vor.'],
+        ['Was wir tun', 'Wir prüfen die Installation vor Ort, messen die Hygiene, reinigen Leitungen und entkalken Boiler. Schwachstellen wie Leitungen ohne Durchfluss beheben wir. Bei einer Sanierung planen wir die Installation so, dass das Wasser nicht stehen bleibt.']
+      ],
       faq: [
+        ['Wie entstehen Legionellen im Trinkwasser?', 'Legionellen vermehren sich vor allem in stehendem, lauwarmem Wasser, zum Beispiel in wenig genutzten Leitungen oder in Boilern mit zu tiefer Temperatur.'],
+        ['Messen Sie die Hygiene in meinem Gebäude?', 'Ja. Hygienemessungen gehören zu unserem Service. Wir besprechen mit Ihnen, was gemessen wird, und zeigen die nächsten Schritte.'],
+        ['Reinigen Sie auch Leitungen?', 'Ja. Wir führen Leitungsreinigungen durch und entkalken Boiler.']
+      ]
+    },
+    'boilerentkalkung': {
+      title: 'Boilerentkalkung', zu: 'zur Boilerentkalkung', group: 'sanitaer', area: 'sanitaer', img: 'technikgang', m: 'technikgang-t', pos: '50% 50%', mpos: '40% 50%', cta: ['tablet-weste-t', '50% 37%', 'tablet-weste', '50% 50%'], service: true,
+      h1: 'Boilerentkalkung', sub: 'Entkalken, kontrollieren und warten',
+      teaser: 'Boiler entkalken, damit das Warmwasser hygienisch bleibt und weniger Energie braucht.',
+      lead: 'Kalk im Boiler kostet Energie und kann die Hygiene beeinträchtigen. Wir entkalken Boiler, kontrollieren die Anlage und sorgen dafür, dass Ihr Warmwasser sauber bleibt.',
+      desc: 'Boilerentkalkung im Kanton Zürich: Wir entkalken Boiler, kontrollieren die Anlage und sorgen für hygienisches Warmwasser, auch bei Fremdanlagen.',
+      items: ['Entkalkung des Boilers', 'Kontrolle der Anlage', 'Empfehlung für die nächste Entkalkung', 'Auch für Boiler anderer Installateure'],
+      body: [
+        ['Warum entkalken?', 'Je nach Wasserhärte lagert sich im Boiler Kalk ab. Die Kalkschicht verschlechtert die Wärmeübertragung, das kostet Energie und verkürzt die Lebensdauer. Zudem bietet Kalk Keimen eine Oberfläche. Eine regelmässige Entkalkung hält den Boiler sauber und effizient.'],
+        ['Wie oft?', 'Wie oft ein Boiler entkalkt werden muss, hängt von der Wasserhärte und vom Verbrauch ab. Wir kontrollieren Ihren Boiler und empfehlen Ihnen den passenden Rhythmus.']
+      ],
+      faq: [
+        ['Wie oft muss ein Boiler entkalkt werden?', 'Das hängt von der Wasserhärte und vom Verbrauch ab. Wir kontrollieren Ihren Boiler und empfehlen Ihnen den passenden Rhythmus.'],
+        ['Entkalken Sie auch Boiler, die Sie nicht eingebaut haben?', 'Ja. Wir übernehmen den Service auch für Anlagen anderer Installateure.'],
+        ['Wie erreiche ich den Service?', 'Per Mail an service@rokitzky.ch oder telefonisch unter 044 312 34 41.']
+      ]
+    },
+    'service-wartung': {
+      title: 'Service und Wartung', zu: 'zu Service und Wartung', group: 'service', area: 'service-unterhalt', img: 'steuerung-service', m: 'steuerung-service-t', pos: '50% 50%', mpos: '82% 50%', cta: ['monteur-kniend-t', '50% 37%', 'monteur-kniend', '50% 50%'], service: true,
+      h1: 'Service und Wartung', sub: 'Für Heizung, Lüftung, Klima, Kälte und Sanitär',
+      teaser: 'Regelmässige Wartung für Heizung, Lüftung, Klima, Kälte und Sanitär, auch für Fremdanlagen.',
+      lead: 'Nach der Inbetriebnahme kümmern wir uns um Service und Unterhalt. Wir warten Ihre Anlagen regelmässig, planen die Servicezyklen über die ganze Lebensdauer und sind bei Störungen rund um die Uhr erreichbar.',
+      desc: 'Wir warten Anlagen für Heizung, Lüftung, Klima, Kälte und Sanitär regelmässig, auch Anlagen anderer Installateure. Pikettdienst rund um die Uhr.',
+      items: ['Regelmässige Wartung', 'Servicezyklen über die ganze Lebensdauer', 'Service auch für Fremdanlagen', 'Pikettdienst rund um die Uhr'],
+      body: [
+        ['Für alle Gewerke', 'Wir warten Anlagen für Heizung, Lüftung, Klima, Kälte und Sanitär. Dazu gehören Filterwechsel und Reinigungen bei Lüftungsanlagen, Leitungsreinigungen, Hygienemessungen im Trinkwasser und regelmässige Inspektionen.'],
+        ['Auch für Fremdanlagen', 'Wir übernehmen den Service auch für Anlagen, die wir nicht installiert haben, und planen die Servicezyklen über die ganze Lebensdauer.']
+      ],
+      faq: [
+        ['Was gehört zur Wartung?', 'Je nach Anlage Kontrolle, Reinigung, Filterwechsel, Leitungsreinigung, Hygienemessung und Inspektion.'],
         ['Warten Sie auch Anlagen, die Sie nicht selbst gebaut haben?', 'Ja. Wir planen Servicezyklen auch für Anlagen anderer Installateure.'],
         ['Wie erreiche ich den Service?', 'Per Mail an service@rokitzky.ch oder telefonisch unter 044 312 34 41. Bei Störungen über den Pikettdienst 076 434 17 17.']
       ]
     },
     'wartungsvertraege': {
-      title: 'Wartungsverträge', zu: 'zu Wartungsverträgen', group: 'service', img: 'service-kleber', m: 'service-kleber-t', pos: '50% 50%', mpos: '20% 50%', cta: ['tablet-weste-t', '50% 37%', 'tablet-weste', '50% 50%'],
+      title: 'Wartungsverträge', zu: 'zu Wartungsverträgen', group: 'service', area: 'service-unterhalt', img: 'service-kleber', m: 'service-kleber-t', pos: '50% 50%', mpos: '20% 50%', cta: ['tablet-weste-t', '50% 37%', 'tablet-weste', '50% 50%'], service: true,
       h1: 'Wartungsverträge', sub: 'Servicezyklen über die ganze Lebensdauer',
+      teaser: 'Servicezyklen planen und Wartungen regelmässig nach Plan durchführen.',
       lead: 'Mit einem Wartungsvertrag planen wir die Servicezyklen Ihrer Anlage über die ganze Lebensdauer. Die Wartungen führen wir regelmässig nach Plan durch.',
       desc: 'Mit einem Wartungsvertrag planen wir die Servicezyklen Ihrer Anlage über die ganze Lebensdauer. Die Wartungen führen wir regelmässig nach Plan durch.',
       items: ['Regelmässige Wartung nach Plan', 'Persönliche Betreuung', 'Auch für Anlagen anderer Installateure', 'Pikettdienst rund um die Uhr'],
+      body: [
+        ['Was ein Wartungsvertrag regelt', 'Im Wartungsvertrag halten wir fest, welche Anlagen wir in welchen Abständen warten. So sind die Termine geplant, und Sie müssen nicht selbst daran denken.'],
+        ['Für neue und bestehende Anlagen', 'Wartungsverträge gibt es auch für Anlagen, die nicht von uns gebaut wurden. Schreiben Sie an service@rokitzky.ch, wir besprechen Ihre Anlage und machen Ihnen ein Angebot.']
+      ],
       faq: [
         ['Gibt es Wartungsverträge auch für bestehende Anlagen?', 'Ja. Wir übernehmen den Service auch für Anlagen, die nicht von uns gebaut wurden.'],
         ['Wie komme ich zu einem Wartungsvertrag?', 'Schreiben Sie an service@rokitzky.ch. Wir besprechen Ihre Anlage und machen Ihnen ein Angebot.']
       ]
     },
     'stoerungsdienst-pikett': {
-      title: 'Störungsdienst und Pikett', zu: 'zu Störungsdienst und Pikett', group: 'service', img: 'speicher-steuerung', m: 'speicher-steuerung-t', pos: '50% 50%', mpos: '0% 50%', cta: ['weste-kraene-t', '61% 50%', 'weste-kraene', '50% 50%'],
+      title: 'Störungsdienst und Pikett', zu: 'zu Störungsdienst und Pikett', group: 'service', area: 'service-unterhalt', img: 'speicher-steuerung', m: 'speicher-steuerung-t', pos: '50% 50%', mpos: '0% 50%', cta: ['weste-kraene-t', '61% 50%', 'weste-kraene', '50% 50%'], service: true,
       h1: 'Pikettdienst 24/7', sub: 'Störungsdienst rund um die Uhr',
+      teaser: 'Pikettdienst rund um die Uhr, auch nachts und am Wochenende.',
       lead: 'Seit 2013 erreichen Sie unseren Pikettdienst rund um die Uhr, auch nachts und am Wochenende.',
       desc: 'Unser Pikettdienst ist seit 2013 rund um die Uhr erreichbar, auch nachts und am Wochenende: 076 434 17 17. Für Heizung, Lüftung, Klima, Kälte und Sanitär.',
-      items: ['Erreichbar 24/7 unter 076 434 17 17', 'Für Heizung, Lüftung, Klima, Kälte und Sanitär', 'Auch nachts und am Wochenende', 'Den Pikettdienst gibt es seit 2013'],
+      items: ['Erreichbar rund um die Uhr unter 076 434 17 17', 'Für Heizung, Lüftung, Klima, Kälte und Sanitär', 'Auch nachts und am Wochenende', 'Den Pikettdienst gibt es seit 2013'],
+      body: [
+        ['Wenn etwas ausfällt', 'Fällt die Heizung aus, läuft die Lüftung nicht mehr oder tropft eine Leitung, erreichen Sie unseren Pikettdienst rund um die Uhr unter 076 434 17 17. Wir kümmern uns um Störungen an Anlagen für Heizung, Lüftung, Klima, Kälte und Sanitär.']
+      ],
       faq: [
-        ['Wann ist der Pikettdienst erreichbar?', 'Rund um die Uhr, 24/7, unter 076 434 17 17.'],
+        ['Wann ist der Pikettdienst erreichbar?', 'Rund um die Uhr, auch nachts und am Wochenende, unter 076 434 17 17.'],
         ['Seit wann gibt es den Pikettdienst?', 'Seit 2013, rund um die Uhr unter 076 434 17 17.']
       ]
     },
     'waermepumpen-service': {
-      title: 'Wärmepumpenservice', zu: 'zum Wärmepumpenservice', group: 'service', img: 'waermepumpe-service', m: 'waermepumpe-service-t', pos: '50% 50%', mpos: '30% 50%', cta: ['aussengeraet-team-t', '50% 32%', 'aussengeraet-team', '50% 50%'],
+      title: 'Wärmepumpenservice', zu: 'zum Wärmepumpenservice', group: 'service', area: 'service-unterhalt', img: 'waermepumpe-service', m: 'waermepumpe-service-t', pos: '50% 50%', mpos: '30% 50%', cta: ['aussengeraet-team-t', '50% 32%', 'aussengeraet-team', '50% 50%'], service: true,
       h1: 'Wärmepumpenservice', sub: 'Einbindung, Wartung und Störungsbehebung',
+      teaser: 'Wärmepumpen einbinden, warten und Störungen beheben.',
       lead: 'Wir binden Wärmepumpen in bestehende und neue Anlagen ein, warten sie und sind bei Störungen über den Pikettdienst rund um die Uhr erreichbar.',
       desc: 'Wir binden Wärmepumpen in bestehende und neue Anlagen ein, warten sie und sind bei Störungen über den Pikettdienst rund um die Uhr erreichbar.',
-      items: ['Einbindung von Wärmepumpen und Speichern', 'Wartung und Service', 'Störungsbehebung 24/7', 'Erweiterung bestehender Anlagen'],
+      items: ['Einbindung von Wärmepumpen und Speichern', 'Wartung und Service', 'Störungsbehebung rund um die Uhr', 'Erweiterung bestehender Anlagen'],
+      body: [
+        ['Wartung für einen sparsamen Betrieb', 'Eine gut gewartete Wärmepumpe läuft effizient und zuverlässig. Wir kontrollieren die Anlage regelmässig, binden Wärmepumpen und Speicher in bestehende und neue Anlagen ein und erweitern bestehende Systeme.']
+      ],
       faq: [
         ['Warten Sie auch Wärmepumpen, die Sie nicht eingebaut haben?', 'Ja. Wir übernehmen den Service auch für Anlagen anderer Installateure.'],
         ['Was tun, wenn die Wärmepumpe ausfällt?', 'Rufen Sie unseren Pikettdienst an: 076 434 17 17, rund um die Uhr.']
       ]
     },
     'sanierungen': {
-      title: 'Sanierungen', zu: 'zu Sanierungen', group: 'sanierung', img: 'technikgang', m: 'technikgang-t', pos: '50% 50%', mpos: '40% 50%', cta: ['installationen-schacht-t', '50% 76%', 'installationen-schacht', '50% 50%'],
+      title: 'Sanierungen', zu: 'zu Sanierungen', group: 'sanierung', area: 'heizung-kaelte', img: 'technikgang', m: 'technikgang-t', pos: '50% 50%', mpos: '40% 50%', cta: ['installationen-schacht-t', '50% 76%', 'installationen-schacht', '50% 50%'],
       h1: 'Sanierungen', sub: 'Heizung, Lüftung, Klima, Kälte und Sanitär',
+      teaser: 'Heizung, Kälte, Lüftung und Sanitär sanieren, von der Prüfung des Bestands bis zum Service.',
       lead: 'Wir sanieren Heizungsanlagen, Kälteanlagen, Lüftungsanlagen und Sanitäranlagen. Zuerst prüfen wir den Bestand, dann besprechen wir mit Ihnen die Möglichkeiten.',
       seo: 'Sanierungen Haustechnik',
       desc: 'Wir sanieren Heizungsanlagen, Kälteanlagen, Lüftungsanlagen und Sanitäranlagen. Zuerst prüfen wir den Bestand, dann besprechen wir die Möglichkeiten.',
       items: ['Heizungssanierung', 'Sanierung von Kälteanlagen', 'Lüftungssanierung', 'Sanitärsanierung', 'Umstieg auf erneuerbare Energien'],
+      body: [
+        ['Zuerst der Bestand', 'Jede Sanierung beginnt mit einer Prüfung vor Ort. Wir zeigen, was sich erhalten lässt, was erneuert werden muss und wie sich erneuerbare Energien einbinden lassen. Danach planen wir die Sanierung, führen sie aus und übernehmen den Service.']
+      ],
       faq: [
         ['Begleiten Sie die Sanierung von der Planung bis zum Service?', 'Ja. Wir planen, führen aus und übernehmen danach den Service.'],
         ['Können erneuerbare Energien eingebunden werden?', 'Ja. Wir binden Wärmepumpen, Speicher und Solarthermie in bestehende Anlagen ein.']
       ]
     },
     'umbauten': {
-      title: 'Umbauten', zu: 'zu Umbauten', group: 'sanierung', img: 'decke-klima', pos: '50% 20%', cta: ['umbau-jacken-t', '50% 50%', 'umbau-jacken', '50% 50%'],
+      title: 'Umbauten', zu: 'zu Umbauten', group: 'sanierung', area: 'sanitaer', img: 'decke-klima', pos: '50% 20%', cta: ['umbau-jacken-t', '50% 50%', 'umbau-jacken', '50% 50%'],
       h1: 'Umbauten', sub: 'Haustechnik bei Umbau und Erweiterung',
+      teaser: 'Haustechnik bei Umbau und Erweiterung anpassen und sauber ausführen.',
       lead: 'Bei Umbauten passen wir die Haustechnik an: Wir erweitern bestehende Anlagen, planen neue Installationen und führen alles sauber aus.',
       seo: 'Umbauten Haustechnik',
       desc: 'Bei Umbauten passen wir die Haustechnik an: Wir erweitern bestehende Anlagen, planen neue Installationen und führen alles sauber aus.',
       items: ['Erweiterung bestehender Haustechnik', 'Neue Installationen für Heizung, Lüftung und Sanitär', 'Planung und Ausführung', 'Service nach dem Umbau'],
+      body: [
+        ['Bestehende Haustechnik anpassen', 'Bei einem Umbau müssen Heizung, Lüftung und Sanitär oft mitwachsen. Wir prüfen die bestehenden Installationen, planen die Anpassungen und führen sie sauber aus, abgestimmt auf den Ablauf auf der Baustelle.']
+      ],
       faq: [
         ['Übernehmen Sie alle Gewerke der Haustechnik?', 'Wir decken Heizung und Kälte, Lüftung und Klima, Sanitär sowie Service und Unterhalt ab und koordinieren diese Bereiche im eigenen Haus.'],
         ['Arbeiten Sie auch für Planer?', 'Ja. Wir unterstützen Planerinnen und Planer auch als Fachberater.']
       ]
     },
     'energetische-modernisierung': {
-      title: 'Energetische Modernisierung', zu: 'zur energetischen Modernisierung', group: 'sanierung', img: 'heizung-rohre', m: 'heizung-rohre-t', pos: '50% 50%', mpos: '27% 50%', cta: ['umbau-team-t', '50% 63%', 'umbau-team', '50% 50%'],
+      title: 'Energetische Modernisierung', zu: 'zur energetischen Modernisierung', group: 'sanierung', area: 'erneuerbare-energien', img: 'aussengeraet-team', m: 'aussengeraet-team-t', pos: '50% 50%', mpos: '50% 32%', cta: ['umbau-team-t', '50% 63%', 'umbau-team', '50% 50%'],
       h1: 'Energetische Modernisierung', sub: 'Erneuerbare Energien und Wärmerückgewinnung',
+      teaser: 'Wärmepumpen, Speicher, Solarthermie und Wärmerückgewinnung für bestehende Gebäude.',
       lead: 'Wir modernisieren Haustechnik energetisch: mit Wärmepumpen, Speichern und Solarthermie, mit Wärmerückgewinnung und der Anbindung an Wärmeverbünde. Energiesimulationen und Gebäudesimulationen zeigen, was sich lohnt.',
       desc: 'Wir modernisieren Haustechnik energetisch: mit Wärmepumpen, Speichern und Solarthermie, Wärmerückgewinnung und der Anbindung an Wärmeverbünde.',
       items: ['Wärmepumpen, Speicher und Solarthermie', 'Wärmerückgewinnung', 'Anbindung an Wärmeverbünde', 'Energiesimulation und Gebäudesimulation'],
+      body: [
+        ['Was sich lohnt', 'Wir prüfen, wo ein Gebäude Energie verliert und welche Massnahmen wirken: eine Wärmepumpe, ein Speicher, Solarthermie, Wärmerückgewinnung oder der Anschluss an einen Wärmeverbund. Energiesimulationen und Gebäudesimulationen zeigen vorab, was eine Modernisierung bringt.']
+      ],
       faq: [
         ['Kennen Sie sich mit Wärmeverbünden aus?', 'Ja. Wir kennen uns mit Nahwärmeverbünden und Spezialanlagen aus und binden Anlagen an Wärmeverbünde an.'],
         ['Können Sie vorab berechnen, was eine Modernisierung bringt?', 'Ja. Wir erstellen Energiesimulationen und Gebäudesimulationen.']
@@ -234,19 +355,22 @@ window.SITE = {
   timeline: [
     ['1970', 'Gründung in Embrach', 'Werner Rokitzky startet als Einmannbetrieb in Embrach.'],
     ['1972', 'Erster Mitarbeiter', 'Aus dem Einmannbetrieb wird ein Zweimannbetrieb: Ein Sanitärinstallateur wird eingestellt.'],
-    ['1985', 'Erster Lehrling', 'Der erste Lehrling als Sanitärinstallateur beginnt seine Lehre bei Rokitzky.'],
+    ['1985', 'Erster Lehrling', 'Der erste Lehrling als Sanitärinstallateur beginnt seine Lehre im Betrieb von Werner Rokitzky.'],
     ['1987', 'W. Rokitzky AG', 'Aus der Einzelfirma wird die Aktiengesellschaft W. Rokitzky AG.'],
     ['2011', 'Generationenwechsel', 'Werner Rokitzky verkauft seine AG an die nächste Generation.'],
     ['2013', 'Pikettdienst', 'Wir führen den Pikettdienst ein. Seither sind wir rund um die Uhr erreichbar: 076 434 17 17.'],
     ['2019', 'Über 50 Mitarbeitende', 'Wir zählen mehr als fünfzig festangestellte Mitarbeiterinnen und Mitarbeiter.'],
     ['2020', 'K3 Handwerkcity', 'Wir beziehen unsere neuen Büroräume in der K3 Handwerkcity in Wallisellen.'],
     ['2023', 'Winterthur', 'Wir beziehen unsere neuen Büroräume im Gewerbehaus Taggenberg in Winterthur.'],
-    ['Heute', 'Über 80 Mitarbeitende', 'Vier Standorte: Wallisellen, Winterthur, Hinwil und Zürich.']
+    ['2025', 'Teil einer Gruppe', 'Die W. Rokitzky AG wird Teil einer Unternehmensgruppe.'],
+    ['2026', 'Mehr Platz', 'Wir erweitern unsere Büros in Winterthur und in der K3 Handwerkcity in Wallisellen.'],
+    ['Heute', 'Über 100 Mitarbeitende', 'Vier Standorte: Wallisellen, Winterthur, Hinwil und Zürich.']
   ],
 
 
   portraits: ['portrait-1', 'portrait-2', 'portrait-3', 'portrait-4', 'portrait-5', 'portrait-6', 'portrait-7'],
-  apprenticeships: ['Heizungsinstallateur/in EFZ', 'Sanitärinstallateur/in EFZ', 'Gebäudetechnikplaner/in EFZ', 'Lüftungsanlagenbauer/in EFZ', 'Kaufmann/Kauffrau EFZ'],
+  /* Sieben Lehrberufe, bestätigt in der Besprechung vom 14.12.2026 */
+  apprenticeships: ['Gebäudetechnikplaner/in Heizung EFZ', 'Gebäudetechnikplaner/in Lüftung EFZ', 'Gebäudetechnikplaner/in Sanitär EFZ', 'Heizungsinstallateur/in EFZ', 'Lüftungsanlagenbauer/in EFZ', 'Sanitärinstallateur/in EFZ', 'Kaufmann/Kauffrau EFZ'],
 
   /* TODO K03: Offene Stellen von Rokitzky. Jede Stelle bekommt eine eigene Seite /karriere/<slug>/ mit JobPosting für Google for Jobs.
      Nur bestätigte Angaben eintragen. Beispiel:
@@ -263,9 +387,11 @@ window.SITE = {
   documents: ['Bewerbungsschreiben', 'Lebenslauf', 'Alle Zeugnisse'],
 
   team: {
-    owners: [["Michele Fiorito", "Inhaber und CEO", "michele-fiorito"], ["Siniša Stojković", "Inhaber und COO", "sinisa-stojkovic"], ["Vincenzo Aquilino", "Inhaber, Mitglied der Geschäftsleitung", "vincenzo-aquilino"]],
+    /* Geschäftsleitung (Besprechung vom 14.12.2026), Mailadressen von der bisherigen Website. Für Vincenzo Aquilino ist
+       keine persönliche Adresse bekannt. */
+    owners: [["Michele Fiorito", "CEO", "michele-fiorito", "m.fiorito@rokitzky.ch"], ["Siniša Stojković", "COO", "sinisa-stojkovic", "s.stojkovic@rokitzky.ch"], ["Vincenzo Aquilino", "Mitglied der Geschäftsleitung", "vincenzo-aquilino"], ["Dietmar Zipper", "Mitglied der Geschäftsleitung", "dietmar-zipper", "d.zipper@rokitzky.ch"]],
     groups: [
-      {"id": "leitung", "title": "Geschäftsleitung und Administration", "people": [["Dietmar Zipper", "Mitglied der Geschäftsleitung", "dietmar-zipper"], ["Aurora Machado", "Assistentin der Geschäftsleitung", "aurora-machado"], ["Luisa Salza", "Finanzen und Administration", "luisa-salza"], ["Edyta Manuszewska", "Buchhaltung und HR", "edyta-manuszewska"], ["Maria Ciardo", "Finanzen und Mahnwesen", "maria-ciardo"], ["Aleksandra Stevanovic", "Mitarbeiterin Kalkulation", "aleksandra-stevanovic"], ["Jetmir Berisha", "Kaufmännischer Angestellter Kalkulation", "jetmir-berisha"], ["Vincent Aquilino", "Technischer Sachbearbeiter", "vincent-aquilino"]]},
+      {"id": "administration", "title": "Administration", "people": [["Aurora Machado", "Assistentin der Geschäftsleitung", "aurora-machado"], ["Luisa Salza", "Finanzen und Administration", "luisa-salza"], ["Edyta Manuszewska", "Buchhaltung und HR", "edyta-manuszewska"], ["Maria Ciardo", "Finanzen und Mahnwesen", "maria-ciardo"], ["Aleksandra Stevanovic", "Mitarbeiterin Kalkulation", "aleksandra-stevanovic"], ["Jetmir Berisha", "Kaufmännischer Angestellter Kalkulation", "jetmir-berisha"], ["Vincent Aquilino", "Technischer Sachbearbeiter", "vincent-aquilino"]]},
       {"id": "heizung", "title": "Heizung und Kälte", "people": [["Fatlum Iseni", "Abteilungsleiter Heizung und Kälte", "fatlum-iseni"], ["Patrick Roshardt", "Senior Projektleiter Heizung und Kälte", "patrick-roshardt"], ["Aleksandar Jovanovic", "Projektleiter Heizung und Kälte", "aleksandar-jovanovic"], ["Driton Hoti", "Projektleiter Heizung und Kälte", "driton-hoti"], ["Faton Maroca", "Projektleiter Heizung und Kälte", "faton-maroca"], ["Ricardo Fernandes", "Projektleiter Heizung und Kälte", "ricardo-fernandes"], ["Mustafa Aliji", "Junior Projektleiter Heizung und Kälte", "mustafa-aliji"], ["Benjamin Hamiti", "Teamleiter Heizung und Kälte", "benjamin-hamiti"], ["Rasim Shala", "Teamleiter Heizung und Kälte", "rasim-shala"], ["Asim Polisi", "Montageleiter Heizung und Kälte", "asim-polisi"], ["Bojan Maksimovic", "Montageleiter Heizung und Kälte", "bojan-maksimovic"]]},
       {"id": "lueftung", "title": "Lüftung und Klima", "people": [["Gert Müller", "Senior Projektleiter Lüftung und Klima", "gert-muller"], ["Anna Bernhard", "Projektleiterin Lüftung und Klima", "anna-bernhard"], ["Christian Klepel", "Projektleiter Lüftung und Klima", "christian-klepel"], ["Dani De Masi", "Projektleiter Lüftung und Klima", "dani-de-masi"], ["Michel Kwizera", "Projektleiter Lüftung und Klima", "michel-kwizera"], ["Salvatore Toma", "Projektleiter Lüftung", "salvatore-toma"], ["Yanick Wüthrich", "Junior Projektleiter Lüftung", "yanick-wuthrich"], ["Timeo Cantore", "Teamleiter Lüftung und Klima", "timeo-cantore"], ["Antonio Marques", "Chefmonteur Lüftung", "antonio-marques"], ["Francesco Bisanti", "Montageleiter Lüftung und Klima", "francesco-bisanti"]]},
       {"id": "sanitaer", "title": "Sanitär", "people": [["Jovan Mitrovic", "Abteilungsleiter Sanitär", "jovan-mitrovic"], ["Nenad Petkovic", "Projektleiter Sanitär", "nenad-petkovic"], ["David Borsi", "Sicherheitsbeauftragter und Montageleiter Sanitär", "david-borsi"]]},

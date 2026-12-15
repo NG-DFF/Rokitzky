@@ -53,16 +53,14 @@ Sichtbare Texte ohne Bindestriche und Gedankenstriche (Ausnahme UID und MWST), S
 
 | Marke | Datei | Inhalt |
 | --- | --- | --- |
-| `TODO K01` | `js/content.js` | Adressen und Telefonnummern Hinwil und Zürich |
-| `TODO K03` | `js/content.js` | Offene Stellen, Ansprechperson Bewerbungen, Recruiting-Video |
-| `TODO K04` | `js/content.js` | Zahl der Lernenden |
-| `TODO K05` | `js/app.js` | UID und MWST im Impressum bestätigen |
-| `TODO K06` | `js/app.js` | Eigene Referenzen statt eingebetteter Liste |
-| `TODO K07` | `js/content.js` | Retrofit und Schwerpunkte inhaltlich ausbauen |
+| `TODO K03` | `js/content.js` | Offene Stellen und «Was wir bieten» (liefert Michele Fiorito), Ansprechperson Bewerbungen, Recruitingvideo |
+| `K07` | `js/content.js` | Neue Texte und Slogans vom 15.12.2026: Freigabe durch die W. Rokitzky AG |
+| `K12` | `js/app.js` | Fotos (Neroli): Geschäftsleitung, Gruppenbild, Büros, Service beim Kunden, Holzschnitzelanlage oder Fernwärme |
+| `K13` | `js/app.js` | Link zum virtuellen Rundgang in Google Maps |
 | `TODO K08`, `TODO K11` | `js/app.js` | Freigabe Datenschutzerklärung; Abschnitt Tracking, falls Meta Ads dazukommen |
 | `TODO K09` | `js/app.js` | Drohnenvideo |
 | `TODO B15` | `js/content.js` | Rechts-PDFs nach `/docs/` übernehmen |
-| `TODO B23` | `js/app.js` | Dunkle Version der SQS-Zeichen, danach Filter in `css/site.css` entfernen |
+| `TODO B23` | `js/app.js` | Dunkle Version der SQS-Zeichen (Neroli), danach Filter in `css/site.css` entfernen |
 
 ## Lokal ansehen
 
