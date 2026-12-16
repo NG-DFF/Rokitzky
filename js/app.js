@@ -38,13 +38,16 @@
   const swKey = (t) => { const w = t.split(' '); let k = 0; w.forEach((x, i) => { if (x.replace(/[^\p{L}]/gu, '').length >= w[k].replace(/[^\p{L}]/gu, '').length) k = i; }); w[k] = sw(w[k]); return w.join(' '); };
   const btn = (href, label, cls = 'btn--solid', icon = svg.arrow(), extra = '') => `<a class="btn ${cls}" href="${href}" ${extra}>${label}${icon ? ' ' + icon : ''}</a>`;
   const tel = (cls = 'btn--ghost') => `<a class="btn ${cls} btn--tel" href="tel:${S.company.pikettHref}">Pikett 24/7: ${S.company.pikett}</a>`;
-  /* Bilder: AVIF und WebP in mehreren Breiten. Querformat (name) bis 3200 px, Hochformat (name-t) bis 1600 px. Ausnahmen in IMGW. */
-  const IMGW = { 'photovoltaik': [800, 1600, 2400], 'waermepumpe-service': [800, 1600, 2400], 'service-kleber': [800, 1600, 2400], 'rohre-detail': [800, 1600, 2400], 'speicher-steuerung': [800, 1600, 2400], 'pressfittings': [800, 1600, 2400], 'kaelte-anlage': [800, 1600], 'kaelte-leitungen': [800, 1600, 2400], 'kaelte-leitungen-t': [720, 1080] };
-  const MOB = '(max-width: 820px)', HALF = '(max-width: 820px) 100vw, 50vw', THIRD = '(max-width: 820px) 100vw, 33vw';
-  const imgW = (n) => IMGW[n] || (/-t$/.test(n) ? [720, 1080, 1600] : [800, 1600, 2400, 3200]);
+  /* Bilder: AVIF und WebP in mehreren Breiten. Querformat (name) bis 3200 px, Hochformat (name-t) bis 1600 px, 3200 nur als AVIF.
+     Kleinere Ausgangsbilder haben weniger Breiten, siehe IMGW. */
+  const L4 = [800, 1200, 1600, 2400];
+  const IMGW = { 'photovoltaik': L4, 'waermepumpe-service': L4, 'service-kleber': L4, 'rohre-detail': L4, 'speicher-steuerung': L4, 'pressfittings': L4, 'kaelte-anlage': [800, 1200, 1600], 'kaelte-leitungen': L4, 'kaelte-leitungen-t': [720, 1200] };
+  /* sizes nach gemessener Breite der Bildflächen */
+  const MOB = '(max-width: 820px)', HALF = '(max-width: 820px) 100vw, 51vw', AREA = '(max-width: 820px) 100vw, 43vw', SPLIT = '(max-width: 820px) 100vw, 41vw', PK = '(max-width: 820px) 100vw, 34vw', THIRD = '(max-width: 820px) 100vw, (max-width: 1100px) 45vw, 30vw';
+  const imgW = (n) => IMGW[n] || (/-t$/.test(n) ? [720, 1200, 1600] : [800, 1200, 1600, 2400, 3200]);
   const imgSet = (n, ext) => imgW(n).filter(w => ext === 'avif' || w <= 2400).map(w => `${BASE}img/${n}-${w}.${ext} ${w}w`).join(', ');
   const imgSrc = (n) => { const w = imgW(n).filter(x => x <= 1600); return `${BASE}img/${n}-${w[w.length - 1]}.webp`; };
-  const imgSources = (n, sizes, media) => ['avif', 'webp'].map(ext => `<source${media ? ` media="${media}"` : ''} type="image/${ext}" srcset="${imgSet(n, ext)}" sizes="${sizes}">`).join('');
+  const imgSources = (n, sizes, media, defer = false) => ['avif', 'webp'].map(ext => `<source${media ? ` media="${media}"` : ''} type="image/${ext}" ${defer ? 'data-srcset' : 'srcset'}="${imgSet(n, ext)}" sizes="${sizes}">`).join('');
   const img = (name, alt = '', pos = '50% 50%', eager = false, m = null, mpos = null, sizes = '100vw') =>
     `<picture>${m ? imgSources(m, '100vw', MOB) : ''}${imgSources(name, sizes)}<img class="ob" src="${imgSrc(name)}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="--op:${pos};--opm:${mpos || pos}"></picture>`;
   const mapsUrl = (l) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`W. Rokitzky AG, ${l.street}, ${l.city}`);
@@ -71,7 +74,7 @@
   function hero(o) {
     const crumb = o.crumb ? `<nav class="hero__crumb" aria-label="Brotkrumen" data-hero="fade">${o.crumb.map((c, i) => (i ? '<span aria-hidden="true">/</span>' : '') + (c[1] ? `<a href="${c[1]}">${c[0]}</a>` : `<span aria-current="page">${c[0]}</span>`)).join('')}</nav>` : '';
     const slides = (o.slides || [{ src: o.img, m: o.m, pos: o.pos, mpos: o.mpos, alt: o.alt || '' }]).map((s, i) =>
-      `<picture class="hero__still" data-slide="${i}">${s.m ? imgSources(s.m, '100vw', MOB) : ''}${imgSources(s.src, '100vw')}<img src="${imgSrc(s.src)}" alt="${s.alt || ''}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} class="ob" style="--op:${s.pos || '50% 50%'};--opm:${s.mpos || s.pos || '50% 50%'}"></picture>`).join('');
+      `<picture class="hero__still" data-slide="${i}"${i ? ' data-defer' : ''}>${s.m ? imgSources(s.m, '100vw', MOB, i > 0) : ''}${imgSources(s.src, '100vw', '', i > 0)}<img ${i ? 'data-src' : 'src'}="${imgSrc(s.src)}" alt="${s.alt || ''}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" class="ob" style="--op:${s.pos || '50% 50%'};--opm:${s.mpos || s.pos || '50% 50%'}"></picture>`).join('');
     const tArr = Array.isArray(o.title) ? o.title : [o.title];
     const longest = Math.max(...tArr.join(' ').replace(/<[^>]+>/g, ' ').split(/\s+/).map(w => w.length));
     const lines = tArr.map(l => `<span class="split-line ln"><span style="display:block">${l}</span></span>`).join('');
@@ -191,14 +194,14 @@
           <p class="lead" data-reveal>Und wenn ausserplanmässig etwas nicht funktioniert, rufen Sie uns an. Unseren Pikettdienst gibt es seit 2013, rund um die Uhr.</p>
           <div class="btns" data-reveal style="margin-top:2rem">${btn('tel:' + S.company.pikettHref, 'Jetzt anrufen', 'btn--white', svg.phone())}${btn(u('stoerungsdienst-pikett'), 'Mehr zum Pikettdienst', 'btn--ghost')}</div>
         </div>
-        <div class="pk__media" data-img>${img('service-schaltschrank-t', 'Servicetechniker der W. Rokitzky AG an einer Schaltanlage', '50% 50%', false, null, null, HALF)}</div>
+        <div class="pk__media" data-img>${img('service-schaltschrank-t', 'Servicetechniker der W. Rokitzky AG an einer Schaltanlage', '50% 50%', false, null, null, PK)}</div>
       </div>
     </section>
 
 
     <section class="sec wrap" aria-labelledby="un-t">
       <div class="split">
-        <div class="split__media morph" data-morph>${img('buero-winterthur-plan-t', 'Mitarbeiter der W. Rokitzky AG prüft Pläne im Büro Winterthur', '50% 40%', false, null, null, HALF)}</div>
+        <div class="split__media morph" data-morph>${img('buero-winterthur-plan-t', 'Mitarbeiter der W. Rokitzky AG prüft Pläne im Büro Winterthur', '50% 40%', false, null, null, SPLIT)}</div>
         <div class="split__txt">
           ${ruleBox('Unternehmen')}
           <h2 class="h2" id="un-t">Seit 1970 im Kanton Zürich.</h2>
@@ -255,7 +258,7 @@
     <section class="sec wrap" style="padding-top:0" aria-label="Bereiche">
       <div class="areas-big">${S.areas.map(a => `
         <article class="area" id="b-${a.slug}">
-          <div class="area__media" data-img>${img(a.img, a.title, a.pos, false, null, null, HALF)}</div>
+          <div class="area__media" data-img>${img(a.img, a.title, a.pos, false, null, null, AREA)}</div>
           <div>
             <h2 class="h2">${a.title}</h2>
             <p data-reveal>${a.lead}</p>
@@ -360,7 +363,7 @@
     </div></section>
     ${band('lernende-tisch', '50% 50%', 'Lehre bei der W. Rokitzky AG', S.company.lernende.satz, 'lernende-tisch-t', '50% 50%')}
     <section class="sec sec--navy on-dark" aria-labelledby="jobs-t"><div class="wrap split">
-      <div class="split__media" data-img>${img('logo-ruecken-helm-t', 'Monteur der W. Rokitzky AG mit Helm und Logo auf der Jacke', '50% 55%', false, null, null, HALF)}</div>
+      <div class="split__media" data-img>${img('logo-ruecken-helm-t', 'Monteur der W. Rokitzky AG mit Helm und Logo auf der Jacke', '50% 55%', false, null, null, SPLIT)}</div>
       <div class="split__txt">
         ${ruleBox('Offene Stellen und Lehre', true, true)}
         <p class="bigquote" id="jobs-t" data-reveal>Gute Fachleute sind bei uns immer gefragt.</p>
@@ -938,11 +941,23 @@
     v.addEventListener('playing', () => { if (cycle) { cycle.kill(); cycle = null; } gsap.to(v, { opacity: 1, duration: 1.2 }); }, { once: true });
     const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
   }
+  /* Weitere Titelbilder erst laden, wenn das erste steht: der erste Bildschirm lädt nur ein Bild */
+  function wakeSlides(slides) {
+    slides.forEach(sl => {
+      if (!sl.hasAttribute('data-defer')) return;
+      $$('source', sl).forEach(s => { s.srcset = s.dataset.srcset; });
+      const im = $('img', sl); if (im && im.dataset.src) im.src = im.dataset.src;
+      sl.removeAttribute('data-defer');
+    });
+  }
   function startCycle(slides) {
     let z = 2, i = 0;
     gsap.set(slides, { opacity: 0 }); gsap.set(slides[0], { opacity: 1, zIndex: z });
+    const first = $('img', slides[0]), wake = () => timers.push(setTimeout(() => wakeSlides(slides), 1200));
+    if (!first || (first.complete && first.naturalWidth)) wake(); else first.addEventListener('load', wake, { once: true });
     const show = (first) => {
-      const sl = slides[i % slides.length];
+      const sl = slides[i % slides.length], im = $('img', sl);
+      if (!first && im && !(im.complete && im.naturalWidth)) { cycle = gsap.delayedCall(1, show); return; }
       if (!first) { gsap.set(sl, { zIndex: ++z, opacity: 0 }); gsap.to(sl, { opacity: 1, duration: 1.6, ease: 'power1.inOut' }); }
       gsap.fromTo(sl, { scale: 1.03, xPercent: 0 }, { scale: 1.15, xPercent: i % 2 ? 1.5 : -1.5, duration: 8.5, ease: 'none' });
       i++; cycle = gsap.delayedCall(6.4, show);
