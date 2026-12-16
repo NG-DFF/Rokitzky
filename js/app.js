@@ -39,7 +39,7 @@
   const btn = (href, label, cls = 'btn--solid', icon = svg.arrow(), extra = '') => `<a class="btn ${cls}" href="${href}" ${extra}>${label}${icon ? ' ' + icon : ''}</a>`;
   const tel = (cls = 'btn--ghost') => `<a class="btn ${cls} btn--tel" href="tel:${S.company.pikettHref}">Pikett 24/7: ${S.company.pikett}</a>`;
   /* Bilder: AVIF und WebP in mehreren Breiten. Querformat (name) bis 3200 px, Hochformat (name-t) bis 1600 px. Ausnahmen in IMGW. */
-  const IMGW = { 'photovoltaik': [800, 1600, 2400], 'waermepumpe-service': [800, 1600, 2400], 'service-kleber': [800, 1600, 2400], 'rohre-detail': [800, 1600, 2400], 'speicher-steuerung': [800, 1600], 'pressfittings': [800, 1600], 'photovoltaik-t': [720, 1080], 'waermepumpe-service-t': [720, 1080], 'service-kleber-t': [720, 1080], 'rohre-detail-t': [720, 1080], 'speicher-steuerung-t': [720, 1080], 'pressfittings-t': [720, 1080], 'kaelte-anlage': [800, 1600], 'kaelte-leitungen': [800, 1600, 2400], 'kaelte-leitungen-t': [720, 1080] };
+  const IMGW = { 'photovoltaik': [800, 1600, 2400], 'waermepumpe-service': [800, 1600, 2400], 'service-kleber': [800, 1600, 2400], 'rohre-detail': [800, 1600, 2400], 'speicher-steuerung': [800, 1600, 2400], 'pressfittings': [800, 1600, 2400], 'kaelte-anlage': [800, 1600], 'kaelte-leitungen': [800, 1600, 2400], 'kaelte-leitungen-t': [720, 1080] };
   const MOB = '(max-width: 820px)', HALF = '(max-width: 820px) 100vw, 50vw', THIRD = '(max-width: 820px) 100vw, 33vw';
   const imgW = (n) => IMGW[n] || (/-t$/.test(n) ? [720, 1080, 1600] : [800, 1600, 2400, 3200]);
   const imgSet = (n, ext) => imgW(n).filter(w => ext === 'avif' || w <= 2400).map(w => `${BASE}img/${n}-${w}.${ext} ${w}w`).join(', ');
