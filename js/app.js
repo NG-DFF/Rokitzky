@@ -932,7 +932,6 @@
     v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
     ['muted', 'playsinline', 'loop'].forEach(x => v.setAttribute(x, ''));
     v.setAttribute('aria-hidden', 'true'); v.disablePictureInPicture = true;
-    const mob = still.tagName === 'PICTURE' && matchMedia('(max-width: 820px)').matches;
     v.poster = HERO_VIDEO.poster ? imgSrc(HERO_VIDEO.poster) : ((still.tagName === 'PICTURE' ? $('img', still).currentSrc : still.currentSrc) || still.src || '');
     [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(([k, type]) => { if (HERO_VIDEO[k]) { const s = document.createElement('source'); s.src = BASE + HERO_VIDEO[k]; s.type = type; v.appendChild(s); } });
     v.className = 'hero__still hero__video ob'; v.style.opacity = 0; v.style.zIndex = 999; media.appendChild(v);
