@@ -38,10 +38,15 @@
   const swKey = (t) => { const w = t.split(' '); let k = 0; w.forEach((x, i) => { if (x.replace(/[^\p{L}]/gu, '').length >= w[k].replace(/[^\p{L}]/gu, '').length) k = i; }); w[k] = sw(w[k]); return w.join(' '); };
   const btn = (href, label, cls = 'btn--solid', icon = svg.arrow(), extra = '') => `<a class="btn ${cls}" href="${href}" ${extra}>${label}${icon ? ' ' + icon : ''}</a>`;
   const tel = (cls = 'btn--ghost') => `<a class="btn ${cls} btn--tel" href="tel:${S.company.pikettHref}">Pikett 24/7: ${S.company.pikett}</a>`;
-  const img = (name, alt = '', pos = '50% 50%', eager = false, m = null, mpos = null) => {
-    const tag = `<img class="ob" src="${BASE}img/${name}.webp" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="--op:${pos};--opm:${mpos || pos}">`;
-    return m ? `<picture><source media="(max-width: 820px)" srcset="${BASE}img/${m}.webp">${tag}</picture>` : tag;
-  };
+  /* Bilder: AVIF und WebP in mehreren Breiten. Querformat (name) bis 3200 px, Hochformat (name-t) bis 1600 px. Ausnahmen in IMGW. */
+  const IMGW = { 'photovoltaik': [800, 1600, 2400], 'waermepumpe-service': [800, 1600, 2400], 'service-kleber': [800, 1600, 2400], 'rohre-detail': [800, 1600, 2400], 'speicher-steuerung': [800, 1600], 'pressfittings': [800, 1600], 'photovoltaik-t': [720, 1080], 'waermepumpe-service-t': [720, 1080], 'service-kleber-t': [720, 1080], 'rohre-detail-t': [720, 1080], 'speicher-steuerung-t': [720, 1080], 'pressfittings-t': [720, 1080], 'kaelte-anlage': [800, 1600], 'kaelte-leitungen': [800, 1600, 2400], 'kaelte-leitungen-t': [720, 1080] };
+  const MOB = '(max-width: 820px)', HALF = '(max-width: 820px) 100vw, 50vw', THIRD = '(max-width: 820px) 100vw, 33vw';
+  const imgW = (n) => IMGW[n] || (/-t$/.test(n) ? [720, 1080, 1600] : [800, 1600, 2400, 3200]);
+  const imgSet = (n, ext) => imgW(n).filter(w => ext === 'avif' || w <= 2400).map(w => `${BASE}img/${n}-${w}.${ext} ${w}w`).join(', ');
+  const imgSrc = (n) => { const w = imgW(n).filter(x => x <= 1600); return `${BASE}img/${n}-${w[w.length - 1]}.webp`; };
+  const imgSources = (n, sizes, media) => ['avif', 'webp'].map(ext => `<source${media ? ` media="${media}"` : ''} type="image/${ext}" srcset="${imgSet(n, ext)}" sizes="${sizes}">`).join('');
+  const img = (name, alt = '', pos = '50% 50%', eager = false, m = null, mpos = null, sizes = '100vw') =>
+    `<picture>${m ? imgSources(m, '100vw', MOB) : ''}${imgSources(name, sizes)}<img class="ob" src="${imgSrc(name)}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="--op:${pos};--opm:${mpos || pos}"></picture>`;
   const mapsUrl = (l) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`W. Rokitzky AG, ${l.street}, ${l.city}`);
   const isoSeals = () => `<span class="hero__iso"><img src="${BASE}img/iso-9001.webp" alt="SQS Zertifiziertes Managementsystem ISO 9001" width="240" height="240"><img src="${BASE}img/iso-14001-45001.webp" alt="SQS Zertifiziertes Managementsystem ISO 14001 und 45001" width="240" height="240"></span>`;
   const ruleBox = (label, hex = false, light = false) => `<div class="rulebox ${hex ? 'rulebox--hex' : ''}" data-reveal><span class="rule"></span>${hex ? svg.mark() : ''}<span class="lbl ${light ? 'lbl--light' : ''}">${label}</span></div>`;
@@ -65,9 +70,8 @@
   /* ---------- page parts ---------- */
   function hero(o) {
     const crumb = o.crumb ? `<nav class="hero__crumb" aria-label="Brotkrumen" data-hero="fade">${o.crumb.map((c, i) => (i ? '<span aria-hidden="true">/</span>' : '') + (c[1] ? `<a href="${c[1]}">${c[0]}</a>` : `<span aria-current="page">${c[0]}</span>`)).join('')}</nav>` : '';
-    const slides = (o.slides || [{ src: o.img, m: o.m, pos: o.pos, mpos: o.mpos, alt: o.alt || '' }]).map((s, i) => s.m
-      ? `<picture class="hero__still" data-slide="${i}"><source media="(max-width: 820px)" srcset="${BASE}img/${s.m}.webp"><img src="${BASE}img/${s.src}.webp" alt="${s.alt || ''}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} class="ob" style="--op:${s.pos || '50% 50%'};--opm:${s.mpos || s.pos || '50% 50%'}"></picture>`
-      : `<img class="hero__still ob" data-slide="${i}" src="${BASE}img/${s.src}.webp" alt="${s.alt || ''}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} style="--op:${s.pos || '50% 50%'};--opm:${s.mpos || s.pos || '50% 50%'}">`).join('');
+    const slides = (o.slides || [{ src: o.img, m: o.m, pos: o.pos, mpos: o.mpos, alt: o.alt || '' }]).map((s, i) =>
+      `<picture class="hero__still" data-slide="${i}">${s.m ? imgSources(s.m, '100vw', MOB) : ''}${imgSources(s.src, '100vw')}<img src="${imgSrc(s.src)}" alt="${s.alt || ''}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} class="ob" style="--op:${s.pos || '50% 50%'};--opm:${s.mpos || s.pos || '50% 50%'}"></picture>`).join('');
     const tArr = Array.isArray(o.title) ? o.title : [o.title];
     const longest = Math.max(...tArr.join(' ').replace(/<[^>]+>/g, ' ').split(/\s+/).map(w => w.length));
     const lines = tArr.map(l => `<span class="split-line ln"><span style="display:block">${l}</span></span>`).join('');
@@ -90,9 +94,9 @@
     </section>`;
   }
 
-  const ctaBlock = (title = S.company.claim, text = `Für Anfragen und Offerten erreichen Sie uns unter ${S.company.phone} oder per Mail. Bei Störungen hilft unser Pikettdienst rund um die Uhr.`, pic = ['action-team', '45% 45%'], mail = S.company.mail) => `
+  const ctaBlock = (title = S.company.claim, text = `Für Anfragen und Offerten erreichen Sie uns unter ${S.company.phone} oder per Mail. Bei Störungen hilft unser Pikettdienst rund um die Uhr.`, pic = ['technikraum-team-t', '50% 45%', 'technikraum-team', '50% 50%'], mail = S.company.mail) => `
     <section class="cta on-dark" aria-label="Kontakt">
-      <div class="cta__media">${img(pic[0], '', pic[1], false, pic[2], pic[3])}</div>
+      <div class="cta__media">${img(pic[0], '', pic[1], false, pic[2], pic[3], HALF)}</div>
       <div class="cta__txt">
         ${ruleBox('So erreichen Sie uns', true, true)}
         <h2 class="h2" data-reveal>${swLast(title)}</h2>
@@ -141,9 +145,9 @@
     ${hero({
       home: true,
       slides: [
-        { src: 'westen-tuer', m: 'westen-tuer-m', pos: '50% 50%', mpos: '50% 50%', alt: 'Zwei Mitarbeitende der W. Rokitzky AG in Warnwesten mit Logo' },
-        { src: 'hero-funken', m: 'hero-funken-m', pos: '64% 50%', alt: 'Monteur der W. Rokitzky AG kürzt ein Lüftungsrohr, die Funken fliegen' },
-        { src: 'kran-einhub', m: 'kran-einhub-t', pos: '50% 50%', mpos: '72% 50%', alt: 'Monteure der W. Rokitzky AG führen eine Kälteanlage am Kran auf das Dach' }
+        { src: 'montage-dach-panel', m: 'montage-dach-panel-t', pos: '50% 50%', mpos: '45% 50%', alt: 'Zwei Monteure der W. Rokitzky AG setzen auf dem Dach ein Lüftungsgerät' },
+        { src: 'klima-dach-kiste', m: 'klima-dach-kiste-t', pos: '50% 45%', mpos: '40% 50%', alt: 'Monteur der W. Rokitzky AG nimmt auf dem Dach ein Klimagerät am Kran in Empfang' },
+        { src: 'baustelle-geruest', m: 'baustelle-geruest-t', pos: '50% 50%', mpos: '50% 50%', alt: 'Zwei Monteure der W. Rokitzky AG auf einer Baustelle' }
       ],
       kicker: 'Heizung | Lüftung | Klima | Kälte | Sanitär | Service',
       title: ['persönlich /', sw('verbindlich')],
@@ -173,7 +177,7 @@
           <span class="srow__t">${a.title}</span>
           <span class="srow__d">${a.short}</span>
           <span class="srow__a">${svg.arrow()}</span>
-          <span class="srow__thumb">${img(a.img, '', a.pos)}</span>
+          <span class="srow__thumb">${img(a.img, '', a.pos, false, null, null, '(max-width: 820px) 100vw, 400px')}</span>
         </a>`).join('')}
       </div>
     </section>
@@ -187,14 +191,14 @@
           <p class="lead" data-reveal>Und wenn ausserplanmässig etwas nicht funktioniert, rufen Sie uns an. Unseren Pikettdienst gibt es seit 2013, rund um die Uhr.</p>
           <div class="btns" data-reveal style="margin-top:2rem">${btn('tel:' + S.company.pikettHref, 'Jetzt anrufen', 'btn--white', svg.phone())}${btn(u('stoerungsdienst-pikett'), 'Mehr zum Pikettdienst', 'btn--ghost')}</div>
         </div>
-        <div class="pk__media" data-img>${img('van-tall', 'Fahrzeuge der W. Rokitzky AG mit Logo und Ring Heizung Lüftung Sanitär', '50% 30%')}</div>
+        <div class="pk__media" data-img>${img('service-schaltschrank-t', 'Servicetechniker der W. Rokitzky AG an einer Schaltanlage', '50% 50%', false, null, null, HALF)}</div>
       </div>
     </section>
 
 
     <section class="sec wrap" aria-labelledby="un-t">
       <div class="split">
-        <div class="split__media morph" data-morph>${img('service-check-tall', 'Servicetechniker der W. Rokitzky AG kontrolliert ein Thermometer an einer Anlage', '50% 40%')}</div>
+        <div class="split__media morph" data-morph>${img('buero-winterthur-plan-t', 'Mitarbeiter der W. Rokitzky AG prüft Pläne im Büro Winterthur', '50% 40%', false, null, null, HALF)}</div>
         <div class="split__txt">
           ${ruleBox('Unternehmen')}
           <h2 class="h2" id="un-t">Seit 1970 im Kanton Zürich.</h2>
@@ -213,7 +217,7 @@
     <section class="sec sec--paper" aria-label="Mitarbeitende">${teamBlock()}<div class="wrap">${marks()}</div></section>
 
     ${mapSection()}
-    ${ctaBlock('Sprechen wir über Ihr Projekt.', undefined, ['team-logo-t', '50% 32%', 'team-logo', '50% 50%'])}`;
+    ${ctaBlock('Sprechen wir über Ihr Projekt.', undefined, ['gespraech-rundtisch-t', '50% 40%', 'gespraech-rundtisch', '50% 45%'])}`;
   }
 
   function mapSection(heading = 'Vier Standorte im Kanton Zürich') {
@@ -244,14 +248,14 @@
 
   function pageServices() {
     return `
-    ${hero({ img: 'montage-team', m: 'montage-team-t', pos: '50% 50%', mpos: '14% 50%', alt: 'Zwei Monteure der W. Rokitzky AG in Warnwesten montieren eine Kälteanlage', crumb: [['Home', u()], ['Leistungen']], kicker: 'Was wir können', title: ['Leistungen'], sub: 'Zu heiss? Zu kalt? Rokitzky! Wir können Heizung und Kälte, Lüftung und Klima, Sanitär, Service und Unterhalt sowie erneuerbare Energien.', btns: btn(u('kontakt'), 'Projekt besprechen', 'btn--white') + tel() })}
+    ${hero({ img: 'montage-lueftungsgeraet', m: 'montage-lueftungsgeraet-t', pos: '50% 50%', mpos: '50% 50%', alt: 'Monteur der W. Rokitzky AG montiert ein Lüftungsgerät', crumb: [['Home', u()], ['Leistungen']], kicker: 'Was wir können', title: ['Leistungen'], sub: 'Zu heiss? Zu kalt? Rokitzky! Wir können Heizung und Kälte, Lüftung und Klima, Sanitär, Service und Unterhalt sowie erneuerbare Energien.', btns: btn(u('kontakt'), 'Projekt besprechen', 'btn--white') + tel() })}
     <section class="sec wrap intro intro--solo" aria-label="Einleitung">
       <div>${ruleBox('Was wir tun')}<p class="lead" data-reveal>Wir wissen, was wir können und was nicht, in der Planung ebenso wie bei der Ausführung. Deshalb sagen wir klar, was wir können, und verbauen, was wir besprochen haben.</p></div>
     </section>
     <section class="sec wrap" style="padding-top:0" aria-label="Bereiche">
       <div class="areas-big">${S.areas.map(a => `
         <article class="area" id="b-${a.slug}">
-          <div class="area__media" data-img>${img(a.img, a.title, a.pos)}</div>
+          <div class="area__media" data-img>${img(a.img, a.title, a.pos, false, null, null, HALF)}</div>
           <div>
             <h2 class="h2">${a.title}</h2>
             <p data-reveal>${a.lead}</p>
@@ -262,13 +266,13 @@
       </div>
     </section>
     ${faqBlock(generalFaq)}
-    ${ctaBlock(undefined, undefined, ['montage-helme-t', '50% 76%', 'montage-helme', '50% 50%'])}`;
+    ${ctaBlock(undefined, undefined, ['team-korridor-t', '50% 45%', 'team-korridor', '50% 40%'])}`;
   }
 
   function pageArea(a) {
     const rel = a.related.map(s => [s, focusBy(s)]).filter(([, f]) => f);
     return `
-    ${hero({ img: a.img, pos: a.pos, alt: a.title, crumb: [['Home', u()], ['Leistungen', u('dienstleistungen')], [a.title]], kicker: 'Leistungen', title: [a.title], sub: a.short, btns: btn(u('kontakt'), 'Projekt besprechen', 'btn--white') + tel() })}
+    ${hero({ img: a.img, m: a.img + '-t', pos: a.pos, mpos: a.mpos, alt: a.title, crumb: [['Home', u()], ['Leistungen', u('dienstleistungen')], [a.title]], kicker: 'Leistungen', title: [a.title], sub: a.short, btns: btn(u('kontakt'), 'Projekt besprechen', 'btn--white') + tel() })}
     <section class="sec wrap intro" aria-label="Leistungen">
       <div>${ruleBox('Was wir tun')}<p class="lead" data-reveal>${a.lead}</p></div>
       <ul class="checks" data-reveal>${a.items.map(i => `<li>${svg.mark()}${i}</li>`).join('')}</ul>
@@ -311,7 +315,7 @@
 
   function pageCompany() {
     return `
-    ${hero({ img: 'service-tablet', m: 'service-tablet-t', pos: '60% 45%', mpos: '62% 50%', alt: 'Servicetechniker der W. Rokitzky AG mit Tablet', crumb: [['Home', u()], ['Unternehmen']], kicker: 'Unternehmen', title: ['Tradition', 'seit 1970.'], sub: 'Vom Einmannbetrieb in Embrach zum Handwerksbetrieb mit über 100 Mitarbeitenden und vier Standorten im Kanton Zürich.', btns: btn(u('kontakt'), 'Kontakt', 'btn--white') + btn(u('mitarbeitende'), 'Mitarbeitende', 'btn--ghost') })}
+    ${hero({ img: 'buero-wallisellen', m: 'buero-wallisellen-t', pos: '50% 55%', mpos: '50% 50%', alt: 'Büro der W. Rokitzky AG in Wallisellen', crumb: [['Home', u()], ['Unternehmen']], kicker: 'Unternehmen', title: ['Tradition', 'seit 1970.'], sub: 'Vom Einmannbetrieb in Embrach zum Handwerksbetrieb mit über 100 Mitarbeitenden und vier Standorten im Kanton Zürich.', btns: btn(u('kontakt'), 'Kontakt', 'btn--white') + btn(u('mitarbeitende'), 'Mitarbeitende', 'btn--ghost') })}
     <section class="sec wrap intro intro--solo" aria-label="Über uns">
       <div>${ruleBox(S.company.claim, true)}<p class="lead" data-reveal>Die W. Rokitzky AG ist ein Handwerksbetrieb mit Tradition. Seit über 55 Jahren sorgen wir für ein gutes Gebäudeklima. Auf dieser Erfahrung basieren unsere wichtigsten Werte: Verbindlichkeit und Kundennähe.</p></div>
     </section>
@@ -329,7 +333,7 @@
       <div class="ccard" style="margin-top:2rem" data-reveal><span class="lbl">Referenzen</span><h3>Ausgeführte Projekte</h3><p>Wir haben zahlreiche kleine, grosse und sehr grosse Projekte geplant und ausgeführt.</p><a href="${u('referenzen')}">Referenzobjekte ansehen</a></div>
       <div class="chips" style="margin-top:2rem" data-reveal>${S.legal.map(([t, u]) => `<a class="chip" href="${u}" target="_blank" rel="noopener">${t} (PDF)</a>`).join('')}</div>
     </section>
-    ${ctaBlock(undefined, undefined, ['van-tall', '50% 30%', 'van-wide', '50% 50%'])}`;
+    ${ctaBlock(undefined, undefined, ['buero-gang-t', '50% 45%', 'buero-gang', '50% 45%'])}`;
   }
 
   const personCard = ([n, r, slug, mail], big = false) => `<figure class="person${big ? ' person--big' : ''}"${big ? ' data-reveal' : ''}><div class="person__img"><img src="${BASE}img/team/${slug}${big ? '-xl' : ''}.webp" alt="${n}, ${r}" loading="lazy" decoding="async" width="${big ? 450 : 300}" height="${big ? 600 : 400}"></div><figcaption><b>${n}</b><span>${r}</span>${mail ? `<a class="person__mail" href="mailto:${mail}">${mail}</a>` : ''}</figcaption></figure>`;
@@ -341,7 +345,7 @@
     const regs = [{ id: 'geschaeftsleitung', title: 'Geschäftsleitung', people: T.owners }, ...T.groups];
     const gl = T.owners.map(p => p[0]);
     return `
-    ${hero({ img: 'action-team-wide', m: 'action-team-tall', pos: '55% 40%', alt: 'Mitarbeitende der W. Rokitzky AG in einer Technikzentrale', crumb: [['Home', u()], ['Mitarbeitende']], kicker: 'Mitarbeitende', title: ['Unser Team.'], sub: 'Über 100 Mitarbeiterinnen und Mitarbeiter in Wallisellen, Winterthur, Hinwil und Zürich.', btns: btn(u('karriere'), 'Offene Stellen und Lehre', 'btn--white') })}
+    ${hero({ img: 'team-gang', m: 'team-gang-t', pos: '50% 45%', mpos: '50% 50%', alt: 'Zwei Mitarbeitende der W. Rokitzky AG im Technikgang', crumb: [['Home', u()], ['Mitarbeitende']], kicker: 'Mitarbeitende', title: ['Unser Team.'], sub: 'Über 100 Mitarbeiterinnen und Mitarbeiter in Wallisellen, Winterthur, Hinwil und Zürich.', btns: btn(u('karriere'), 'Offene Stellen und Lehre', 'btn--white') })}
     <section class="sec" aria-labelledby="own-t"><div class="wrap">
       <div class="sec__head"><div>${ruleBox('Führung', true)}<h2 class="h2" id="own-t">Geschäftsleitung</h2></div><p class="lead" data-reveal>${gl.slice(0, -1).join(', ')} und ${gl[gl.length - 1]} führen die W. Rokitzky AG.</p></div>
       <div class="owners">${T.owners.map(p => personCard(p, true)).join('')}</div>
@@ -354,9 +358,9 @@
       </div>
       ${regs.map(g => `<div class="tgrp" data-tg="${g.id}" data-reveal><h3 class="tgrp__t">${svg.hex()}<span>${g.title}</span><i>${g.people.length}</i></h3><div class="people">${g.people.map(p => personCard(p)).join('')}</div></div>`).join('')}
     </div></section>
-    ${band('team-lachend', '50% 50%', 'Lehre bei der W. Rokitzky AG', S.company.lernende.satz, 'team-lachend-t', '27% 50%')}
+    ${band('lernende-tisch', '50% 50%', 'Lehre bei der W. Rokitzky AG', S.company.lernende.satz, 'lernende-tisch-t', '50% 50%')}
     <section class="sec sec--navy on-dark" aria-labelledby="jobs-t"><div class="wrap split">
-      <div class="split__media" data-img>${img('weste-logo-nah-t', 'Monteur der W. Rokitzky AG in Warnweste mit Logo', '50% 40%')}</div>
+      <div class="split__media" data-img>${img('logo-ruecken-helm-t', 'Monteur der W. Rokitzky AG mit Helm und Logo auf der Jacke', '50% 55%', false, null, null, HALF)}</div>
       <div class="split__txt">
         ${ruleBox('Offene Stellen und Lehre', true, true)}
         <p class="bigquote" id="jobs-t" data-reveal>Gute Fachleute sind bei uns immer gefragt.</p>
@@ -365,7 +369,7 @@
         <div class="btns" data-reveal>${btn(u('karriere') + (HASH ? '' : '#kurzbewerbung'), 'Kurzbewerbung', 'btn--white')}${btn(u('karriere'), 'Offene Stellen und Lehre', 'btn--ghost')}</div>
       </div>
     </div></section>
-    ${ctaBlock(undefined, undefined, ['helm-logo-t', '50% 96%', 'helm-logo', '50% 50%'])}`;
+    ${ctaBlock(undefined, undefined, ['team-korridor-t', '50% 45%', 'team-korridor', '50% 40%'])}`;
   }
 
   const careerContact = () => S.careerContact || { title: 'Fragen zur Bewerbung', phone: S.company.phone, phoneHref: S.company.phoneHref, mail: S.company.mail };
@@ -397,7 +401,7 @@
   function pageCareer() {
     const jobs = S.jobs || [], v = S.recruitingVideo, C = S.career;
     return `
-    ${hero({ img: 'lernende', m: 'lernende-t', pos: '50% 45%', mpos: '50% 50%', alt: 'Lernende der W. Rokitzky AG', crumb: [['Home', u()], ['Mitarbeitende', u('mitarbeitende')], ['Karriere']], kicker: 'Karriere und Lehre', title: ['Arbeiten und lernen', 'bei der W. Rokitzky AG.'], sub: 'Bewerben Sie sich mit einer Kurzbewerbung, Unterlagen können Sie später nachreichen. Lehrstellen und Schnuppertage bieten wir in sieben Berufen an.', btns: btn('#kurzbewerbung', 'Kurzbewerbung', 'btn--white') + btn('#lehre', 'Lehre und Schnuppertag', 'btn--ghost') })}
+    ${hero({ img: 'lernende-treppe', m: 'lernende-treppe-t', pos: '50% 50%', mpos: '50% 55%', alt: 'Lernende der W. Rokitzky AG', crumb: [['Home', u()], ['Mitarbeitende', u('mitarbeitende')], ['Karriere']], kicker: 'Karriere und Lehre', title: ['Arbeiten und lernen', 'bei der W. Rokitzky AG.'], sub: 'Bewerben Sie sich mit einer Kurzbewerbung, Unterlagen können Sie später nachreichen. Lehrstellen und Schnuppertage bieten wir in sieben Berufen an.', btns: btn('#kurzbewerbung', 'Kurzbewerbung', 'btn--white') + btn('#lehre', 'Lehre und Schnuppertag', 'btn--ghost') })}
     <section class="sec" aria-labelledby="os-t" id="stellen"><div class="wrap">
       <div class="sec__head"><div>${ruleBox('Offene Stellen', true)}<h2 class="h2" id="os-t">Gute Fachleute sind bei uns immer gefragt.</h2></div><p class="lead" data-reveal>${jobs.length ? 'Unsere ausgeschriebenen Stellen. Nichts Passendes dabei? Schauen Sie einfach einmal vorbei: Eine Bewerbung muss nicht schriftlich sein, ein persönliches Gespräch ist auch möglich.' : `Sie haben Erfahrung in Heizung, Lüftung, Klima, Kälte oder Sanitär und möchten bei uns mitarbeiten? Schauen Sie einfach einmal vorbei: Eine Bewerbung muss nicht schriftlich sein, ein persönliches Gespräch ist auch möglich. Melden Sie sich unter <a class="link" href="mailto:${S.company.mail}">${S.company.mail}</a> oder mit einer Kurzbewerbung.`}</p></div>
       ${jobs.length ? `<div class="cards cards--jobs">${jobs.map(j => `<a class="card" href="${u('stelle-' + j.slug)}" data-reveal><span class="lbl">${j.pensum}, ${j.ort}</span><div><h3>${j.title}</h3></div><span class="card__go">Zur Stelle ${svg.arrow()}</span></a>`).join('')}</div>` : ''}
@@ -433,19 +437,19 @@
         </form>
       </div>
     </div></section>
-    ${ctaBlock(C.cta[0], C.cta[1], ['team-lachend-t', '27% 50%', 'team-lachend', '50% 50%'])}`;
+    ${ctaBlock(C.cta[0], C.cta[1], ['lernende-gruppe-t', '50% 45%', 'lernende-gruppe', '50% 50%'])}`;
   }
 
   function pageJob(j) {
     const lists = [['Ihre Aufgaben', j.aufgaben], ['Ihr Profil', j.profil], ['Wir bieten', j.angebot]].filter(([, l]) => l && l.length);
     return `
-    ${hero({ img: j.img || 'action-team-wide', m: j.img ? null : 'action-team-tall', pos: '55% 40%', alt: '', crumb: [['Home', u()], ['Mitarbeitende', u('mitarbeitende')], ['Karriere', u('karriere')], [j.title]], kicker: `${j.pensum}, ${j.ort}`, title: [j.title], sub: j.lead, btns: btn('#kurzbewerbung', 'Jetzt bewerben', 'btn--white') + btn(u('karriere'), 'Alle Stellen', 'btn--ghost') })}
+    ${hero({ img: j.img || 'technikraum-team', m: j.img ? null : 'technikraum-team-t', pos: '50% 45%', alt: '', crumb: [['Home', u()], ['Mitarbeitende', u('mitarbeitende')], ['Karriere', u('karriere')], [j.title]], kicker: `${j.pensum}, ${j.ort}`, title: [j.title], sub: j.lead, btns: btn('#kurzbewerbung', 'Jetzt bewerben', 'btn--white') + btn(u('karriere'), 'Alle Stellen', 'btn--ghost') })}
     <section class="sec wrap" aria-label="Stelle">
       <div class="jobgrid">${lists.map(([t, l]) => `<div data-reveal><h2 class="h3">${t}</h2><ul class="checks">${l.map(i => `<li>${svg.mark()}${i}</li>`).join('')}</ul></div>`).join('')}</div>
       <p class="muted" data-reveal style="margin-top:2rem">Pensum ${j.pensum}. Arbeitsort ${j.ort}. Start ${j.start}.</p>
     </section>
     <section class="sec sec--paper" aria-labelledby="kb-t"><div class="wrap">${applyGrid(j.title)}</div></section>
-    ${ctaBlock(S.career.cta[0], S.career.cta[1], ['team-lachend-t', '27% 50%', 'team-lachend', '50% 50%'])}`;
+    ${ctaBlock(S.career.cta[0], S.career.cta[1], ['lernende-gruppe-t', '50% 45%', 'lernende-gruppe', '50% 50%'])}`;
   }
 
   /* B13: Referenzliste von referenz-verwaltung.ch (LOSYS) als Einbettung, erst nach Klick geladen (Datenschutz).
@@ -453,7 +457,7 @@
   const REF_EMBED = 'https://api.referenz-verwaltung.ch/api/embedded/gYTzvHf1JRGq?skip_includes%5B0%5D=iframe_resizer';
   function pageReferences() {
     return `
-    ${hero({ img: 'kran-einhub', m: 'kran-einhub-t', pos: '50% 50%', mpos: '72% 50%', alt: 'Monteure der W. Rokitzky AG führen eine Kälteanlage am Kran auf das Dach', crumb: [['Home', u()], ['Referenzen']], kicker: 'Ausgeführte Projekte', title: ['Referenzen.'], sub: 'Wir haben zahlreiche kleine, grosse und sehr grosse Projekte geplant und ausgeführt.', btns: btn(u('kontakt'), 'Projekt besprechen', 'btn--white') + tel() })}
+    ${hero({ img: 'klima-kran-buero', m: 'klima-kran-buero-t', pos: '50% 50%', mpos: '50% 40%', alt: 'Ein Kran hebt ein Klimagerät auf ein Bürogebäude, Montage der W. Rokitzky AG', crumb: [['Home', u()], ['Referenzen']], kicker: 'Ausgeführte Projekte', title: ['Referenzen.'], sub: 'Wir haben zahlreiche kleine, grosse und sehr grosse Projekte geplant und ausgeführt.', btns: btn(u('kontakt'), 'Projekt besprechen', 'btn--white') + tel() })}
     <section class="sec wrap" aria-labelledby="rf-t">
       <div class="sec__head"><div>${ruleBox('Referenzliste', true)}<h2 class="h2" id="rf-t">Unsere Referenzobjekte</h2></div><p class="lead" data-reveal>Hier finden Sie die Liste unserer Referenzobjekte.</p></div>
       <div class="refembed" data-refembed="${REF_EMBED}" data-reveal>
@@ -463,18 +467,18 @@
         </div>
       </div>
     </section>
-    ${ctaBlock(undefined, undefined, ['team-dach-himmel-t', '50% 71%', 'team-dach-himmel', '50% 50%'])}`;
+    ${ctaBlock(undefined, undefined, ['anlieferung-lkw-t', '50% 50%', 'anlieferung-lkw', '50% 50%'])}`;
   }
 
   function pageContact() {
     const withAddr = S.locations.filter(l => l.street), noAddr = S.locations.filter(l => !l.street);
     return `
-    ${hero({ dim: true, ring: false, img: 'van-wide', pos: '40% 50%', alt: 'Servicefahrzeug der W. Rokitzky AG', crumb: [['Home', u()], ['Kontakt']], kicker: 'Kontakt', title: ['So erreichen', 'Sie uns.'], sub: 'Vier Standorte im Kanton Zürich und ein Pikettdienst rund um die Uhr.', btns: btn('mailto:' + S.company.mail, S.company.mail, 'btn--white', svg.mail()) + btn('mailto:' + S.company.serviceMail, S.company.serviceMail, 'btn--ghost', svg.mail()) })}
+    ${hero({ dim: true, ring: false, img: 'buero-wallisellen-sitzung', m: 'buero-wallisellen-sitzung-t', pos: '50% 50%', mpos: '50% 50%', alt: 'Sitzungszimmer der W. Rokitzky AG in Wallisellen', crumb: [['Home', u()], ['Kontakt']], kicker: 'Kontakt', title: ['So erreichen', 'Sie uns.'], sub: 'Vier Standorte im Kanton Zürich und ein Pikettdienst rund um die Uhr.', btns: btn('mailto:' + S.company.mail, S.company.mail, 'btn--white', svg.mail()) + btn('mailto:' + S.company.serviceMail, S.company.serviceMail, 'btn--ghost', svg.mail()) })}
     <section class="sec wrap" aria-labelledby="kd-t">
       <h2 class="sr" id="kd-t">Kontaktdaten</h2>
       <div class="cgrid">
         <div class="ccard ccard--navy" data-reveal><span class="lbl lbl--light">Pikett 24/7</span><strong>${S.company.pikett}</strong><p>Störungsdienst rund um die Uhr, auch nachts und am Wochenende.</p>${btn('tel:' + S.company.pikettHref, 'Jetzt anrufen', 'btn--white', svg.phone())}</div>
-        ${withAddr.map(l => `<div class="ccard" data-reveal><span class="lbl">${l.role}</span><h3>${l.name}</h3><p>W. Rokitzky AG<br>${l.street}<br>${l.city}</p>${l.phone ? `<a href="tel:${l.href}">${l.phone}</a>` : ''}<a class="maplink" href="${mapsUrl(l)}" target="_blank" rel="noopener">Route in Google Maps</a></div>`).join('')}
+        ${withAddr.map(l => `<div class="ccard${l.img ? ' ccard--img' : ''}" data-reveal>${l.img ? `<div class="ccard__img">${img(l.img, `Büro der W. Rokitzky AG in ${l.name}`, l.imgPos || '50% 50%', false, null, null, THIRD)}</div>` : ''}<span class="lbl">${l.role}</span><h3>${l.name}</h3><p>W. Rokitzky AG<br>${l.street}<br>${l.city}</p>${l.phone ? `<a href="tel:${l.href}">${l.phone}</a>` : ''}<a class="maplink" href="${mapsUrl(l)}" target="_blank" rel="noopener">Route in Google Maps</a></div>`).join('')}
         <div class="ccard ccard--mail" data-reveal><span class="lbl">Mail</span><h3>Mail</h3><p>Anfragen, Offerten und Bewerbungen<br><a href="mailto:${S.company.mail}">${S.company.mail}</a></p><p>Wartung, Service und Wartungsverträge<br><a href="mailto:${S.company.serviceMail}">${S.company.serviceMail}</a></p></div>
         ${noAddr.length ? `<div class="ccard" data-reveal><span class="lbl">${noAddr.length > 1 ? 'Standorte' : 'Standort'}</span><h3>${noAddr.map(l => l.name).join(' und ')}</h3><p>Kontakt über den Hauptsitz in ${S.locations[0].name}.</p><a href="tel:${S.company.phoneHref}">${S.company.phone}</a></div>` : ''}
       </div>
@@ -496,7 +500,7 @@
 
   function legalPage(title, crumb, body) {
     return `
-    ${hero({ dim: true, img: 'helm-logo', m: 'helm-logo-t', pos: '50% 50%', mpos: '78% 50%', alt: '', crumb: [['Home', u()], [crumb]], kicker: 'W. Rokitzky AG', title: [title] })}
+    ${hero({ dim: true, img: 'logo-ruecken-helm', m: 'logo-ruecken-helm-t', pos: '50% 45%', mpos: '50% 50%', alt: '', crumb: [['Home', u()], [crumb]], kicker: 'W. Rokitzky AG', title: [title] })}
     <section class="sec wrap legal" aria-label="${title}">${body}</section>`;
   }
   /* B16: UID und MWST im amtlichen Format (Ausnahme vom Bindestrichverbot). Eigene MWST-Nummer, bestätigt am 14.12.2026. */
@@ -558,7 +562,7 @@
 
   function pageNotFound() {
     return `
-    ${hero({ dim: true, img: 'helm-logo', m: 'helm-logo-t', pos: '50% 50%', mpos: '78% 50%', alt: '', kicker: 'Seite nicht gefunden', title: ['Diese Seite', 'gibt es nicht.'], sub: 'Die Adresse ist falsch oder die Seite wurde verschoben.', btns: btn(u(), 'Zur Startseite', 'btn--white') + btn(u('dienstleistungen'), 'Leistungen', 'btn--ghost') + btn(u('kontakt'), 'Kontakt', 'btn--ghost') })}
+    ${hero({ dim: true, img: 'logo-ruecken-helm', m: 'logo-ruecken-helm-t', pos: '50% 45%', mpos: '50% 50%', alt: '', kicker: 'Seite nicht gefunden', title: ['Diese Seite', 'gibt es nicht.'], sub: 'Die Adresse ist falsch oder die Seite wurde verschoben.', btns: btn(u(), 'Zur Startseite', 'btn--white') + btn(u('dienstleistungen'), 'Leistungen', 'btn--ghost') + btn(u('kontakt'), 'Kontakt', 'btn--ghost') })}
     <section class="sec wrap" aria-labelledby="nf-t">
       <div class="sec__head"><div>${ruleBox('Leistungen')}<h2 class="h2" id="nf-t">Wohin möchten Sie?</h2></div></div>
       <ul class="more__l" data-reveal>${S.areas.map(a => `<li><a href="${u(a.slug)}"><span>${a.title}</span>${svg.arrow()}</a></li>`).join('')}<li><a href="${u('kontakt')}"><span>Kontakt</span>${svg.arrow()}</a></li></ul>
@@ -929,7 +933,7 @@
     ['muted', 'playsinline', 'loop'].forEach(x => v.setAttribute(x, ''));
     v.setAttribute('aria-hidden', 'true'); v.disablePictureInPicture = true;
     const mob = still.tagName === 'PICTURE' && matchMedia('(max-width: 820px)').matches;
-    v.poster = HERO_VIDEO.poster ? `${BASE}img/${HERO_VIDEO.poster}.webp` : mob ? $('source', still).srcset : (still.currentSrc || still.src || $('img', still).src);
+    v.poster = HERO_VIDEO.poster ? imgSrc(HERO_VIDEO.poster) : ((still.tagName === 'PICTURE' ? $('img', still).currentSrc : still.currentSrc) || still.src || '');
     [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(([k, type]) => { if (HERO_VIDEO[k]) { const s = document.createElement('source'); s.src = BASE + HERO_VIDEO[k]; s.type = type; v.appendChild(s); } });
     v.className = 'hero__still hero__video ob'; v.style.opacity = 0; v.style.zIndex = 999; media.appendChild(v);
     v.addEventListener('playing', () => { if (cycle) { cycle.kill(); cycle = null; } gsap.to(v, { opacity: 1, duration: 1.2 }); }, { once: true });

@@ -10,7 +10,7 @@ Statische Website ohne Build. Vercel veröffentlicht den Ordner so, wie er im Re
 | `js/app.js` | Seitenvorlagen, Router, Animationen |
 | `css/site.css` | Gestaltung |
 | `vendor/` | Schrift Afacad Flux, GSAP 3.15.1 und Lenis 1.3.27, lokal statt über Google Fonts und jsDelivr |
-| `img/` | Bilder als WebP, höchstens 250 KB, Querformat 2000 bis 2400 px breit, Handy-Ausschnitte (`-t`, `-m`) 1067 × 1600 px |
+| `img/` | Fotos als AVIF und WebP in mehreren Breiten, ohne Metadaten. Querformat 16:10 `<name>-800/1600/2400/3200` (3200 nur AVIF), Hochformat 2:3 `<name>-t-720/1080/1600`. Kleinere Ausgangsbilder haben weniger Breiten, Liste `IMGW` in `js/app.js`. Nur Fotos der W. Rokitzky AG, abgeglichen mit ihrem Instagram, keine Fotos von Dritten |
 | `api/anfrage.js` | Vercel Function für Kontaktformular, Kurzbewerbung und Lehre |
 | `favicon.svg`, `apple-touch-icon.png` | Icons (Browser und Startbildschirm iPhone, 180 × 180 px) |
 | `scripts/shell.html` | Vorlage für Kopf, Navigation und Footer aller Seiten |
@@ -55,7 +55,7 @@ Sichtbare Texte ohne Bindestriche und Gedankenstriche (Ausnahme UID und MWST), S
 | --- | --- | --- |
 | `TODO K03` | `js/content.js` | Offene Stellen mit Titel, Pensum, Ort, Aufgaben und Profil; Leistungen zu Ferien, Vorsorge, Spesen und Mobilität; Recruitingvideo |
 | `K07` | `js/content.js` | Neue Texte und Slogans vom 15.12.2026: Freigabe durch die W. Rokitzky AG |
-| `K12` | `js/app.js` | Fotos (Neroli): Geschäftsleitung, Gruppenbild, Büros, Service beim Kunden, Holzschnitzelanlage oder Fernwärme |
+| `K12` | `js/app.js` | Fotos (Neroli): Geschäftsleitung, Gruppenbild, Service beim Kunden, Holzschnitzelanlage oder Fernwärme. Büros Wallisellen und Winterthur sind eingebaut. Unscharfe Fotos mit Higgsfield auf 4K hochrechnen und neu ablegen |
 | `K13` | `js/app.js` | Link zum virtuellen Rundgang in Google Maps |
 | `TODO K08`, `TODO K11` | `js/app.js` | Freigabe Datenschutzerklärung; Abschnitt Tracking, falls Meta Ads dazukommen |
 | `TODO K09` | `js/app.js` | Drohnenvideo |
