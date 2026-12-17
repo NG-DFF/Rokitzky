@@ -41,7 +41,7 @@
   /* Bilder: AVIF und WebP in mehreren Breiten. Querformat (name) bis 3200 px, Hochformat (name-t) bis 1600 px, 3200 nur als AVIF.
      Kleinere Ausgangsbilder haben weniger Breiten, siehe IMGW. */
   const L4 = [800, 1200, 1600, 2400]; const L3 = [800, 1200, 1600];
-  const IMGW = { 'aussengeraet-kleber': L4, 'decke-installationen': L4, 'deckenkassette': L4, 'heizung-rohre': L4, 'hero-funken': L3, 'hero-funken-t': [720, 900], 'kaelte-anlage': L3, 'klimageraet-service': L4, 'logo-jacke': L4, 'lueftung-holzdecke': L4, 'lueftungsgeraet-service': L4, 'photovoltaik': L4, 'plan-wand': L4, 'pressfittings': L4, 'rohre-detail': L4, 'rohre-flansch': L4, 'sanitaer-ventile': L4, 'service-kleber': L4, 'service-tablet': L4, 'shirt-logo-helm': L4, 'speicher-steuerung': L4, 'steuerung-service': L4, 'umbau-begehung': L4, 'van-t': [720, 1000], 'waermepumpe-service': L4 };
+  const IMGW = { 'aussengeraet-kleber': L4, 'deckenkassette': L4, 'hero-funken': L3, 'hero-funken-t': [720, 900], 'klimageraet-service': L4, 'logo-jacke': L4, 'lueftungsgeraet-service': L4, 'photovoltaik': L4, 'plan-wand': L4, 'service-kleber': L4, 'shirt-logo-helm': L4, 'speicher-logo': L4, 'speicher-steuerung': L4, 'steuerung-service': L4, 'umbau-begehung': L4, 'van-t': [720, 1000], 'waermepumpe-service': L4 };
   /* sizes nach gemessener Breite der Bildflächen */
   const MOB = '(max-width: 820px)', HALF = '(max-width: 820px) 100vw, 51vw', AREA = '(max-width: 820px) 100vw, 43vw', SPLIT = '(max-width: 820px) 100vw, 41vw', PK = '(max-width: 820px) 100vw, 34vw', THIRD = '(max-width: 820px) 100vw, (max-width: 1100px) 45vw, 30vw';
   const imgW = (n) => IMGW[n] || (/-t$/.test(n) ? [720, 1200, 1600] : [800, 1200, 1600, 2400, 3200]);

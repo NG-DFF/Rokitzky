@@ -30,7 +30,7 @@ window.SITE = {
   // (120 bis 155 Zeichen); seo = Thema im Seitentitel, falls es vom Titel abweicht (Titel höchstens 60 Zeichen).
   areas: [
     {
-      slug: 'heizung-kaelte', zu: 'zu Heizung und Kälte', no: '01', band: 'Warm im Winter, kühl im Sommer.', title: 'Heizung und Kälte', img: 'heizung-rohre', pos: '50% 50%', mpos: '50% 50%', bandImg: 'rohre-flansch', bandMpos: '50% 50%', cta: ['speicher-steuerung-t', '50% 50%', 'speicher-steuerung', '50% 50%'],
+      slug: 'heizung-kaelte', zu: 'zu Heizung und Kälte', no: '01', band: 'Warm im Winter, kühl im Sommer.', title: 'Heizung und Kälte', img: 'heizung-verteilung', pos: '50% 50%', mpos: '50% 50%', bandImg: 'rohre-isoliert', bandMpos: '50% 50%', cta: ['manometer-helm-t', '50% 50%', 'manometer-helm', '50% 55%'],
       short: 'Wir planen, bauen, warten und sanieren Heizungsanlagen und Kälteanlagen.',
       lead: 'Ob Neubau oder Sanierung: Wir planen und bauen Heizungsanlagen und Kälteanlagen, halten sie instand und ersetzen bestehende Anlagen. Wir konzipieren Heizsysteme und stehen Kunden und Projektpartnern als Experten und Berater zur Seite.',
       desc: 'Heizung und Kälte im Kanton Zürich: Wir planen, bauen, warten und sanieren Heizungsanlagen und Kälteanlagen und beraten Kunden und Projektpartner.',
@@ -38,7 +38,7 @@ window.SITE = {
       related: ['heizungsanlagen', 'kaelteanlagen', 'sanierungen', 'retrofit', 'waermepumpen-service', 'service-wartung']
     },
     {
-      slug: 'lueftung-klima', zu: 'zu Lüftung und Klima', no: '02', band: 'Seit 1970 für ein gutes Gebäudeklima.', title: 'Lüftung und Klima', img: 'lueftung-holzdecke', pos: '50% 50%', mpos: '50% 50%', bandImg: 'rohre-detail', bandMpos: '50% 50%', cta: ['lueftung-dach-helm-t', '50% 40%', 'lueftung-dach-helm', '50% 45%'],
+      slug: 'lueftung-klima', zu: 'zu Lüftung und Klima', no: '02', band: 'Seit 1970 für ein gutes Gebäudeklima.', title: 'Lüftung und Klima', img: 'lueftungsgeraet-blau', pos: '50% 50%', mpos: '50% 50%', bandImg: 'lueftung-kanaele', bandMpos: '50% 50%', cta: ['lueftung-dach-t', '50% 50%', 'lueftung-dach', '50% 50%'],
       short: 'Lüftungsanlagen und Klimaanlagen für ein gutes Raumklima.',
       lead: 'Wir konzipieren und bauen Lüftungsanlagen und Klimaanlagen, sanieren und warten sie und verbessern das Raumklima in bestehenden Gebäuden. Zudem beraten wir und erstellen Expertisen.',
       desc: 'Lüftung und Klima im Kanton Zürich: Lüftungsanlagen mit Wärmerückgewinnung, Klimaanlagen und Splitanlagen. Planung, Bau, Sanierung und Wartung.',
@@ -46,7 +46,7 @@ window.SITE = {
       related: ['lueftungsanlagen', 'klimaanlagen', 'lueftungsreinigung', 'brandschutzklappen', 'retrofit', 'service-wartung']
     },
     {
-      slug: 'sanitaer', zu: 'zu Sanitär', no: '03', band: 'Sauberes Trinkwasser, vom Keller bis unters Dach.', title: 'Sanitär', img: 'pressfittings', pos: '50% 50%', mpos: '50% 50%', bandImg: 'sanitaer-ventile', bandMpos: '50% 50%', cta: ['service-tablet-t', '50% 40%', 'service-tablet', '50% 40%'],
+      slug: 'sanitaer', zu: 'zu Sanitär', no: '03', band: 'Sauberes Trinkwasser, vom Keller bis unters Dach.', title: 'Sanitär', img: 'sanitaer-leitungen', pos: '50% 50%', mpos: '50% 50%', bandImg: 'sanitaer-rohre', bandMpos: '50% 50%', cta: ['speicher-logo-t', '50% 85%', 'speicher-logo', '50% 50%'],
       short: 'Vom Einfamilienhaus bis zum ganzen Quartier.',
       lead: 'Wir planen Sanitäranlagen für ein Einfamilienhaus oder ein ganzes Quartier und installieren sie in einer einzelnen Nasszelle oder in einer ganzen Überbauung. Danach unterhalten wir die Systeme und sorgen für hygienisches Trinkwasser.',
       desc: 'Sanitär im Kanton Zürich: Wir planen und installieren Sanitäranlagen, sorgen für Trinkwasserhygiene, entkalken Boiler und unterhalten die Systeme.',
@@ -190,7 +190,7 @@ window.SITE = {
       ]
     },
     'brandschutzklappen': {
-      title: 'Brandschutzklappen', zu: 'zu Brandschutzklappen', group: 'lueftung', area: 'lueftung-klima', img: 'decke-installationen', m: 'decke-installationen-t', pos: '50% 45%', mpos: '50% 50%', cta: ['team-gang-t', '50% 45%', 'team-gang', '50% 45%'],
+      title: 'Brandschutzklappen', zu: 'zu Brandschutzklappen', group: 'lueftung', area: 'lueftung-klima', img: 'brandschutz-decke', m: 'brandschutz-decke-t', pos: '50% 50%', mpos: '50% 50%', cta: ['team-gang-t', '50% 45%', 'team-gang', '50% 45%'],
       h1: 'Brandschutzklappen', sub: 'Kontrolle und Instandhaltung',
       teaser: 'Brandschutzklappen in Lüftungsanlagen kontrollieren, dokumentieren und instand setzen.',
       lead: 'Brandschutzklappen müssen im Ernstfall funktionieren. Wir kontrollieren Brandschutzklappen in Lüftungsanlagen, dokumentieren den Zustand und beheben Mängel.',
@@ -206,7 +206,7 @@ window.SITE = {
       ]
     },
     'trinkwasserhygiene': {
-      title: 'Trinkwasserhygiene', zu: 'zur Trinkwasserhygiene', group: 'sanitaer', area: 'sanitaer', img: 'service-messung', m: 'service-messung-t', pos: '50% 40%', mpos: '50% 45%', cta: ['buero-beratung-t', '50% 40%', 'buero-beratung', '60% 40%'], service: true,
+      title: 'Trinkwasserhygiene', zu: 'zur Trinkwasserhygiene', group: 'sanitaer', area: 'sanitaer', img: 'sanitaer-armaturen', m: 'sanitaer-armaturen-t', pos: '50% 50%', mpos: '50% 50%', cta: ['buero-beratung-t', '50% 40%', 'buero-beratung', '60% 40%'], service: true,
       h1: 'Trinkwasserhygiene', sub: 'Kontrolle, Hygienemessung und Leitungsreinigung',
       teaser: 'Hygienisches Trinkwasser: Kontrollen, Hygienemessungen und Leitungsreinigungen.',
       lead: 'Sauberes Trinkwasser ist das Wichtigste an einer Sanitäranlage. Wir kontrollieren Trinkwasserinstallationen, messen die Hygiene, reinigen Leitungen und beheben Schwachstellen.',
