@@ -349,7 +349,12 @@
     const regs = [{ id: 'geschaeftsleitung', title: 'Geschäftsleitung', people: T.owners }, ...T.groups];
     const gl = T.owners.map(p => p[0]);
     return `
-    ${hero({ img: 'buero-winterthur-team', m: 'buero-winterthur-team-t', pos: '50% 50%', mpos: '42% 50%', alt: 'Team der W. Rokitzky AG im Büro Winterthur', crumb: [['Home', u()], ['Mitarbeitende']], kicker: 'Mitarbeitende', title: ['Unser Team.'], sub: 'Über 100 Mitarbeiterinnen und Mitarbeiter in Wallisellen, Winterthur, Hinwil und Zürich.', btns: btn(u('karriere'), 'Offene Stellen und Lehre', 'btn--white') })}
+    ${hero({ slides: [
+        { src: 'team-lachen', m: 'team-lachen-t', pos: '50% 50%', mpos: '50% 50%', alt: 'Drei Mitarbeitende der W. Rokitzky AG lachen gemeinsam über einem Plan' },
+        { src: 'team-buero', m: 'team-buero-t', pos: '50% 50%', mpos: '50% 50%', alt: 'Mitarbeitende der W. Rokitzky AG an ihren Arbeitsplätzen im Büro Winterthur' },
+        { src: 'buero-winterthur-team', m: 'buero-winterthur-team-t', pos: '50% 50%', mpos: '42% 50%', alt: 'Team der W. Rokitzky AG im Büro Winterthur' },
+        { src: 'team-plaene', m: 'team-plaene-t', pos: '50% 50%', mpos: '50% 50%', alt: 'Mitarbeitende der W. Rokitzky AG besprechen Pläne im Büro' }
+      ], crumb: [['Home', u()], ['Mitarbeitende']], kicker: 'Mitarbeitende', title: ['Unser Team.'], sub: 'Über 100 Mitarbeiterinnen und Mitarbeiter in Wallisellen, Winterthur, Hinwil und Zürich.', btns: btn(u('karriere'), 'Offene Stellen und Lehre', 'btn--white') })}
     <section class="sec" aria-labelledby="own-t"><div class="wrap">
       <div class="sec__head"><div>${ruleBox('Führung', true)}<h2 class="h2" id="own-t">Geschäftsleitung</h2></div><p class="lead" data-reveal>${gl.slice(0, -1).join(', ')} und ${gl[gl.length - 1]} führen die W. Rokitzky AG.</p></div>
       <div class="owners">${T.owners.map(p => personCard(p, true)).join('')}</div>
