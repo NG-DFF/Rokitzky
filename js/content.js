@@ -9,7 +9,7 @@ window.SITE = {
     phone: '044 312 34 41', phoneHref: '+41443123441',
     pikett: '076 434 17 17', pikettHref: '+41764341717',
     mail: 'info@rokitzky.ch', serviceMail: 'service@rokitzky.ch',
-    claim: 'persönlich / verbindlich',
+    claim: 'persönlich & verbindlich',
     /* Zahlen aus der Besprechung vom 14.12.2026: über 100 Mitarbeitende, über 20 Lernende in sieben Berufen.
        Verwendet auf Startseite, Unternehmen, Mitarbeitende und Karriere. */
     staff: 'über 100',
