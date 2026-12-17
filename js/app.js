@@ -23,6 +23,7 @@
     iconWhite: () => `<svg viewBox="${B.icon.viewBox}" aria-hidden="true"><path fill="#fff" d="${B.icon.hex}"/><path fill="#4d6182" d="${B.icon.r}"/></svg>`,
     hex: () => `<svg class="hexmini" viewBox="${B.icon.viewBox}" aria-hidden="true"><path fill="currentColor" d="${B.icon.hex}"/></svg>`,
     mark: () => `<svg class="hexmini hexmini--mark" viewBox="${B.icon.viewBox}" aria-hidden="true"><path fill="#4d6182" d="${B.icon.hex}"/><path fill="#fff" d="${B.icon.r}"/></svg>`,
+    dot: () => `<svg class="hexmini hexmini--mark" viewBox="${B.icon.viewBox}" aria-hidden="true"><path fill="#4d6182" d="${B.icon.hex}"/></svg>`,
     hexLine: () => `<svg viewBox="-4 -4 205.5 182.1" aria-hidden="true"><path d="${B.icon.hex}"/></svg>`,
     hexFill: () => `<svg viewBox="${B.icon.viewBox}" aria-hidden="true"><path fill="currentColor" d="${B.icon.hex}"/></svg>`,
     ring: () => `<svg viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="${B.ring.d}"/></svg>`,
@@ -262,7 +263,7 @@
           <div>
             <h2 class="h2">${a.title}</h2>
             <p data-reveal>${a.lead}</p>
-            <ul class="checks" data-reveal>${a.items.slice(0, 4).map(i => `<li>${svg.mark()}${i}</li>`).join('')}</ul>
+            <ul class="checks" data-reveal>${a.items.slice(0, 4).map(i => `<li>${svg.dot()}${i}</li>`).join('')}</ul>
             <div class="btns" data-reveal>${btn(u(a.slug), 'Mehr ' + a.zu)}</div>
           </div>
         </article>`).join('')}
@@ -278,7 +279,7 @@
     ${hero({ img: a.img, m: a.img + '-t', pos: a.pos, mpos: a.mpos, alt: a.title, crumb: [['Home', u()], ['Leistungen', u('dienstleistungen')], [a.title]], kicker: 'Leistungen', title: [a.title], sub: a.short, btns: btn(u('kontakt'), 'Projekt besprechen', 'btn--white') + tel() })}
     <section class="sec wrap intro" aria-label="Leistungen">
       <div>${ruleBox('Was wir tun')}<p class="lead" data-reveal>${a.lead}</p></div>
-      <ul class="checks" data-reveal>${a.items.map(i => `<li>${svg.mark()}${i}</li>`).join('')}</ul>
+      <ul class="checks" data-reveal>${a.items.map(i => `<li>${svg.dot()}${i}</li>`).join('')}</ul>
     </section>
     <section class="sec sec--paper" aria-labelledby="th-t"><div class="wrap">
       <div class="sec__head"><div>${ruleBox('Schwerpunkte')}<h2 class="h2" id="th-t">${a.title} im Detail</h2></div><p class="lead" data-reveal>Jedes Thema hat eine eigene Seite mit Details und Antworten auf häufige Fragen.</p></div>
@@ -305,7 +306,7 @@
     ${hero({ img: f.img, m: f.m, pos: f.pos, mpos: f.mpos, alt: f.title, crumb: [['Home', u()], ['Leistungen', u('dienstleistungen')], [parent.title, u(parent.slug)], [f.title]], kicker: parent.title, title: [f.h1], sub: `${f.sub}. Von unseren Standorten in ${locNames}.`, btns: btn(u('kontakt'), 'Anfrage stellen', 'btn--white') + tel() })}
     <section class="sec wrap intro" aria-label="Leistungen">
       <div>${ruleBox(f.title + ' bei der W. Rokitzky AG')}<p class="lead" data-reveal>${f.lead}</p></div>
-      <ul class="checks" data-reveal>${f.items.map(i => `<li>${svg.mark()}${i}</li>`).join('')}</ul>
+      <ul class="checks" data-reveal>${f.items.map(i => `<li>${svg.dot()}${i}</li>`).join('')}</ul>
     </section>
     ${f.body ? `<section class="sec sec--paper" aria-label="Details"><div class="wrap fbody">${f.body.map(([h, p]) => `<div class="fbody__item" data-reveal>${ruleBox(h)}<p class="lead">${p}</p></div>`).join('')}</div></section>` : ''}
     ${faqBlock(faq, 'Fragen ' + f.zu, f.service ? S.company.serviceMail : undefined)}
@@ -368,7 +369,7 @@
         ${ruleBox('Offene Stellen und Lehre', true, true)}
         <p class="bigquote" id="jobs-t" data-reveal>Gute Fachleute sind bei uns immer gefragt.</p>
         <p data-reveal>Ob Fachkraft oder Lernende: Bewerben Sie sich mit einer Kurzbewerbung. Unterlagen können Sie später nachreichen.</p>
-        <ul class="checks" data-reveal>${S.career.benefits.map(([t]) => `<li>${svg.mark()}${t}</li>`).join('')}</ul>
+        <ul class="checks" data-reveal>${S.career.benefits.map(([t]) => `<li>${svg.dot()}${t}</li>`).join('')}</ul>
         <div class="btns" data-reveal>${btn(u('karriere') + (HASH ? '' : '#kurzbewerbung'), 'Kurzbewerbung', 'btn--white')}${btn(u('karriere'), 'Offene Stellen und Lehre', 'btn--ghost')}</div>
       </div>
     </div></section>
@@ -420,14 +421,14 @@
       <div>
         ${C.values.map(([k, t]) => `<div class="value" data-reveal><b class="value__k">${k}</b><p>${t}</p></div>`).join('')}
         <h3 class="value__h">Was uns zusätzlich auszeichnet</h3>
-        <ul class="checks" data-reveal>${C.extras.map(i => `<li>${svg.mark()}${i}</li>`).join('')}</ul>
+        <ul class="checks" data-reveal>${C.extras.map(i => `<li>${svg.dot()}${i}</li>`).join('')}</ul>
       </div>
     </div></section>
     <section class="sec" aria-labelledby="le-t" id="lehre"><div class="wrap">
       <div class="sec__head"><div>${ruleBox('Lehre bei der W. Rokitzky AG', true)}<h2 class="h2" id="le-t">${S.company.lernende.titel}</h2></div><div data-reveal><p class="lead">Als Toplehrbetrieb bilden wir in sieben Berufen aus. Ob Schnuppertag, Praktikum oder Berufslehre: Bei uns hast du viele Möglichkeiten, ins Berufsleben einzusteigen.</p>${marks(true)}</div></div>
       <div class="cards cards--jobs">${S.apprenticeships.map(b => `<div class="card card--lehre" data-reveal><span class="lbl">Lehrberuf</span><div><h3>${b}</h3></div><div class="card__acts"><button type="button" class="btn btn--solid" data-lehre="${b}" data-anliegen="Schnuppertag">Schnuppertag anfragen ${svg.arrow()}</button><button type="button" class="link" data-lehre="${b}" data-anliegen="Lehrstelle">Lehrstelle anfragen</button></div></div>`).join('')}</div>
       <div class="intro" style="margin-top:clamp(3rem,6vw,5rem)" id="lehre-anfrage">
-        <div>${ruleBox('Schnuppertag oder Lehrstelle')}<p class="lead" data-reveal>Wähl deinen Lehrberuf und sag uns, ob du schnuppern möchtest oder dich für eine Lehrstelle bewirbst. Für die Bewerbung brauchen wir diese Unterlagen, gerne als PDF:</p><ul class="checks" data-reveal>${S.documents.map(d => `<li>${svg.mark()}${d}</li>`).join('')}</ul></div>
+        <div>${ruleBox('Schnuppertag oder Lehrstelle')}<p class="lead" data-reveal>Wähl deinen Lehrberuf und sag uns, ob du schnuppern möchtest oder dich für eine Lehrstelle bewirbst. Für die Bewerbung brauchen wir diese Unterlagen, gerne als PDF:</p><ul class="checks" data-reveal>${S.documents.map(d => `<li>${svg.dot()}${d}</li>`).join('')}</ul></div>
         <form class="form" id="lehranfrage" data-form="lehre" data-reveal novalidate>
           ${fld('lehranfrage', 'name', 'Name', { req: true, auto: 'name' })}
           ${fld('lehranfrage', 'tel', 'Telefon', { type: 'tel', auto: 'tel', hint: 'Telefon oder Mail genügt' })}
@@ -448,7 +449,7 @@
     return `
     ${hero({ img: j.img || 'technikraum-team', m: j.img ? null : 'technikraum-team-t', pos: '50% 45%', alt: '', crumb: [['Home', u()], ['Mitarbeitende', u('mitarbeitende')], ['Karriere', u('karriere')], [j.title]], kicker: `${j.pensum}, ${j.ort}`, title: [j.title], sub: j.lead, btns: btn('#kurzbewerbung', 'Jetzt bewerben', 'btn--white') + btn(u('karriere'), 'Alle Stellen', 'btn--ghost') })}
     <section class="sec wrap" aria-label="Stelle">
-      <div class="jobgrid">${lists.map(([t, l]) => `<div data-reveal><h2 class="h3">${t}</h2><ul class="checks">${l.map(i => `<li>${svg.mark()}${i}</li>`).join('')}</ul></div>`).join('')}</div>
+      <div class="jobgrid">${lists.map(([t, l]) => `<div data-reveal><h2 class="h3">${t}</h2><ul class="checks">${l.map(i => `<li>${svg.dot()}${i}</li>`).join('')}</ul></div>`).join('')}</div>
       <p class="muted" data-reveal style="margin-top:2rem">Pensum ${j.pensum}. Arbeitsort ${j.ort}. Start ${j.start}.</p>
     </section>
     <section class="sec sec--paper" aria-labelledby="kb-t"><div class="wrap">${applyGrid(j.title)}</div></section>
