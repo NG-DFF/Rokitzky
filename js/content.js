@@ -30,7 +30,7 @@ window.SITE = {
   // (120 bis 155 Zeichen); seo = Thema im Seitentitel, falls es vom Titel abweicht (Titel höchstens 60 Zeichen).
   areas: [
     {
-      slug: 'heizung-kaelte', zu: 'zu Heizung und Kälte', no: '01', band: 'Warm im Winter, kühl im Sommer.', title: 'Heizung und Kälte', img: 'heizung-verteilung', pos: '50% 50%', mpos: '50% 50%', bandImg: 'rohre-isoliert', bandMpos: '50% 50%', cta: ['manometer-helm-t', '50% 50%', 'manometer-helm', '50% 55%'],
+      slug: 'heizung-kaelte', zu: 'zu Heizung und Kälte', no: '01', band: 'Warm im Winter, kühl im Sommer.', title: 'Heizung und Kälte', img: 'techniker-verteilung', pos: '50% 40%', mpos: '60% 50%', bandImg: 'leitungen-decke', bandMpos: '50% 50%', cta: ['manometer-helm-t', '50% 50%', 'manometer-helm', '50% 55%'],
       short: 'Wir planen, bauen, warten und sanieren Heizungsanlagen und Kälteanlagen.',
       lead: 'Ob Neubau oder Sanierung: Wir planen und bauen Heizungsanlagen und Kälteanlagen, halten sie instand und ersetzen bestehende Anlagen. Wir konzipieren Heizsysteme und stehen Kunden und Projektpartnern als Experten und Berater zur Seite.',
       desc: 'Heizung und Kälte im Kanton Zürich: Wir planen, bauen, warten und sanieren Heizungsanlagen und Kälteanlagen und beraten Kunden und Projektpartner.',
@@ -38,7 +38,7 @@ window.SITE = {
       related: ['heizungsanlagen', 'kaelteanlagen', 'sanierungen', 'retrofit', 'waermepumpen-service', 'service-wartung']
     },
     {
-      slug: 'lueftung-klima', zu: 'zu Lüftung und Klima', no: '02', band: 'Seit 1970 für ein gutes Gebäudeklima.', title: 'Lüftung und Klima', img: 'lueftungsgeraet-blau', pos: '50% 50%', mpos: '50% 50%', bandImg: 'lueftung-kanaele', bandMpos: '50% 50%', cta: ['lueftung-dach-t', '50% 50%', 'lueftung-dach', '50% 50%'],
+      slug: 'lueftung-klima', zu: 'zu Lüftung und Klima', no: '02', band: 'Seit 1970 für ein gutes Gebäudeklima.', title: 'Lüftung und Klima', img: 'lueftungsgeraet-dach-seite', pos: '50% 50%', mpos: '50% 50%', bandImg: 'luftauslass-decke', bandMpos: '50% 50%', cta: ['lueftung-dach-t', '50% 50%', 'lueftung-dach', '50% 50%'],
       short: 'Lüftungsanlagen und Klimaanlagen für ein gutes Raumklima.',
       lead: 'Wir konzipieren und bauen Lüftungsanlagen und Klimaanlagen, sanieren und warten sie und verbessern das Raumklima in bestehenden Gebäuden. Zudem beraten wir und erstellen Expertisen.',
       desc: 'Lüftung und Klima im Kanton Zürich: Lüftungsanlagen mit Wärmerückgewinnung, Klimaanlagen und Splitanlagen. Planung, Bau, Sanierung und Wartung.',
@@ -46,7 +46,7 @@ window.SITE = {
       related: ['lueftungsanlagen', 'klimaanlagen', 'lueftungsreinigung', 'brandschutzklappen', 'retrofit', 'service-wartung']
     },
     {
-      slug: 'sanitaer', zu: 'zu Sanitär', no: '03', band: 'Sauberes Trinkwasser, vom Keller bis unters Dach.', title: 'Sanitär', img: 'sanitaer-leitungen', pos: '50% 50%', mpos: '50% 50%', bandImg: 'sanitaer-rohre', bandMpos: '50% 50%', cta: ['speicher-logo-t', '50% 85%', 'speicher-logo', '50% 50%'],
+      slug: 'sanitaer', zu: 'zu Sanitär', no: '03', band: 'Sauberes Trinkwasser, vom Keller bis unters Dach.', title: 'Sanitär', img: 'regulierventil', pos: '50% 50%', mpos: '50% 50%', bandImg: 'steigzone-weste', bandMpos: '40% 50%', cta: ['weste-waschraum-t', '50% 100%', 'weste-waschraum', '50% 50%'],
       short: 'Vom Einfamilienhaus bis zum ganzen Quartier.',
       lead: 'Wir planen Sanitäranlagen für ein Einfamilienhaus oder ein ganzes Quartier und installieren sie in einer einzelnen Nasszelle oder in einer ganzen Überbauung. Danach unterhalten wir die Systeme und sorgen für hygienisches Trinkwasser.',
       desc: 'Sanitär im Kanton Zürich: Wir planen und installieren Sanitäranlagen, sorgen für Trinkwasserhygiene, entkalken Boiler und unterhalten die Systeme.',
@@ -54,7 +54,7 @@ window.SITE = {
       related: ['trinkwasserhygiene', 'boilerentkalkung', 'sanierungen', 'umbauten', 'service-wartung']
     },
     {
-      slug: 'erneuerbare-energien', zu: 'zu erneuerbaren Energien', no: '04', band: 'Die Energiewende beginnt im Heizungskeller.', title: 'Erneuerbare Energien', img: 'photovoltaik', pos: '50% 60%', mpos: '50% 50%', bandImg: 'waermepumpe-service', bandMpos: '50% 50%', cta: ['klima-dach-kiste-t', '50% 45%', 'klima-dach-kiste', '50% 45%'],
+      slug: 'erneuerbare-energien', zu: 'zu erneuerbaren Energien', no: '04', band: 'Die Energiewende beginnt im Heizungskeller.', title: 'Erneuerbare Energien', img: 'photovoltaik-flachdach', pos: '50% 50%', mpos: '40% 50%', bandImg: 'heizgruppen-pumpen', bandMpos: '50% 50%', cta: ['klima-dach-kiste-t', '50% 45%', 'klima-dach-kiste', '50% 45%'],
       short: 'Wärmepumpen, Speicher und thermische Solaranlagen in der Haustechnik.',
       lead: 'Wie die energetische Zukunft genau aussieht, weiss heute niemand. Wir wissen, was wir können: Wir binden Wärmepumpen, Speicher und thermische Solaranlagen in die Haustechnik ein, ergänzen bestehende Systeme und bauen Anlagen zur Energierückgewinnung. Wir kennen uns mit Nahwärmeverbünden und Spezialanlagen aus und erstellen Energiesimulationen und Gebäudesimulationen.',
       desc: 'Erneuerbare Energien im Kanton Zürich: Wärmepumpen, Speicher, thermische Solaranlagen, Wärmeverbünde und Energierückgewinnung für neue und bestehende Gebäude.',
@@ -62,7 +62,7 @@ window.SITE = {
       related: ['energetische-modernisierung', 'waermepumpen-service', 'retrofit', 'service-wartung']
     },
     {
-      slug: 'service-unterhalt', zu: 'zu Service und Unterhalt', no: '05', band: 'Wir reparieren auch Anlagen, die nicht von uns sind.', title: 'Service und Unterhalt', img: 'team-korridor', pos: '50% 45%', mpos: '50% 40%', bandImg: 'steuerung-service', bandMpos: '40% 50%', cta: ['klimageraet-service-t', '50% 50%', 'klimageraet-service', '55% 50%'], service: true,
+      slug: 'service-unterhalt', zu: 'zu Service und Unterhalt', no: '05', band: 'Wir reparieren auch Anlagen, die nicht von uns sind.', title: 'Service und Unterhalt', img: 'team-korridor', pos: '50% 45%', mpos: '50% 40%', bandImg: 'tablet-leitung', bandMpos: '45% 50%', cta: ['servicefahrzeug-t', '50% 45%', 'servicefahrzeug', '50% 50%'], service: true,
       short: 'Wartung, Service und Pikettdienst rund um die Uhr.',
       lead: 'Nach der Inbetriebnahme kümmern wir uns um Service und Unterhalt Ihrer Anlagen für Heizung, Lüftung, Klima, Kälte und Sanitär. Wir planen die Wartungen über die ganze Lebensdauer, wechseln Filter, reinigen Lüftungsanlagen und Leitungen, messen die Hygiene im Trinkwasser, führen Inspektionen durch und beheben Störungen, auch bei Anlagen, die wir nicht installiert haben.',
       desc: 'Service und Unterhalt für Heizung, Lüftung, Klima, Kälte und Sanitär im Kanton Zürich, auch für Fremdanlagen. Pikettdienst rund um die Uhr.',
@@ -86,7 +86,7 @@ window.SITE = {
      Neue Texte vom 15.12.2026, Freigabe durch die W. Rokitzky AG ausstehend. */
   focus: {
     'heizungsanlagen': {
-      title: 'Heizungsanlagen', zu: 'zu Heizungsanlagen', group: 'heizung', area: 'heizung-kaelte', img: 'heizung-logo', m: 'heizung-logo-t', pos: '50% 40%', mpos: '50% 45%', cta: ['technikraum-team-t', '50% 45%', 'technikraum-team', '50% 50%'],
+      title: 'Heizungsanlagen', zu: 'zu Heizungsanlagen', group: 'heizung', area: 'heizung-kaelte', img: 'speicher-zentrale', m: 'speicher-zentrale-t', pos: '50% 50%', mpos: '50% 50%', cta: ['weste-speicher-t', '50% 55%', 'weste-speicher', '50% 50%'],
       h1: 'Heizungsanlagen', sub: 'Planung, Bau, Ersatz und Service',
       teaser: 'Neue Heizungen planen und bauen, bestehende ersetzen und warten, vom Einfamilienhaus bis zur Überbauung.',
       lead: 'Wir planen und bauen Heizungsanlagen für Neubauten und bestehende Gebäude, ersetzen alte Anlagen und halten sie danach instand. Kunden und Projektpartnern stehen wir als Experten und Berater zur Seite.',
@@ -104,7 +104,7 @@ window.SITE = {
       ]
     },
     'kaelteanlagen': {
-      title: 'Kälteanlagen', zu: 'zu Kälteanlagen', group: 'heizung', area: 'heizung-kaelte', img: 'kaelte-kranhub', m: 'kaelte-kranhub-t', pos: '50% 45%', mpos: '50% 50%', cta: ['kaelte-anlage-t', '50% 50%', 'kaelte-anlage', '50% 50%'],
+      title: 'Kälteanlagen', zu: 'zu Kälteanlagen', group: 'heizung', area: 'heizung-kaelte', img: 'kaelte-haken', m: 'kaelte-haken-t', pos: '50% 50%', mpos: '50% 50%', cta: ['rueckkuehler-montage-t', '50% 40%', 'rueckkuehler-montage', '50% 50%'],
       h1: 'Kälteanlagen', sub: 'Planung, Bau, Wartung und Sanierung',
       teaser: 'Kälteanlagen planen, bauen, warten und sanieren, auch Anlagen anderer Installateure.',
       lead: 'Wir planen, bauen, warten und sanieren Kälteanlagen und reparieren auch Anlagen, die nicht von uns stammen.',
@@ -121,7 +121,7 @@ window.SITE = {
       ]
     },
     'retrofit': {
-      title: 'Retrofit', zu: 'zu Retrofit', group: 'heizung', area: 'heizung-kaelte', img: 'lueftungsgeraet-service', m: 'lueftungsgeraet-service-t', pos: '50% 45%', mpos: '50% 50%', cta: ['lueftung-kran-t', '50% 45%', 'lueftung-kran', '50% 50%'],
+      title: 'Retrofit', zu: 'zu Retrofit', group: 'heizung', area: 'heizung-kaelte', img: 'technikraum-team', m: 'technikraum-team-t', pos: '50% 45%', mpos: '50% 50%', cta: ['schema-wand-t', '50% 60%', 'schema-wand', '50% 50%'],
       h1: 'Retrofit', sub: 'Bestehende Anlagen modernisieren',
       teaser: 'Bestehende Anlagen gezielt modernisieren, statt sie ganz zu ersetzen.',
       lead: 'Nicht jede Anlage muss ersetzt werden. Wir prüfen den Bestand, erweitern bestehende Haustechnik gezielt und binden neue Komponenten und erneuerbare Energien sauber ein.',
@@ -139,7 +139,7 @@ window.SITE = {
       ]
     },
     'lueftungsanlagen': {
-      title: 'Lüftungsanlagen', zu: 'zu Lüftungsanlagen', group: 'lueftung', area: 'lueftung-klima', img: 'lueftung-dachanlage', m: 'lueftung-dachanlage-t', pos: '50% 55%', mpos: '50% 50%', cta: ['montage-lueftungsgeraet-t', '50% 45%', 'montage-lueftungsgeraet', '50% 50%'],
+      title: 'Lüftungsanlagen', zu: 'zu Lüftungsanlagen', group: 'lueftung', area: 'lueftung-klima', img: 'lueftungsgeraete-halle', m: 'lueftungsgeraete-halle-t', pos: '50% 50%', mpos: '50% 50%', cta: ['montage-lueftungsgeraet-t', '50% 45%', 'montage-lueftungsgeraet', '50% 50%'],
       h1: 'Lüftungsanlagen', sub: 'Planung, Bau und Service',
       teaser: 'Lüftungsanlagen mit Wärmerückgewinnung, Befeuchtung und Entfeuchtung planen, bauen und warten.',
       lead: 'Wir planen und bauen Lüftungsanlagen, betreuen sie im Service und verbessern das Raumklima in bestehenden Gebäuden. Dazu beraten wir und erstellen Gutachten.',
@@ -156,7 +156,7 @@ window.SITE = {
       ]
     },
     'klimaanlagen': {
-      title: 'Klimaanlagen', zu: 'zu Klimaanlagen', group: 'klima', area: 'lueftung-klima', img: 'deckenkassette', m: 'deckenkassette-t', pos: '50% 40%', mpos: '50% 40%', cta: ['klima-kran-buero-t', '50% 50%', 'klima-kran-buero', '50% 50%'],
+      title: 'Klimaanlagen', zu: 'zu Klimaanlagen', group: 'klima', area: 'lueftung-klima', img: 'kassette-service', m: 'kassette-service-t', pos: '50% 50%', mpos: '50% 50%', cta: ['aussengeraet-anschluss-t', '50% 30%', 'aussengeraet-anschluss', '50% 50%'],
       h1: 'Klimaanlagen', sub: 'Planung, Einbau und Service',
       teaser: 'Klimaanlagen und Splitanlagen planen, einbauen und warten.',
       lead: 'Wir konzipieren und bauen Klimaanlagen und Splitanlagen, warten sie und verbessern das Raumklima in bestehenden Gebäuden.',
@@ -173,7 +173,7 @@ window.SITE = {
       ]
     },
     'lueftungsreinigung': {
-      title: 'Lüftungsreinigung', zu: 'zur Lüftungsreinigung', group: 'lueftung', area: 'lueftung-klima', img: 'lueftung-wartung', m: 'lueftung-wartung-t', pos: '55% 50%', mpos: '50% 50%', cta: ['lueftung-dach-helm-t', '50% 40%', 'lueftung-dach-helm', '50% 45%'],
+      title: 'Lüftungsreinigung', zu: 'zur Lüftungsreinigung', group: 'lueftung', area: 'lueftung-klima', img: 'lueftungsrohre', m: 'lueftungsrohre-t', pos: '50% 50%', mpos: '50% 50%', cta: ['lueftung-dach-helm-t', '50% 40%', 'lueftung-dach-helm', '50% 45%'],
       h1: 'Lüftungsreinigung', sub: 'Reinigung, Filterwechsel und Dokumentation',
       teaser: 'Lüftungsanlagen reinigen, Filter wechseln und den Zustand dokumentieren.',
       lead: 'Wir reinigen Lüftungsanlagen, wechseln Filter und dokumentieren den Zustand Ihrer Anlage.',
@@ -206,7 +206,7 @@ window.SITE = {
       ]
     },
     'trinkwasserhygiene': {
-      title: 'Trinkwasserhygiene', zu: 'zur Trinkwasserhygiene', group: 'sanitaer', area: 'sanitaer', img: 'sanitaer-armaturen', m: 'sanitaer-armaturen-t', pos: '50% 50%', mpos: '50% 50%', cta: ['buero-beratung-t', '50% 40%', 'buero-beratung', '60% 40%'], service: true,
+      title: 'Trinkwasserhygiene', zu: 'zur Trinkwasserhygiene', group: 'sanitaer', area: 'sanitaer', img: 'trinkwasser-leitungen', m: 'trinkwasser-leitungen-t', pos: '50% 50%', mpos: '50% 50%', cta: ['buero-beratung-t', '50% 40%', 'buero-beratung', '60% 40%'], service: true,
       h1: 'Trinkwasserhygiene', sub: 'Kontrolle, Hygienemessung und Leitungsreinigung',
       teaser: 'Hygienisches Trinkwasser: Kontrollen, Hygienemessungen und Leitungsreinigungen.',
       lead: 'Sauberes Trinkwasser ist das Wichtigste an einer Sanitäranlage. Wir kontrollieren Trinkwasserinstallationen, messen die Hygiene, reinigen Leitungen und beheben Schwachstellen.',
@@ -224,7 +224,7 @@ window.SITE = {
       ]
     },
     'boilerentkalkung': {
-      title: 'Boilerentkalkung', zu: 'zur Boilerentkalkung', group: 'sanitaer', area: 'sanitaer', img: 'speicher-steuerung', m: 'speicher-steuerung-t', pos: '50% 50%', mpos: '50% 50%', cta: ['buero-wallisellen-saal-t', '50% 50%', 'buero-wallisellen-saal', '50% 55%'], service: true,
+      title: 'Boilerentkalkung', zu: 'zur Boilerentkalkung', group: 'sanitaer', area: 'sanitaer', img: 'speicher-kontrolle', m: 'speicher-kontrolle-t', pos: '50% 50%', mpos: '45% 50%', cta: ['tablet-heizzentrale-t', '50% 50%', 'tablet-heizzentrale', '50% 50%'], service: true,
       h1: 'Boilerentkalkung', sub: 'Entkalken, kontrollieren und warten',
       teaser: 'Boiler entkalken, damit das Warmwasser hygienisch bleibt und weniger Energie braucht.',
       lead: 'Kalk im Boiler kostet Energie und kann die Hygiene beeinträchtigen. Wir entkalken Boiler, kontrollieren die Anlage und sorgen dafür, dass Ihr Warmwasser sauber bleibt.',
@@ -241,7 +241,7 @@ window.SITE = {
       ]
     },
     'service-wartung': {
-      title: 'Service und Wartung', zu: 'zu Service und Wartung', group: 'service', area: 'service-unterhalt', img: 'service-schaltschrank', m: 'service-schaltschrank-t', pos: '50% 45%', mpos: '50% 50%', cta: ['lueftungsgeraet-service-t', '50% 45%', 'lueftungsgeraet-service', '50% 45%'], service: true,
+      title: 'Service und Wartung', zu: 'zu Service und Wartung', group: 'service', area: 'service-unterhalt', img: 'besprechung-zentrale', m: 'besprechung-zentrale-t', pos: '50% 50%', mpos: '55% 50%', cta: ['team-technikraum-logo-t', '50% 50%', 'team-technikraum-logo', '50% 50%'], service: true,
       h1: 'Service und Wartung', sub: 'Für Heizung, Lüftung, Klima, Kälte und Sanitär',
       teaser: 'Regelmässige Wartung für Heizung, Lüftung, Klima, Kälte und Sanitär, auch für Fremdanlagen.',
       lead: 'Nach der Inbetriebnahme kümmern wir uns um Service und Unterhalt. Wir warten Ihre Anlagen regelmässig, planen die Servicezyklen über die ganze Lebensdauer und sind bei Störungen rund um die Uhr erreichbar.',
@@ -258,7 +258,7 @@ window.SITE = {
       ]
     },
     'wartungsvertraege': {
-      title: 'Wartungsverträge', zu: 'zu Wartungsverträgen', group: 'service', area: 'service-unterhalt', img: 'service-kleber', m: 'service-kleber-t', pos: '50% 50%', mpos: '20% 50%', cta: ['buero-winterthur-sitzung-t', '50% 55%', 'buero-winterthur-sitzung', '50% 55%'], service: true,
+      title: 'Wartungsverträge', zu: 'zu Wartungsverträgen', group: 'service', area: 'service-unterhalt', img: 'service-kleber', m: 'service-kleber-t', pos: '50% 50%', mpos: '20% 50%', cta: ['plan-tisch-t', '50% 45%', 'plan-tisch', '50% 50%'], service: true,
       h1: 'Wartungsverträge', sub: 'Servicezyklen über die ganze Lebensdauer',
       teaser: 'Servicezyklen planen und Wartungen regelmässig nach Plan durchführen.',
       lead: 'Mit einem Wartungsvertrag planen wir die Servicezyklen Ihrer Anlage über die ganze Lebensdauer. Die Wartungen führen wir regelmässig nach Plan durch.',
@@ -274,7 +274,7 @@ window.SITE = {
       ]
     },
     'stoerungsdienst-pikett': {
-      title: 'Störungsdienst und Pikett', zu: 'zu Störungsdienst und Pikett', group: 'service', area: 'service-unterhalt', img: 'service-gespraech', m: 'service-gespraech-t', pos: '50% 45%', mpos: '50% 50%', cta: ['shirt-logo-helm-t', '50% 40%', 'shirt-logo-helm', '50% 40%'], service: true,
+      title: 'Störungsdienst und Pikett', zu: 'zu Störungsdienst und Pikett', group: 'service', area: 'service-unterhalt', img: 'service-gespraech', m: 'service-gespraech-t', pos: '50% 45%', mpos: '50% 50%', cta: ['logo-gang-t', '50% 55%', 'logo-gang', '50% 50%'], service: true,
       h1: 'Pikettdienst 24/7', sub: 'Störungsdienst rund um die Uhr',
       teaser: 'Pikettdienst rund um die Uhr, auch nachts und am Wochenende.',
       lead: 'Seit 2013 erreichen Sie unseren Pikettdienst rund um die Uhr, auch nachts und am Wochenende.',
@@ -289,7 +289,7 @@ window.SITE = {
       ]
     },
     'waermepumpen-service': {
-      title: 'Wärmepumpenservice', zu: 'zum Wärmepumpenservice', group: 'service', area: 'service-unterhalt', img: 'waermepumpe-service', m: 'waermepumpe-service-t', pos: '50% 50%', mpos: '30% 50%', cta: ['lueftung-kran-t', '50% 45%', 'lueftung-kran', '50% 50%'], service: true,
+      title: 'Wärmepumpenservice', zu: 'zum Wärmepumpenservice', group: 'service', area: 'service-unterhalt', img: 'waermepumpe-service', m: 'waermepumpe-service-t', pos: '50% 50%', mpos: '30% 50%', cta: ['aussengeraet-service-t', '50% 45%', 'aussengeraet-service', '50% 50%'], service: true,
       h1: 'Wärmepumpenservice', sub: 'Einbindung, Wartung und Störungsbehebung',
       teaser: 'Wärmepumpen einbinden, warten und Störungen beheben.',
       lead: 'Wir binden Wärmepumpen in bestehende und neue Anlagen ein, warten sie und sind bei Störungen über den Pikettdienst rund um die Uhr erreichbar.',
@@ -304,7 +304,7 @@ window.SITE = {
       ]
     },
     'sanierungen': {
-      title: 'Sanierungen', zu: 'zu Sanierungen', group: 'sanierung', area: 'heizung-kaelte', img: 'anlieferung-lkw', m: 'anlieferung-lkw-t', pos: '50% 50%', mpos: '50% 50%', cta: ['umbau-begehung-t', '50% 45%', 'umbau-begehung', '50% 45%'],
+      title: 'Sanierungen', zu: 'zu Sanierungen', group: 'sanierung', area: 'heizung-kaelte', img: 'montage-kanaele', m: 'montage-kanaele-t', pos: '50% 50%', mpos: '50% 50%', cta: ['umbau-begehung-t', '50% 45%', 'umbau-begehung', '50% 45%'],
       h1: 'Sanierungen', sub: 'Heizung, Lüftung, Klima, Kälte und Sanitär',
       teaser: 'Heizung, Kälte, Lüftung und Sanitär sanieren, von der Prüfung des Bestands bis zum Service.',
       lead: 'Wir sanieren Heizungsanlagen, Kälteanlagen, Lüftungsanlagen und Sanitäranlagen. Zuerst prüfen wir den Bestand, dann besprechen wir mit Ihnen die Möglichkeiten.',
@@ -320,7 +320,7 @@ window.SITE = {
       ]
     },
     'umbauten': {
-      title: 'Umbauten', zu: 'zu Umbauten', group: 'sanierung', area: 'sanitaer', img: 'umbau-buero', m: 'umbau-buero-t', pos: '50% 45%', mpos: '50% 50%', cta: ['buero-gang-t', '50% 45%', 'buero-gang', '50% 45%'],
+      title: 'Umbauten', zu: 'zu Umbauten', group: 'sanierung', area: 'sanitaer', img: 'plan-pruefen', m: 'plan-pruefen-t', pos: '50% 35%', mpos: '55% 50%', cta: ['kanal-umbau-t', '50% 50%', 'kanal-umbau', '50% 50%'],
       h1: 'Umbauten', sub: 'Haustechnik bei Umbau und Erweiterung',
       teaser: 'Haustechnik bei Umbau und Erweiterung anpassen und sauber ausführen.',
       lead: 'Bei Umbauten passen wir die Haustechnik an: Wir erweitern bestehende Anlagen, planen neue Installationen und führen alles sauber aus.',
