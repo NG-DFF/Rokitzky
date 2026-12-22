@@ -9,7 +9,8 @@ window.SITE = {
     phone: '044 312 34 41', phoneHref: '+41443123441',
     pikett: '076 434 17 17', pikettHref: '+41764341717',
     mail: 'info@rokitzky.ch', serviceMail: 'service@rokitzky.ch',
-    claim: 'persönlich & verbindlich',
+    /* Markenversprechen nach Michele Fiorito (22.12.2026): immer PERSÖNLICH / VERBINDLICH, in Grossbuchstaben und mit Schrägstrich. */
+    claim: 'PERSÖNLICH / VERBINDLICH',
     /* Zahlen aus der Besprechung vom 14.12.2026: über 100 Mitarbeitende, über 20 Lernende in sieben Berufen.
        Verwendet auf Startseite, Unternehmen, Mitarbeitende und Karriere. */
     staff: 'über 100',
@@ -32,54 +33,54 @@ window.SITE = {
   areas: [
     {
       slug: 'heizung-kaelte', zu: 'zu Heizung und Kälte', no: '01', band: 'Warm im Winter, kühl im Sommer.', title: 'Heizung und Kälte', img: 'rueckkuehler-montage', pos: '50% 25%', mpos: '50% 50%', cardImg: 'rueckkuehler-montage-nah', cardPos: '60% 50%', bandImg: 'heizverteilung-stellantriebe', bandMpos: '50% 50%', cta: ['manometer-helm-t', '50% 50%', 'manometer-helm', '50% 55%'],
-      short: 'Wir planen, bauen, warten und sanieren Heizungsanlagen und Kälteanlagen.',
-      lead: 'Ob Neubau oder Sanierung: Wir planen und bauen Heizungsanlagen und Kälteanlagen, halten sie instand und ersetzen bestehende Anlagen. Wir konzipieren Heizsysteme und stehen Kunden und Projektpartnern als Experten und Berater zur Seite.',
-      desc: 'Heizung und Kälte im Kanton Zürich: Wir planen, bauen, warten und sanieren Heizungsanlagen und Kälteanlagen und beraten Kunden und Projektpartner.',
-      items: ['Wir planen und bauen neue Heizungsanlagen und Kälteanlagen', 'Wir halten Heizungsanlagen und Kälteanlagen instand', 'Wir sanieren und ersetzen bestehende Anlagen', 'Wir konzipieren Heizsysteme und stehen Kunden und Projektpartnern als Experten und Berater zur Seite', 'Wir reparieren Anlagen für Heizung und Kälte, auch die, die nicht von uns installiert wurden'],
-      related: ['heizungsanlagen', 'kaelteanlagen', 'sanierungen', 'retrofit', 'waermepumpen-service', 'service-wartung']
+      short: 'Neue Anlagen planen und bauen, bestehende modernisieren, ersetzen und instand halten.',
+      lead: 'Ob Neubau, Modernisierung oder Ersatz: Wir planen und bauen Heizungsanlagen und Kälteanlagen, modernisieren bestehende Anlagen, ersetzen sie, wenn es nötig ist, und halten sie instand. Wir konzipieren Heizsysteme und stehen Kunden und Projektpartnern als Experten und Berater zur Seite.',
+      desc: 'Heizung und Kälte im Kanton Zürich: Wir bauen neue Heizungsanlagen und Kälteanlagen, modernisieren und ersetzen bestehende und halten sie instand.',
+      items: ['Wir planen und bauen neue Heizungsanlagen und Kälteanlagen', 'Wir modernisieren, sanieren und ersetzen bestehende Anlagen', 'Wir halten Heizungsanlagen und Kälteanlagen instand', 'Wir reparieren Anlagen für Heizung und Kälte, auch die, die nicht von uns installiert wurden', 'Wir konzipieren Heizsysteme und stehen Kunden und Projektpartnern als Experten und Berater zur Seite'],
+      related: ['heizungsanlagen', 'kaelteanlagen', 'retrofit', 'sanierungen', 'waermepumpen-service', 'service-wartung']
     },
     {
       slug: 'lueftung-klima', zu: 'zu Lüftung und Klima', no: '02', band: 'Seit 1970 für ein gutes Gebäudeklima.', title: 'Lüftung und Klima', img: 'lueftungszentrale-team', pos: '50% 30%', mpos: '50% 50%', cardImg: 'lueftungsgeraete-halle-team', cardPos: '60% 50%', bandImg: 'luftauslass-decke', bandMpos: '50% 50%', cta: ['aussengeraet-montage-logo-t', '50% 30%', 'aussengeraet-montage-logo', '50% 50%'],
-      short: 'Lüftungsanlagen und Klimaanlagen für ein gutes Raumklima.',
-      lead: 'Wir konzipieren und bauen Lüftungsanlagen und Klimaanlagen, sanieren und warten sie und verbessern das Raumklima in bestehenden Gebäuden. Zudem beraten wir und erstellen Expertisen.',
-      desc: 'Lüftung und Klima im Kanton Zürich: Lüftungsanlagen mit Wärmerückgewinnung, Klimaanlagen und Splitanlagen. Planung, Bau, Sanierung und Wartung.',
-      items: ['Wir konzipieren und bauen Lüftungsanlagen und Klimaanlagen', 'Wir planen Wärmerückgewinnung, Befeuchtung und Entfeuchtung', 'Wir sanieren und warten Lüftungsanlagen und Klimaanlagen', 'Wir überprüfen und verbessern das Raumklima', 'Wir beraten und erstellen Expertisen'],
-      related: ['lueftungsanlagen', 'klimaanlagen', 'lueftungsreinigung', 'brandschutzklappen', 'retrofit', 'service-wartung']
+      short: 'Neue Anlagen, Retrofit und Umbau bestehender Anlagen für ein gutes Raumklima.',
+      lead: 'Wir konzipieren und bauen neue Lüftungsanlagen und Klimaanlagen. Genauso kümmern wir uns um bestehende Anlagen: Wir bauen sie um, modernisieren sie mit einem Retrofit, optimieren sie und betreuen sie langfristig. Zudem verbessern wir das Raumklima in bestehenden Gebäuden, beraten und erstellen Expertisen.',
+      desc: 'Lüftung und Klima im Kanton Zürich: neue Lüftungsanlagen und Klimaanlagen, Retrofit und Umbau bestehender Anlagen, Wärmerückgewinnung und Wartung.',
+      items: ['Wir konzipieren und bauen neue Lüftungsanlagen und Klimaanlagen', 'Wir sanieren bestehende Anlagen, bauen sie um und modernisieren sie mit einem Retrofit', 'Wir optimieren bestehende Anlagen und betreuen sie langfristig', 'Wir warten Lüftungsanlagen und Klimaanlagen, auch Anlagen anderer Installateure', 'Wir planen Wärmerückgewinnung, Befeuchtung und Entfeuchtung', 'Wir überprüfen und verbessern das Raumklima', 'Wir beraten und erstellen Expertisen'],
+      related: ['lueftungsanlagen', 'klimaanlagen', 'retrofit', 'umbauten', 'lueftungsreinigung', 'brandschutzklappen', 'service-wartung']
     },
     {
       slug: 'sanitaer', zu: 'zu Sanitär', no: '03', band: 'Sauberes Trinkwasser, vom Keller bis unters Dach.', title: 'Sanitär', img: 'leitungen-edelstahl-decke', pos: '50% 60%', mpos: '50% 50%', cardImg: 'trinkwasser-leitungen', cardPos: '50% 50%', bandImg: 'steigzone-weste', bandMpos: '40% 50%', cta: ['weste-waschraum-t', '50% 100%', 'weste-waschraum', '50% 50%'],
-      short: 'Vom Einfamilienhaus bis zum ganzen Quartier.',
-      lead: 'Wir planen Sanitäranlagen für ein Einfamilienhaus oder ein ganzes Quartier und installieren sie in einer einzelnen Nasszelle oder in einer ganzen Überbauung. Danach unterhalten wir die Systeme und sorgen für hygienisches Trinkwasser.',
+      short: 'Sanitäranlagen vom Einfamilienhaus bis zum Quartier, Trinkwasserhygiene und Boilerentkalkung.',
+      lead: 'Wir planen Sanitäranlagen für ein Einfamilienhaus oder ein ganzes Quartier und installieren sie in einer einzelnen Nasszelle oder in einer ganzen Überbauung. Danach unterhalten wir die Systeme und sorgen für hygienisches Trinkwasser. Als eigene Dienstleistung entkalken wir Boiler, auch solche, die nicht von uns eingebaut wurden.',
       desc: 'Sanitär im Kanton Zürich: Wir planen und installieren Sanitäranlagen, sorgen für Trinkwasserhygiene, entkalken Boiler und unterhalten die Systeme.',
-      items: ['Wir planen und konzipieren Sanitäranlagen für ein Einfamilienhaus oder ein ganzes Quartier', 'Wir installieren Sanitäranlagen in einer einzigen Nasszelle oder in einer ganzen Überbauung', 'Wir sorgen für Warmwasser, Kaltwasser und Abwasser', 'Wir sorgen für hygienisches Trinkwasser und entkalken Boiler', 'Wir unterhalten die Systeme', 'Wir erstellen Gutachten und überprüfen Konzepte'],
-      related: ['trinkwasserhygiene', 'boilerentkalkung', 'sanierungen', 'umbauten', 'service-wartung']
+      items: ['Wir planen und konzipieren Sanitäranlagen für ein Einfamilienhaus oder ein ganzes Quartier', 'Wir installieren Sanitäranlagen in einer einzigen Nasszelle oder in einer ganzen Überbauung', 'Wir entkalken Boiler als eigene Dienstleistung, auch Boiler anderer Installateure', 'Wir sorgen für hygienisches Trinkwasser', 'Wir sorgen für Warmwasser, Kaltwasser und Abwasser', 'Wir unterhalten die Systeme', 'Wir erstellen Gutachten und überprüfen Konzepte'],
+      related: ['boilerentkalkung', 'trinkwasserhygiene', 'sanierungen', 'umbauten', 'service-wartung']
     },
     {
       slug: 'erneuerbare-energien', zu: 'zu erneuerbaren Energien', no: '04', band: 'Die Energiewende beginnt im Heizungskeller.', title: 'Erneuerbare Energien', img: 'plan-lesen-baustelle', pos: '50% 30%', mpos: '50% 50%', cardImg: 'photovoltaik-dach-team', cardPos: '40% 50%', bandImg: 'speicher-waermepumpe-logo', bandMpos: '70% 50%', cta: ['anlieferung-dach-logo-t', '50% 60%', 'anlieferung-dach-logo', '50% 50%'],
-      short: 'Wärmepumpen, Speicher und thermische Solaranlagen in der Haustechnik.',
-      lead: 'Wie die energetische Zukunft genau aussieht, weiss heute niemand. Wir wissen, was wir können: Wir binden Wärmepumpen, Speicher und thermische Solaranlagen in die Haustechnik ein, ergänzen bestehende Systeme und bauen Anlagen zur Energierückgewinnung. Wir kennen uns mit Nahwärmeverbünden und Spezialanlagen aus und erstellen Energiesimulationen und Gebäudesimulationen.',
-      desc: 'Erneuerbare Energien im Kanton Zürich: Wärmepumpen, Speicher, thermische Solaranlagen, Wärmeverbünde und Energierückgewinnung für neue und bestehende Gebäude.',
-      items: ['Wir binden Wärmepumpen, Speicher und thermische Solaranlagen in die Haustechnik ein', 'Wir ergänzen bestehende Systeme für Heizung, Lüftung und Klima', 'Wir kennen uns mit Nahwärmeverbünden und Spezialanlagen aus', 'Wir bauen Anlagen zur Energierückgewinnung', 'Wir konzipieren und stehen beratend zur Seite', 'Wir erstellen Energiesimulationen und Gebäudesimulationen'],
-      related: ['energetische-modernisierung', 'waermepumpen-service', 'retrofit', 'service-wartung']
+      short: 'Wärmepumpen, Speicher und Solarthermie, im Neubau und beim Retrofit bestehender Anlagen.',
+      lead: 'Wir setzen erneuerbare Energien in der Haustechnik ein, im Neubau ebenso wie beim Retrofit bestehender Anlagen. Wir bauen Wärmepumpen, Speicher und thermische Solaranlagen ein, schliessen Gebäude an Wärmeverbünde an und nutzen Wärme, die sonst verloren geht. Mit Energiesimulationen und Gebäudesimulationen zeigen wir vorab, was eine Massnahme bringt.',
+      desc: 'Erneuerbare Energien im Kanton Zürich: Wärmepumpen, Speicher, Solarthermie und Wärmeverbünde, im Neubau und beim Retrofit bestehender Anlagen.',
+      items: ['Wir bauen Wärmepumpen ein, die Wärme aus der Umgebung zum Heizen und für Warmwasser nutzen', 'Wir bauen Speicher ein, die Wärme und Warmwasser bereithalten, bis sie gebraucht werden', 'Wir bauen thermische Solaranlagen ein, die mit Sonnenenergie Wasser erwärmen', 'Wir binden erneuerbare Energien beim Retrofit in bestehende Anlagen für Heizung, Lüftung und Klima ein', 'Wir schliessen Gebäude an Wärmeverbünde an und kennen uns mit Nahwärmeverbünden und Spezialanlagen aus', 'Wir bauen Anlagen zur Energierückgewinnung, die Wärme nutzen, die sonst verloren geht', 'Wir erstellen Energiesimulationen und Gebäudesimulationen und zeigen vorab, was eine Massnahme bringt', 'Wir beraten Sie und zeigen, welche Lösung zu Ihrem Gebäude passt'],
+      related: ['energetische-modernisierung', 'retrofit', 'waermepumpen-service', 'service-wartung']
     },
     {
       slug: 'service-unterhalt', zu: 'zu Service und Unterhalt', no: '05', band: 'Wir reparieren auch Anlagen, die nicht von uns sind.', title: 'Service und Unterhalt', img: 'team-korridor', pos: '50% 45%', mpos: '50% 40%', cardImg: 'wartung-lueftungsgeraet-logo', cardPos: '40% 50%', bandImg: 'tablet-leitung', bandMpos: '45% 50%', cta: ['servicefahrzeug-t', '50% 45%', 'servicefahrzeug', '50% 50%'], service: true,
-      short: 'Wartung, Service und Pikettdienst rund um die Uhr.',
-      lead: 'Nach der Inbetriebnahme kümmern wir uns um Service und Unterhalt Ihrer Anlagen für Heizung, Lüftung, Klima, Kälte und Sanitär. Wir planen die Wartungen über die ganze Lebensdauer, wechseln Filter, reinigen Lüftungsanlagen und Leitungen, messen die Hygiene im Trinkwasser, führen Inspektionen durch und beheben Störungen, auch bei Anlagen, die wir nicht installiert haben.',
-      desc: 'Service und Unterhalt für Heizung, Lüftung, Klima, Kälte und Sanitär im Kanton Zürich, auch für Fremdanlagen. Pikettdienst rund um die Uhr.',
-      items: ['Wartung nach Plan für Heizung, Lüftung, Klima, Kälte und Sanitär', 'Lüftung: Filterwechsel, Reinigungen und Störungsbehebung', 'Leitungsreinigungen und Hygienemessungen im Trinkwasser', 'Inspektionen und Kontrollen', 'Service auch für Anlagen, die wir nicht installiert haben', 'Pikettdienst rund um die Uhr: 076 434 17 17'],
-      related: ['service-wartung', 'wartungsvertraege', 'lueftungsreinigung', 'trinkwasserhygiene', 'boilerentkalkung', 'waermepumpen-service', 'stoerungsdienst-pikett']
+      short: 'Wartung, Reparaturen, Retrofit und Pikettdienst rund um die Uhr, alles aus einer Hand.',
+      lead: 'Wir bauen Anlagen nicht nur, wir betreuen sie über ihren ganzen Lebenszyklus. Für Heizung, Lüftung, Klima, Kälte und Sanitär übernehmen wir Wartung und Unterhalt, Reparaturen und Instandhaltung sowie Retrofit, Modernisierungen und Umbauten, bei unseren eigenen Anlagen ebenso wie bei Anlagen anderer Installateure. So haben Sie einen verlässlichen Partner, der sich langfristig um alles kümmert.',
+      desc: 'Service und Unterhalt im Kanton Zürich: Wartung, Reparaturen, Retrofit und Umbauten über den ganzen Lebenszyklus, auch für Fremdanlagen. Pikett 24/7.',
+      items: ['Wartung und Unterhalt unserer Anlagen und von Anlagen anderer Installateure', 'Reparaturen und Instandhaltung', 'Retrofit, Modernisierungen und Umbauten', 'Sorglospaket: Wir betreuen bestehende Anlagen langfristig, über den ganzen Lebenszyklus', 'Ein umfassendes Serviceangebot aus einer Hand für Heizung, Lüftung, Klima, Kälte und Sanitär', 'Filterwechsel, Reinigungen, Hygienemessungen im Trinkwasser und Inspektionen', 'Pikettdienst rund um die Uhr: 076 434 17 17'],
+      related: ['service-wartung', 'wartungsvertraege', 'retrofit', 'stoerungsdienst-pikett', 'lueftungsreinigung', 'trinkwasserhygiene', 'boilerentkalkung', 'waermepumpen-service']
     }
   ],
 
   /* Schwerpunkte für Google und KI Suche */
   groups: [
-    { id: 'heizung', title: 'Heizung und Kälte', items: ['heizungsanlagen', 'kaelteanlagen', 'retrofit'] },
+    { id: 'heizung', title: 'Heizung und Kälte', items: ['heizungsanlagen', 'kaelteanlagen'] },
     { id: 'klima', title: 'Klima', items: ['klimaanlagen'] },
     { id: 'lueftung', title: 'Lüftung', items: ['lueftungsanlagen', 'lueftungsreinigung', 'brandschutzklappen'] },
     { id: 'sanitaer', title: 'Sanitär', items: ['trinkwasserhygiene', 'boilerentkalkung'] },
     { id: 'service', title: 'Service', items: ['service-wartung', 'wartungsvertraege', 'stoerungsdienst-pikett', 'waermepumpen-service'] },
-    { id: 'sanierung', title: 'Sanierung', items: ['sanierungen', 'umbauten', 'energetische-modernisierung'] }
+    { id: 'sanierung', title: 'Sanierung', items: ['retrofit', 'sanierungen', 'umbauten', 'energetische-modernisierung'] }
   ],
 
   /* Schwerpunktseiten. area = Bereich, unter dem die Seite steht (Brotkrumen und Kicker). teaser = Kurztext auf der
@@ -122,13 +123,13 @@ window.SITE = {
       ]
     },
     'retrofit': {
-      title: 'Retrofit', zu: 'zu Retrofit', group: 'heizung', area: 'heizung-kaelte', img: 'technikraum-team', m: 'technikraum-team-t', pos: '50% 45%', mpos: '50% 50%', cta: ['schema-wand-t', '50% 60%', 'schema-wand', '50% 50%'],
+      title: 'Retrofit', zu: 'zu Retrofit', group: 'sanierung', area: 'service-unterhalt', img: 'technikraum-team', m: 'technikraum-team-t', pos: '50% 45%', mpos: '50% 50%', cta: ['schema-wand-t', '50% 60%', 'schema-wand', '50% 50%'],
       h1: 'Retrofit', sub: 'Bestehende Anlagen modernisieren',
-      teaser: 'Bestehende Anlagen gezielt modernisieren, statt sie ganz zu ersetzen.',
-      lead: 'Nicht jede Anlage muss ersetzt werden. Wir prüfen den Bestand, erweitern bestehende Haustechnik gezielt und binden neue Komponenten und erneuerbare Energien sauber ein.',
+      teaser: 'Bestehende Anlagen für Lüftung, Klima, Heizung und Kälte gezielt modernisieren, statt sie ganz zu ersetzen.',
+      lead: 'Nicht jede Anlage muss ersetzt werden. Bei Lüftungsanlagen und Klimaanlagen ebenso wie bei Heizungsanlagen und Kälteanlagen prüfen wir den Bestand, bauen gezielt um, modernisieren und binden neue Komponenten und erneuerbare Energien sauber ein. Danach betreuen wir die Anlage langfristig.',
       seo: 'Retrofit bestehender Anlagen',
-      desc: 'Nicht jede Anlage muss ersetzt werden. Wir prüfen den Bestand, erweitern bestehende Haustechnik gezielt und binden erneuerbare Energien ein.',
-      items: ['Analyse der bestehenden Anlage', 'Gezielte Erweiterung bestehender Haustechnik', 'Einbindung erneuerbarer Energien', 'Service nach dem Umbau'],
+      desc: 'Retrofit für Lüftung, Klima, Heizung und Kälte: Wir prüfen den Bestand, bauen bestehende Anlagen gezielt um und binden erneuerbare Energien ein.',
+      items: ['Analyse der bestehenden Anlage', 'Retrofit und Umbau von Lüftungsanlagen und Klimaanlagen', 'Retrofit und Umbau von Heizungsanlagen und Kälteanlagen', 'Gezielte Erweiterung bestehender Haustechnik', 'Einbindung erneuerbarer Energien', 'Service und Betreuung nach dem Umbau'],
       body: [
         ['Wann sich ein Retrofit lohnt', 'Ein Retrofit lohnt sich, wenn wichtige Teile einer Anlage noch gut sind, einzelne Komponenten aber veraltet, ineffizient oder schwer zu ersetzen sind. Wir prüfen den Bestand, zeigen die Möglichkeiten und erneuern gezielt, was nötig ist.'],
         ['Ablauf', 'Zuerst analysieren wir die bestehende Anlage vor Ort. Danach besprechen wir mit Ihnen, was erneuert wird, planen den Umbau und führen ihn aus. Nach dem Umbau übernehmen wir den Service.']
@@ -141,16 +142,17 @@ window.SITE = {
     },
     'lueftungsanlagen': {
       title: 'Lüftungsanlagen', zu: 'zu Lüftungsanlagen', group: 'lueftung', area: 'lueftung-klima', img: 'lueftungsgeraete-halle', m: 'lueftungsgeraete-halle-t', pos: '50% 40%', mpos: '50% 50%', cta: ['montage-lueftungsgeraet-t', '50% 45%', 'montage-lueftungsgeraet', '50% 50%'],
-      h1: 'Lüftungsanlagen', sub: 'Planung, Bau und Service',
-      teaser: 'Lüftungsanlagen mit Wärmerückgewinnung, Befeuchtung und Entfeuchtung planen, bauen und warten.',
-      lead: 'Wir planen und bauen Lüftungsanlagen, betreuen sie im Service und verbessern das Raumklima in bestehenden Gebäuden. Dazu beraten wir und erstellen Gutachten.',
-      desc: 'Lüftungsanlagen im Kanton Zürich: Planung, Bau und Service, mit Wärmerückgewinnung, Befeuchtung und Entfeuchtung. Auch für bestehende Gebäude.',
-      items: ['Planung und Bau', 'Wärmerückgewinnung', 'Befeuchtung und Entfeuchtung', 'Service und Wartung', 'Verbesserung des Raumklimas', 'Beratung und Gutachten'],
+      h1: 'Lüftungsanlagen', sub: 'Planung, Bau, Retrofit und Service',
+      teaser: 'Lüftungsanlagen mit Wärmerückgewinnung planen und bauen, bestehende Anlagen umbauen, modernisieren und warten.',
+      lead: 'Wir planen und bauen neue Lüftungsanlagen, bauen bestehende um, modernisieren sie mit einem Retrofit und betreuen sie im Service. Zudem verbessern wir das Raumklima in bestehenden Gebäuden, beraten und erstellen Gutachten.',
+      desc: 'Lüftungsanlagen im Kanton Zürich: Planung, Bau, Retrofit und Service, mit Wärmerückgewinnung, Befeuchtung und Entfeuchtung, auch im Bestand.',
+      items: ['Planung und Bau', 'Retrofit und Umbau bestehender Lüftungsanlagen', 'Wärmerückgewinnung', 'Befeuchtung und Entfeuchtung', 'Service und Wartung', 'Verbesserung des Raumklimas', 'Beratung und Gutachten'],
       body: [
         ['Frische Luft mit wenig Energie', 'Eine Lüftungsanlage ersetzt verbrauchte Raumluft durch frische Aussenluft. Mit Wärmerückgewinnung nutzt sie die Wärme der Abluft, um die frische Luft vorzuwärmen. Wo es nötig ist, befeuchten oder entfeuchten wir die Luft, damit das Raumklima stimmt.'],
-        ['Für Neubau und Bestand', 'Wir planen Lüftungsanlagen für Neubauten und verbessern das Raumklima in bestehenden Gebäuden. Nach der Inbetriebnahme warten wir die Anlage, wechseln Filter und reinigen sie bei Bedarf.']
+        ['Für Neubau und Bestand', 'Wir planen Lüftungsanlagen für Neubauten und verbessern das Raumklima in bestehenden Gebäuden. Bestehende Lüftungsanlagen bauen wir um oder modernisieren sie mit einem Retrofit. Nach der Inbetriebnahme warten wir die Anlage, wechseln Filter und reinigen sie bei Bedarf.']
       ],
       faq: [
+        ['Modernisieren Sie auch bestehende Lüftungsanlagen?', 'Ja. Wir bauen bestehende Lüftungsanlagen um, modernisieren sie mit einem Retrofit und betreuen sie danach im Service.'],
         ['Können Sie das Raumklima in einem bestehenden Gebäude verbessern?', 'Ja. Die Verbesserung des Raumklimas in bestehenden Gebäuden gehört zu unseren Aufgaben, inklusive Beratung und Gutachten.'],
         ['Bauen Sie auch Lüftungsanlagen mit Wärmerückgewinnung?', 'Ja. Wärmerückgewinnung ist Teil unserer Leistungen.'],
         ['Können Sie die Luft auch befeuchten oder entfeuchten?', 'Ja. Wo es nötig ist, planen wir Befeuchtung und Entfeuchtung mit ein.']
@@ -399,7 +401,7 @@ window.SITE = {
       title: 'Gute Leistungen entstehen dort, wo Menschen gerne arbeiten.',
       text: ['Deshalb investieren wir nicht nur in Technik und Prozesse, sondern vor allem in unsere Mitarbeitenden. Viele unserer Fachkräfte haben ihre Ausbildung bei uns absolviert und begleiten uns seit vielen Jahren. Darauf sind wir stolz.', 'Als zertifizierter Toplehrbetrieb fördern wir gezielt den Nachwuchs und schaffen Perspektiven für die nächste Generation von Fachleuten der Gebäudetechnik.']
     },
-    values: [['persönlich', 'Wir hören zu, sind erreichbar und behandeln Menschen mit Respekt.'], ['verbindlich', 'Wir halten Zusagen ein, sprechen Themen offen an und übernehmen Verantwortung für Qualität, Termine und Ergebnisse.']],
+    values: [['PERSÖNLICH', 'Wir hören zu, sind erreichbar und behandeln Menschen mit Respekt.'], ['VERBINDLICH', 'Wir halten Zusagen ein, sprechen Themen offen an und übernehmen Verantwortung für Qualität, Termine und Ergebnisse.']],
     cta: ['Interessiert?', 'Sind Ihnen offene Kommunikation, viel Eigenverantwortung und individuelle Entwicklungsmöglichkeiten wichtig? Dann sind Sie bei uns genau richtig. Lernen wir uns persönlich kennen: Michele Fiorito, CEO, 044 312 34 41.']
   },
 
@@ -408,13 +410,14 @@ window.SITE = {
   documents: ['Bewerbungsschreiben', 'Lebenslauf', 'Alle Zeugnisse'],
 
   team: {
-    /* Geschäftsleitung (Besprechung vom 14.12.2026), Mailadressen von der bisherigen Website. Für Vincenzo Aquilino ist
-       keine persönliche Adresse bekannt. */
-    owners: [["Michele Fiorito", "CEO", "michele-fiorito", "m.fiorito@rokitzky.ch"], ["Siniša Stojković", "COO", "sinisa-stojkovic", "s.stojkovic@rokitzky.ch"], ["Vincenzo Aquilino", "Mitglied der Geschäftsleitung", "vincenzo-aquilino"], ["Dietmar Zipper", "Mitglied der Geschäftsleitung", "dietmar-zipper", "d.zipper@rokitzky.ch"]],
+    /* Geschäftsleitung (Besprechung vom 14.12.2026). Bezeichnungen nach der Mail von Michele Fiorito vom 18.12.2026
+       (Anpassung Signatur / Homepage), Mailadressen von der bisherigen Website, v.aquilino@rokitzky.ch aus der Mail vom
+       3.9.2026. Austritte und Titel nach der Rückmeldung von Siniša Stojković vom 22.12.2026. */
+    owners: [["Michele Fiorito", "CEO / Mitinhaber", "michele-fiorito", "m.fiorito@rokitzky.ch"], ["Siniša Stojković", "COO / Mitinhaber", "sinisa-stojkovic", "s.stojkovic@rokitzky.ch"], ["Vincenzo Aquilino", "Mitglied der Geschäftsleitung / Mitinhaber", "vincenzo-aquilino", "v.aquilino@rokitzky.ch"], ["Dietmar Zipper", "Mitglied der Geschäftsleitung / Mitinhaber", "dietmar-zipper", "d.zipper@rokitzky.ch"]],
     groups: [
       {"id": "administration", "title": "Administration", "people": [["Aurora Machado", "Assistentin der Geschäftsleitung", "aurora-machado"], ["Luisa Salza", "Finanzen und Administration", "luisa-salza"], ["Edyta Manuszewska", "Buchhaltung und HR", "edyta-manuszewska"], ["Maria Ciardo", "Finanzen und Mahnwesen", "maria-ciardo"], ["Aleksandra Stevanovic", "Mitarbeiterin Kalkulation", "aleksandra-stevanovic"], ["Jetmir Berisha", "Kaufmännischer Angestellter Kalkulation", "jetmir-berisha"], ["Vincent Aquilino", "Technischer Sachbearbeiter", "vincent-aquilino"]]},
-      {"id": "heizung", "title": "Heizung und Kälte", "people": [["Fatlum Iseni", "Abteilungsleiter Heizung und Kälte", "fatlum-iseni"], ["Patrick Roshardt", "Senior Projektleiter Heizung und Kälte", "patrick-roshardt"], ["Aleksandar Jovanovic", "Projektleiter Heizung und Kälte", "aleksandar-jovanovic"], ["Driton Hoti", "Projektleiter Heizung und Kälte", "driton-hoti"], ["Faton Maroca", "Projektleiter Heizung und Kälte", "faton-maroca"], ["Ricardo Fernandes", "Projektleiter Heizung und Kälte", "ricardo-fernandes"], ["Mustafa Aliji", "Junior Projektleiter Heizung und Kälte", "mustafa-aliji"], ["Benjamin Hamiti", "Teamleiter Heizung und Kälte", "benjamin-hamiti"], ["Rasim Shala", "Teamleiter Heizung und Kälte", "rasim-shala"], ["Asim Polisi", "Montageleiter Heizung und Kälte", "asim-polisi"], ["Bojan Maksimovic", "Montageleiter Heizung und Kälte", "bojan-maksimovic"]]},
-      {"id": "lueftung", "title": "Lüftung und Klima", "people": [["Gert Müller", "Senior Projektleiter Lüftung und Klima", "gert-muller"], ["Anna Bernhard", "Projektleiterin Lüftung und Klima", "anna-bernhard"], ["Christian Klepel", "Projektleiter Lüftung und Klima", "christian-klepel"], ["Dani De Masi", "Projektleiter Lüftung und Klima", "dani-de-masi"], ["Michel Kwizera", "Projektleiter Lüftung und Klima", "michel-kwizera"], ["Salvatore Toma", "Projektleiter Lüftung", "salvatore-toma"], ["Yanick Wüthrich", "Junior Projektleiter Lüftung", "yanick-wuthrich"], ["Timeo Cantore", "Teamleiter Lüftung und Klima", "timeo-cantore"], ["Antonio Marques", "Chefmonteur Lüftung", "antonio-marques"], ["Francesco Bisanti", "Montageleiter Lüftung und Klima", "francesco-bisanti"]]},
+      {"id": "heizung", "title": "Heizung und Kälte", "people": [["Fatlum Iseni", "Abteilungsleiter Heizung und Kälte", "fatlum-iseni"], ["Patrick Roshardt", "Senior Projektleiter Heizung und Kälte", "patrick-roshardt"], ["Aleksandar Jovanovic", "Projektleiter Heizung und Kälte", "aleksandar-jovanovic"], ["Driton Hoti", "Projektleiter Heizung und Kälte", "driton-hoti"], ["Ricardo Fernandes", "Projektleiter Heizung und Kälte", "ricardo-fernandes"], ["Mustafa Aliji", "Junior Projektleiter Heizung und Kälte", "mustafa-aliji"], ["Benjamin Hamiti", "Teamleiter Heizung und Kälte", "benjamin-hamiti"], ["Rasim Shala", "Teamleiter Heizung und Kälte", "rasim-shala"], ["Asim Polisi", "Montageleiter Heizung und Kälte", "asim-polisi"], ["Bojan Maksimovic", "Montageleiter Heizung und Kälte", "bojan-maksimovic"]]},
+      {"id": "lueftung", "title": "Lüftung und Klima", "people": [["Timeo Cantore", "Abteilungsleiter Lüftung und Klima", "timeo-cantore"], ["Gert Müller", "Senior Projektleiter Lüftung und Klima", "gert-muller"], ["Anna Bernhard", "Projektleiterin Lüftung und Klima", "anna-bernhard"], ["Christian Klepel", "Projektleiter Lüftung und Klima", "christian-klepel"], ["Dani De Masi", "Projektleiter Lüftung und Klima", "dani-de-masi"], ["Salvatore Toma", "Projektleiter Lüftung", "salvatore-toma"], ["Michel Kwizera", "Teamleiter Lüftung und Klima", "michel-kwizera"], ["Antonio Marques", "Chefmonteur Lüftung", "antonio-marques"], ["Francesco Bisanti", "Montageleiter Lüftung und Klima", "francesco-bisanti"]]},
       {"id": "sanitaer", "title": "Sanitär", "people": [["Jovan Mitrovic", "Abteilungsleiter Sanitär", "jovan-mitrovic"], ["Nenad Petkovic", "Projektleiter Sanitär", "nenad-petkovic"], ["David Borsi", "Sicherheitsbeauftragter und Montageleiter Sanitär", "david-borsi"]]},
       {"id": "service", "title": "Service", "people": [["Antonio Li Fraine", "Abteilungsleiter Service", "antonio-li-fraine"], ["Ekrem Kasami", "Abteilungsleiter Service HLKS", "ekrem-kasami"], ["René Glauser", "Abteilungsleiter Service HLKS", "rene-glauser"], ["Kristian Grgic", "Serviceleiter Lüftung und Klima", "kristian-grgic"], ["Alfredo Lenti", "Servicetechniker Lüftung und Klima", "alfredo-lenti"], ["Maximilian Nebel", "Servicetechniker Sanitär und Heizung", "maximilian-nebel"], ["Oleksii Rubel", "Servicetechniker Sanitär", "oleksii-rubel"], ["Roger Glauser", "Servicetechniker HLKS", "roger-glauser"], ["Srdan Stevanovic", "Servicetechniker Heizung und Kälte", "srdan-stevanovic"]]},
       {"id": "koordination", "title": "Koordination und Elektro", "people": [["Besir Iseni", "Baustellenkoordinator", "besir-iseni"], ["Orhan Salimovic", "Baustellenkoordinator", "orhan-salimovic"], ["Georg Braun", "Teamleiter Elektro und MSRL", "georg-braun"]]},

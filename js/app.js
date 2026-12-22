@@ -154,7 +154,7 @@
         { src: 'montage-kanaele', m: 'montage-kanaele-t', pos: '50% 50%', mpos: '50% 50%', alt: 'Monteure der W. Rokitzky AG bei der Montage von Lüftungskanälen' }
       ],
       kicker: 'Heizung | Lüftung | Klima | Kälte | Sanitär | Service',
-      title: ['persönlich &amp;', sw('verbindlich')],
+      title: ['PERSÖNLICH /', sw('VERBINDLICH')],
       sub: 'Wir verbauen, was wir besprechen. Seit 1970 planen, bauen, warten und sanieren wir Haustechnik, mit Pikettdienst rund um die Uhr.',
       btns: btn('mailto:' + S.company.serviceMail, S.company.serviceMail, 'btn--white', svg.mail())
     })}
@@ -174,7 +174,7 @@
     <section class="sec wrap" aria-labelledby="dl-t" style="padding-top:0">
       <div class="sec__head">
         <div>${ruleBox('Was wir tun')}<h2 class="h2" id="dl-t">Leistungen</h2></div>
-        <p class="lead" data-reveal>Heizung und Kälte, Lüftung und Klima, Sanitär und erneuerbare Energien. Nach der Inbetriebnahme kümmern wir uns um Service und Unterhalt.</p>
+        <p class="lead" data-reveal>Heizung und Kälte, Lüftung und Klima, Sanitär und erneuerbare Energien. Wir bauen neue Anlagen, modernisieren bestehende und betreuen sie über ihren ganzen Lebenszyklus.</p>
       </div>
       <div class="slist">${S.areas.map(a => `
         <a class="srow" href="${u(a.slug)}" data-reveal>
@@ -185,6 +185,12 @@
         </a>`).join('')}
       </div>
     </section>
+
+    <section class="sec sec--paper" aria-labelledby="sv-t"><div class="wrap intro">
+      <div>${ruleBox('Service und Unterhalt')}<h2 class="h2" id="sv-t">Wir betreuen Ihre Anlagen über den ganzen Lebenszyklus.</h2><p class="lead" data-reveal style="margin-top:1.4rem">Wir bauen Anlagen nicht nur, wir kümmern uns auch langfristig um sie, bei unseren eigenen Anlagen ebenso wie bei Anlagen anderer Installateure. So haben Sie einen verlässlichen Partner, der sich um alles kümmert, mit einem Serviceangebot aus einer Hand.</p>
+        <div class="btns" data-reveal style="margin-top:2rem">${btn(u('service-unterhalt'), 'Mehr zu Service und Unterhalt')}${btn('mailto:' + S.company.serviceMail, S.company.serviceMail, 'btn--ghost', svg.mail())}</div></div>
+      <ul class="checks" data-reveal>${areaBy('service-unterhalt').items.slice(0, 5).map(i => `<li>${svg.dot()}${i}</li>`).join('')}</ul>
+    </div></section>
 
     <section class="sec sec--navy pk on-dark" aria-labelledby="pk-t">
       <div class="wrap pk__grid">
@@ -335,7 +341,6 @@
       <div class="ccard" data-reveal><span class="lbl">Zertifikate</span><h3>ISO 9001, ISO 14001 und ISO 45001</h3><p>Wir versprechen Qualität nicht nur, wir halten sie ein. Dafür stehen unsere Zertifikate: Die SQS prüft unser Managementsystem regelmässig nach ISO 9001, ISO 14001 und ISO 45001.</p></div>
       ${marks(false, true)}
       <div class="ccard" style="margin-top:2rem" data-reveal><span class="lbl">Referenzen</span><h3>Ausgeführte Projekte</h3><p>Wir haben zahlreiche kleine, grosse und sehr grosse Projekte geplant und ausgeführt.</p><a href="${u('referenzen')}">Referenzobjekte ansehen</a></div>
-      <div class="chips" style="margin-top:2rem" data-reveal>${S.legal.map(([t, u]) => `<a class="chip" href="${u}" target="_blank" rel="noopener">${t} (PDF)</a>`).join('')}</div>
     </section>
     ${ctaBlock(undefined, undefined, ['buero-winterthur-meeting-t', '50% 50%', 'buero-winterthur-meeting', '50% 50%'])}`;
   }
@@ -495,6 +500,10 @@
         <div class="ccard ccard--mail" data-reveal><span class="lbl">Mail</span><h3>Mail</h3><p>Anfragen, Offerten und Bewerbungen<br><a href="mailto:${S.company.mail}">${S.company.mail}</a></p><p>Wartung, Service und Wartungsverträge<br><a href="mailto:${S.company.serviceMail}">${S.company.serviceMail}</a></p></div>
         ${noAddr.length ? `<div class="ccard" data-reveal><span class="lbl">${noAddr.length > 1 ? 'Standorte' : 'Standort'}</span><h3>${noAddr.map(l => l.name).join(' und ')}</h3><p>Kontakt über den Hauptsitz in ${S.locations[0].name}.</p><a href="tel:${S.company.phoneHref}">${S.company.phone}</a></div>` : ''}
       </div>
+    </section>
+    <section class="sec wrap" aria-labelledby="ap-t" style="padding-top:0">
+      <div class="sec__head"><div>${ruleBox('Geschäftsleitung')}<h2 class="h2" id="ap-t">Ihre Ansprechpartner</h2></div><p class="lead" data-reveal>Die Geschäftsleitung erreichen Sie direkt per Mail. Alle Mitarbeitenden finden Sie nach Bereich auf der Seite <a class="link" href="${u('mitarbeitende')}">Mitarbeitende</a>.</p></div>
+      <div class="cgrid cgrid--2">${S.team.owners.map(([n, r, , m]) => `<div class="ccard" style="grid-template-rows:auto" data-reveal><span class="lbl">${r}</span><h3>${n}</h3>${m ? `<a href="mailto:${m}">${m}</a>` : ''}</div>`).join('')}</div>
     </section>
     <section class="sec sec--paper" aria-labelledby="fo-t"><div class="wrap intro">
       <div>${ruleBox('Anfrage')}<h2 class="h2" id="fo-t">Worum geht es?</h2><p class="lead" data-reveal style="margin-top:1.4rem">Beschreiben Sie kurz Ihr Anliegen. Wir melden uns persönlich bei Ihnen.</p></div>
@@ -805,8 +814,8 @@
   function footer() {
     return `<div class="wrap">
       <div class="ft__top">
-        <div class="ft__brand"><a class="ft__logo" href="${u()}" aria-label="Zur Startseite">${svg.wordmark()}</a><p class="ft__claim">persönlich &amp;<br>verbindlich</p><p>Heizung, Kälte, Lüftung, Klima, Sanitär, Service und erneuerbare Energien seit 1970. Standorte in Wallisellen, Winterthur, Hinwil und Zürich.</p></div>
-        <div><h2 class="ft__h">Leistungen</h2><ul>${S.areas.map(a => `<li><a href="${u(a.slug)}">${a.title}</a></li>`).join('')}<li><a href="${u('stoerungsdienst-pikett')}">Pikettdienst 24/7</a></li></ul></div>
+        <div class="ft__brand"><a class="ft__logo" href="${u()}" aria-label="Zur Startseite">${svg.wordmark()}</a><p class="ft__claim">PERSÖNLICH /<br>VERBINDLICH</p><p>Heizung, Kälte, Lüftung, Klima, Sanitär, Service und erneuerbare Energien seit 1970. Standorte in Wallisellen, Winterthur, Hinwil und Zürich.</p></div>
+        <div><h2 class="ft__h">Leistungen</h2><ul>${S.areas.map(a => `<li><a href="${u(a.slug)}">${a.title}</a></li>`).join('')}<li><a href="${u('retrofit')}">Retrofit</a></li><li><a href="${u('boilerentkalkung')}">Boilerentkalkung</a></li><li><a href="${u('stoerungsdienst-pikett')}">Pikettdienst 24/7</a></li></ul></div>
         <div><h2 class="ft__h">Unternehmen</h2><ul><li><a href="${u('unternehmen')}">Unternehmen</a></li><li><a href="${u('referenzen')}">Referenzen</a></li><li><a href="${u('mitarbeitende')}">Mitarbeitende</a></li><li><a href="${u('karriere')}">Karriere und Lehre</a></li><li><a href="${u('kontakt')}">Kontakt</a></li>${S.social.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul></div>
         <div><h2 class="ft__h">Kontakt</h2>${S.locations.filter(l => l.street).map((l, i) => `<p${i ? ' style="margin-top:.8rem"' : ''}>${i ? '' : 'W. Rokitzky AG<br>'}${l.street}, ${l.city}${l.phone ? `<br><a href="tel:${l.href}">${l.phone}</a>` : ''}</p>`).join('')}<p style="margin-top:.8rem"><a href="mailto:${S.company.mail}">${S.company.mail}</a><br><a href="mailto:${S.company.serviceMail}">${S.company.serviceMail}</a></p><p style="margin-top:.8rem">Pikett 24/7: <a href="tel:${S.company.pikettHref}">${S.company.pikett}</a></p></div>
       </div>
