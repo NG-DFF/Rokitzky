@@ -141,7 +141,7 @@ window.SITE = {
       ]
     },
     'lueftungsanlagen': {
-      title: 'Lüftungsanlagen', zu: 'zu Lüftungsanlagen', group: 'lueftung', area: 'lueftung-klima', img: 'lueftungsgeraete-halle', m: 'lueftungsgeraete-halle-t', pos: '50% 40%', mpos: '50% 50%', cta: ['montage-lueftungsgeraet-t', '50% 45%', 'montage-lueftungsgeraet', '50% 50%'],
+      title: 'Lüftungsanlagen', zu: 'zu Lüftungsanlagen', group: 'lueftung', area: 'lueftung-klima', img: 'lueftungsgeraet-oeffnen', m: 'lueftungsgeraet-oeffnen-t', pos: '50% 40%', mpos: '50% 50%', cta: ['montage-lueftungsgeraet-t', '50% 45%', 'montage-lueftungsgeraet', '50% 50%'],
       h1: 'Lüftungsanlagen', sub: 'Planung, Bau, Retrofit und Service',
       teaser: 'Lüftungsanlagen mit Wärmerückgewinnung planen und bauen, bestehende Anlagen umbauen, modernisieren und warten.',
       lead: 'Wir planen und bauen neue Lüftungsanlagen, bauen bestehende um, modernisieren sie mit einem Retrofit und betreuen sie im Service. Zudem verbessern wir das Raumklima in bestehenden Gebäuden, beraten und erstellen Gutachten.',
@@ -209,7 +209,7 @@ window.SITE = {
       ]
     },
     'trinkwasserhygiene': {
-      title: 'Trinkwasserhygiene', zu: 'zur Trinkwasserhygiene', group: 'sanitaer', area: 'sanitaer', img: 'regulierventil', m: 'regulierventil-t', pos: '50% 50%', mpos: '50% 50%', cta: ['buero-beratung-t', '50% 40%', 'buero-beratung', '60% 40%'], service: true,
+      title: 'Trinkwasserhygiene', zu: 'zur Trinkwasserhygiene', group: 'sanitaer', area: 'sanitaer', img: 'regulierventil', m: 'regulierventil-t', pos: '50% 50%', mpos: '50% 50%', cta: ['beratung-tisch-anzug-t', '50% 40%', 'beratung-tisch-anzug', '50% 50%'], service: true,
       h1: 'Trinkwasserhygiene', sub: 'Kontrolle, Hygienemessung und Leitungsreinigung',
       teaser: 'Hygienisches Trinkwasser: Kontrollen, Hygienemessungen und Leitungsreinigungen.',
       lead: 'Sauberes Trinkwasser ist das Wichtigste an einer Sanitäranlage. Wir kontrollieren Trinkwasserinstallationen, messen die Hygiene, reinigen Leitungen und beheben Schwachstellen.',
@@ -339,7 +339,7 @@ window.SITE = {
       ]
     },
     'energetische-modernisierung': {
-      title: 'Energetische Modernisierung', zu: 'zur energetischen Modernisierung', group: 'sanierung', area: 'erneuerbare-energien', img: 'waermepumpe-service', m: 'waermepumpe-service-t', pos: '50% 50%', mpos: '50% 25%', cta: ['planung-tisch-t', '50% 55%', 'planung-tisch', '50% 55%'],
+      title: 'Energetische Modernisierung', zu: 'zur energetischen Modernisierung', group: 'sanierung', area: 'erneuerbare-energien', img: 'waermepumpe-service', m: 'waermepumpe-service-t', pos: '50% 50%', mpos: '50% 25%', cta: ['plan-laptop', '30% 50%', 'plan-laptop', '45% 50%'],
       h1: 'Energetische Modernisierung', sub: 'Erneuerbare Energien und Wärmerückgewinnung',
       teaser: 'Wärmepumpen, Speicher, Solarthermie und Wärmerückgewinnung für bestehende Gebäude.',
       lead: 'Wir modernisieren Haustechnik energetisch: mit Wärmepumpen, Speichern und Solarthermie, mit Wärmerückgewinnung und der Anbindung an Wärmeverbünde. Energiesimulationen und Gebäudesimulationen zeigen, was sich lohnt.',
