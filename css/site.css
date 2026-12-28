@@ -469,6 +469,10 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 44px) 42px);visibility
 .ft__ring{width:clamp(110px,10vw,150px);opacity:.9}
 .ft__legal{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:.9rem;color:rgba(255,255,255,.55)}
 .ft__legal a{color:rgba(255,255,255,.6)}
+.ft__social{display:flex;flex-wrap:wrap;gap:.6rem}
+.ft .ft__social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:50%;color:#fff;transition:background .25s,border-color .25s}
+.ft .ft__social a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6)}
+.ft__social svg{width:22px;height:22px;display:block}
 
 /* ---------- motion helpers ---------- */
 .js [data-reveal]{opacity:0;transform:translateY(14px)}
@@ -765,20 +769,12 @@ button.link:hover{border-bottom-color:currentColor}
 /* 19: Menü Leistungen in Blau */
 .mega__in>a b{color:var(--brand)}
 /* 4, 67: Social Media immer sichtbar */
-.hd__social{display:flex;align-items:center;gap:.15rem}
-.hd__social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;transition:background .25s}
-.hd__social a:hover{background:rgba(255,255,255,.14)}
-.hd.is-solid .hd__social a:hover{background:var(--brand-100)}
-.hd__social svg{width:21px;height:21px;display:block}
-.menu__social{display:flex;gap:.6rem;margin-top:1.6rem}
-.menu__social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:50%}
-.menu__social svg{width:22px;height:22px}
-@media (max-width:560px){.hd__social{display:none}}
 /* 2: Telefonnummern in den Standortkarten auf gleicher Höhe */
 .loc p a{display:inline-block}
 .loc__map{font-size:.9rem;color:var(--brand-300);margin-top:.15rem}
 .cgrid .ccard{grid-template-rows:auto auto 1fr auto auto}
 .cgrid .ccard--img{grid-template-rows:auto auto auto 1fr auto auto}
+@media (min-width:1101px){.cgrid .ccard--img{order:-1}}
 .ccard .maplink{font-size:.92rem;font-weight:500 !important}
 /* 46: ISO Zeichen grösser auf Unternehmen */
 .marks--big .mark--seal{height:clamp(96px,9vw,132px)}

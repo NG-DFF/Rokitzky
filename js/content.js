@@ -21,7 +21,7 @@ window.SITE = {
   locations: [
     { id: 'wallisellen', name: 'Wallisellen', role: 'Hauptsitz', street: 'Kriesbachstrasse 3b', city: '8304 Wallisellen', phone: '044 312 34 41', href: '+41443123441', img: 'buero-wallisellen-saal', imgPos: '50% 55%' },
     { id: 'winterthur', name: 'Winterthur', role: 'Standort', street: 'Riedhofstrasse 67', city: '8408 Winterthur', phone: '052 551 88 99', href: '+41525518899', img: 'buero-winterthur-sitzung', imgPos: '50% 55%' },
-    { id: 'hinwil', name: 'Hinwil', role: 'Standort', street: 'Wässeristrasse 25', city: '8340 Hinwil', phone: '044 312 34 41', href: '+41443123441' },
+    { id: 'hinwil', name: 'Hinwil', role: 'Standort', street: 'Wässeristrasse 25', city: '8340 Hinwil', phone: '044 312 34 41', href: '+41443123441', img: 'standort-hinwil', imgPos: '50% 50%', imgAlt: 'Eingang der W. Rokitzky AG in Hinwil' },
     { id: 'zuerich', name: 'Zürich', role: 'Standort', street: 'Winterthurerstrasse 284', city: '8057 Zürich', phone: '044 312 34 41', href: '+41443123441' }
   ],
 
@@ -40,7 +40,7 @@ window.SITE = {
       related: ['heizungsanlagen', 'kaelteanlagen', 'retrofit', 'sanierungen', 'waermepumpen-service', 'service-wartung']
     },
     {
-      slug: 'lueftung-klima', zu: 'zu Lüftung und Klima', no: '02', band: 'Seit 1970 für ein gutes Gebäudeklima.', title: 'Lüftung und Klima', img: 'lueftungszentrale-team', pos: '50% 30%', mpos: '50% 50%', cardImg: 'lueftungsgeraete-halle-team', cardPos: '60% 50%', bandImg: 'luftauslass-decke', bandMpos: '50% 50%', cta: ['aussengeraet-montage-logo-t', '50% 30%', 'aussengeraet-montage-logo', '50% 50%'],
+      slug: 'lueftung-klima', zu: 'zu Lüftung und Klima', no: '02', band: 'Seit 1970 für ein gutes Gebäudeklima.', title: 'Lüftung und Klima', img: 'lueftungszentrale-team', pos: '50% 30%', mpos: '50% 50%', cardImg: 'lueftungsgeraet-erklaeren', cardPos: '50% 40%', bandImg: 'luftauslass-decke', bandMpos: '50% 50%', cta: ['aussengeraet-montage-logo-t', '50% 30%', 'aussengeraet-montage-logo', '50% 50%'],
       short: 'Neue Anlagen, Retrofit und Umbau bestehender Anlagen für ein gutes Raumklima.',
       lead: 'Wir konzipieren und bauen neue Lüftungsanlagen und Klimaanlagen. Genauso kümmern wir uns um bestehende Anlagen: Wir bauen sie um, modernisieren sie mit einem Retrofit, optimieren sie und betreuen sie langfristig. Zudem verbessern wir das Raumklima in bestehenden Gebäuden, beraten und erstellen Expertisen.',
       desc: 'Lüftung und Klima im Kanton Zürich: neue Lüftungsanlagen und Klimaanlagen, Retrofit und Umbau bestehender Anlagen, Wärmerückgewinnung und Wartung.',
