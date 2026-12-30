@@ -775,6 +775,7 @@ button.link:hover{border-bottom-color:currentColor}
 .cgrid .ccard{grid-template-rows:auto auto 1fr auto auto}
 .cgrid .ccard--img{grid-template-rows:auto auto auto 1fr auto auto}
 @media (min-width:1101px){.cgrid .ccard--img{order:-1}}
+@media (min-width:821px) and (max-width:1100px){.cgrid .ccard:not(.ccard--img):not(.ccard--navy){order:1}}
 .ccard .maplink{font-size:.92rem;font-weight:500 !important}
 /* 46: ISO Zeichen grösser auf Unternehmen */
 .marks--big .mark--seal{height:clamp(96px,9vw,132px)}
